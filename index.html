@@ -157,11 +157,17 @@
             
         }
         
-        .phone-mockup { width: 300px; height: 615px; max-height: 85vh; background: #000; border-radius: 54px; border: 6px solid #0a0a0a; position: relative; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1), 0 0 0 1.5px #777, 0 0 0 3px #222, 0 30px 60px -12px rgba(0, 0, 0, 0.9), -10px 10px 30px rgba(0,0,0,0.6); overflow: hidden; }
-        .phone-mockup::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 48px; box-shadow: inset 0 0 15px rgba(255,255,255,0.15); pointer-events: none; z-index: 100; }
-        .phone-notch { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 90px; height: 26px; background: #000; border-radius: 20px; z-index: 101; }
-        .phone-notch::after { content: ''; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; background: rgba(255,255,255,0.1); border-radius: 50%; }
-        .phone-screen { width: 100%; height: 100%; background: #0f0f0f; display: flex; flex-direction: column; position: relative; overflow: hidden; border-radius: 46px; transform: translateZ(0); }
+        .phone-mockup {
+            --corner:14cqi;position:relative;width:100%;height:100%;overflow:hidden;
+            background:#070708;border:clamp(4px,1.65cqi,6px) solid #070708;
+            border-radius:1.3cqi var(--corner) var(--corner) 1.3cqi;
+            box-shadow:0 0 0 1px #4d4b48,0 0 0 2px #eeeae3,0 0 0 3px #817f7b;
+        }
+        .phone-anchor .phone-mockup{box-shadow:0 0 0 1px #4d4b48,0 0 0 2px #eeeae3,0 0 0 3px #817f7b,0 26px 48px -12px #000c}
+        .handset::before{content:"";position:absolute;inset:-1px 99% -1px -7px;border-radius:4px;background:#b4b3af;box-shadow:inset 1px 0 #f4f2ee,inset 3px 0 #777571,inset 4px 0 #ddd9d2}
+        .phone-notch{position:absolute;z-index:101;top:5cqi;right:6cqi;width:6cqi;aspect-ratio:1;border-radius:50%;background:#020204;box-shadow:0 0 0 1px #373839,inset 0 0 0 2px #09090a;pointer-events:none}
+        .phone-notch::after{content:"";position:absolute;inset:25%;background:#0c0e16;border-radius:50%;box-shadow:inset 1px 1px 2px #282e43,inset -1px -1px #121727}
+        .phone-screen{width:100%;height:100%;background:#0f0f0f;display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:1px calc(var(--corner) - 5px) calc(var(--corner) - 5px) 1px;transform:translateZ(0)}
         .app-ui-header { position: absolute; top: 0; left: 0; width: 100%; padding: 45px 20px 15px 20px; background: rgba(0,0,0,.58); z-index: 50; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
         .app-ui-header > * { pointer-events: auto; }
         .app-ui-icons { display: flex; gap: 15px; font-size: 14px; color: #fff; align-items: center; pointer-events: auto; }
@@ -214,11 +220,17 @@
         .movies-row{align-items:flex-start;scroll-padding-inline:16px;padding:3px 16px 9px;gap:11px}
         .movie-card-app:focus-visible{outline-offset:2px}
         .movie-poster-app img[data-alternativa]{object-position:center!important}
-        .handset .app-ui-header{backdrop-filter:blur(9px);background:#080809ca;padding:37px 14px 12px}
+        .handset .app-ui-header{backdrop-filter:blur(8px);background:#09090bde;padding:5cqi 16cqi 4cqi 5cqi}
         .handset .app-ui-icons{gap:9px}
         .handset .app-ui-icons:first-child>span{font-size:12px}
-        .handset .app-hero-banner{height:245px}
-        .handset .app-section-title{margin:19px 0 7px;padding:0 16px}
+        .handset .app-hero-banner{height:65cqi}
+        .handset .app-hero-banner .play-btn-app{top:42%;width:12cqi;height:12cqi;font-size:4.5cqi}
+        .handset .hero-info{padding:3.7cqi 5cqi;text-align:left}
+        .handset .hero-title{font-size:6cqi;margin-bottom:1.6cqi}
+        .handset .hero-tag{margin-bottom:1.3cqi;padding:2px 6px;font-size:clamp(8px,2.7cqi,10px)}
+        .handset .app-section-title{margin:4cqi 0 2cqi;padding:0 5cqi}
+        .handset .movie-card-app{flex-basis:27.6cqi}
+        .handset .movies-row{gap:3cqi;padding-inline:5cqi;scroll-padding-inline:5cqi}
 
 
 
@@ -247,7 +259,6 @@
             .app-section { grid-template-columns: 1fr; text-align: center; padding: 40px 20px; gap: 40px; }
             .app-content { order: 2; display: flex; flex-direction: column; align-items: center; }
             .app-phone { order: 1; }
-            .phone-mockup { width: 280px; height: 580px; }
             .app-phone-container { transform: none;  }
             .app-title { font-size: 32px; }
             .app-text { margin-left: auto; margin-right: auto; font-size: 14px; }
@@ -272,11 +283,6 @@
         .payment-card img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
         .payment-card:hover { border-color: #ef4444; box-shadow: 0 0 12px rgba(239, 68, 68, 0.6); transform: translateY(-2px); }
         
-        @media (max-width: 768px) {
-            .footer-warning { border-left: none; border-top: 3px solid #ef4444; border-radius: 6px; padding-top: 20px; }
-        }
-        .footer-warning { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: #bbb; background: #111; border: 1px solid #222; border-left: 3px solid #ef4444; padding: 15px; border-radius: 0 6px 6px 0; line-height: 1.5; }
-        .icon-warning { width: 20px; height: 20px; color: #ef4444; flex-shrink: 0; margin-top: 2px; }
         
         .footer-nav-bar { background-color: #080808; border-top: 1px solid #1a1a1a; padding: 25px 0; width: 100%; }
         .nav-bar-container { max-width: 1200px; margin: auto; padding: 0 20px; display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; }
@@ -386,14 +392,19 @@
           #inicio h1{font-size:clamp(2.35rem,10vw,3.5rem)}
           .footer-container{grid-template-columns:1fr;min-width:0}
           .footer-col{min-width:0}.footer-bottom{padding-bottom:5rem}
-          .phone-mockup{max-width:calc(100vw - 48px)}
           .brand-card-item{padding:.4rem!important;overflow:hidden}
           .brand-card-item>span,.brand-card-item>div>span{font-size:clamp(.78rem,3.5vw,1.25rem)}
           .brand-card-item>div{max-width:100%}
           .app-section{padding-block:3rem}
-          .plan-list:after{content:'';width:calc(50vw - min(42vw,175px) - 8vw);flex:none}
-          .plan-list{padding-inline:max(8vw,calc((100vw - 350px)/2))!important}
-          .plan-list:after{display:none}
+            .plan-list{padding-inline:max(38px,8%,calc(50% - 175px))!important}
+            .plan-list .growth-plan{width:100%}
+            #topo .whatsapp-float{right:8px;bottom:max(12px,env(safe-area-inset-bottom))}
+            #planos.in-view ~ .whatsapp-float{right:5px}
+            #planos>.reveal-element{opacity:1;transform:none}
+            #planos .plans-intro{margin-bottom:1rem}
+            #planos .plans-intro h2.plan-pulse{margin-bottom:.9rem}
+            #planos .plans-intro p{font-size:14px;line-height:1.5}
+            #planos .growth-plan [aria-live] p:nth-child(2){min-height:2.5em;line-height:1.25}
           .brand-card-item img{max-width:100%}
           .growth-footer .nav-bar-container{flex-wrap:wrap}
           #instalacao button{min-height:44px}
@@ -402,7 +413,10 @@
           .main-nav{padding-left:9px!important;padding-right:7px!important}
           .main-nav .btn-solid{padding:.6rem .58rem;font-size:.65rem;letter-spacing:0}
           .main-nav svg{display:none}
-          .mobile-plans button{padding-inline:.45rem}
+          #planos .growth-plan .card-bg{padding-inline:13px}
+            #planos .card-bg>.absolute{padding-inline:8px;right:12px}
+            #planos.in-view ~ .whatsapp-float{right:4px}
+            .mobile-plans button{padding-inline:.45rem}
         }
         .brand-stream{font:inherit;letter-spacing:inherit;margin-left:.26em}
 
@@ -437,7 +451,7 @@
         .inst-guide li::before{content:counter(etapa);position:absolute;left:0;top:.02rem;width:1.75rem;height:1.75rem;display:grid;place-items:center;border:1px solid #9f3030;color:#ff6868;font-size:.94rem;font-weight:700;border-radius:50%}
         .inst-guide li strong{color:white;font-weight:650}
         .inst-guide li a{color:#ff8383;text-decoration:underline;text-underline-offset:3px}
-        .inst-guide code{color:white;background:#292929;padding:3px 5px;border-radius:4px;font-size:.96em;user-select:all}
+        .inst-guide code{color:white;background:#292929;padding:3px 5px;border-radius:4px;font-size:.96em}
         .msx{border-top:1px solid #333;border-bottom:1px solid #333}
         .msx summary{position:relative;display:block;list-style:none;padding:1rem 2rem 1rem 0;cursor:pointer;font-size:1rem;font-weight:600}
         .msx summary::-webkit-details-marker{display:none}
@@ -481,7 +495,7 @@
 
         .app-hero-banner .play-btn-app{z-index:8}
 
-        .growth-plan a[href*="wa.me"]{min-height:44px;display:flex;justify-content:center;align-items:center}
+        .growth-plan .card-bg > a{min-height:44px;display:flex;justify-content:center;align-items:center}
         .payment-card{min-width:0}
         .footer-contact a{color:#eee;text-decoration:underline;text-underline-offset:4px}
         @media(max-width:767px){
@@ -494,10 +508,12 @@
            #instalacao .grid button{margin-right:0}
            #instalacao .grid button>span{font-size:1.18rem}
         }
-        /* O suporte guarda o espaço do aparelho durante a rotação. */
-        .phone-anchor{position:relative;width:min(300px,calc(100vw - 48px));height:min(615px,85svh)}
+        /* O espaço da tela externa permanece no fluxo durante a abertura do aparelho. */
+        .phone-anchor{position:relative;width:min(318px,calc(100vw - 56px));aspect-ratio:5/7}
+        .handset{container-type:inline-size}
+        .handset .app-ui-scroll-content{min-height:0;overscroll-behavior-y:auto}
+        .movies-row,.plan-list{overscroll-behavior-x:contain}
         .handset,.phone-portrait{position:relative;width:100%;height:100%}
-        .handset .phone-mockup{width:100%;height:100%;max-width:none;max-height:none}
 
         .movie-poster-app img{transition:transform .45s ease,filter .4s ease}
         .movie-card-app:is(:hover,:focus-visible) img{transform:scale(1.055);filter:brightness(.7)}
@@ -507,32 +523,120 @@
         .app-phone-container .phone-anchor{animation:floatVertical 6s ease-in-out infinite}
         .app-phone-container .phone-anchor:is(:hover,:has(:focus-visible),.in-use){animation-play-state:paused}
         .app-phone-container:has(.in-use){transition:none}
-        @media(max-width:768px){.phone-anchor{width:min(280px,calc(100vw - 48px));height:min(580px,85svh)}.app-phone-container .phone-anchor{animation-duration:9s}}
+        @media(max-width:768px){.app-phone-container .phone-anchor{animation-duration:9s}}
         html:has(.trailer-dialog[open]){overflow:hidden;overscroll-behavior:contain}
         .trailer-dialog{inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;overflow:hidden;color:#fff;background:transparent;border:0;overscroll-behavior:contain}
         .trailer-dialog:not([open]){display:none}
         .trailer-dialog[open]{display:grid;place-items:center;position:fixed}
         .trailer-dialog::backdrop{background:rgba(0,0,0,.91);animation:overlayFadeIn .5s ease both}
-        .trailer-dialog[data-phase="leave"]::backdrop{animation:dimAway .56s ease both}
+        .trailer-dialog[data-phase="leave"]::backdrop{animation:dimAway .95s ease both}
         @keyframes dimAway{from{opacity:1}to{opacity:0}}
-        .cinema-dock{position:absolute;inset:0;margin:auto;width:var(--short);height:var(--long);pointer-events:none}
-        .cinema-dock .handset{transform:rotate(-90deg);will-change:transform;pointer-events:auto}
-        .cinema-dock .phone-mockup{background:#050505;box-shadow:inset 0 0 0 1px #444,0 0 0 1px #999,0 0 0 4px #242424,0 0 55px #000;border-radius:clamp(28px,5vw,54px)}
-        .cinema-dock .phone-mockup::after{border-radius:inherit}
-        .cinema-dock .phone-screen{background:#000;border-radius:clamp(22px,4.4vw,46px)}
-        .cinema-dock .phone-portrait{width:var(--portrait-w);height:var(--portrait-h);transform-origin:top left;transform:scale(var(--fx),var(--fy));pointer-events:none;animation:dimAway .37s ease .08s both}
-        .cinema-dock .phone-notch{width:clamp(56px,10vw,95px);top:5px;height:clamp(12px,2vw,20px);pointer-events:none}
-        .cinema-dock .phone-notch::after{width:6px;height:6px;right:5px;top:50%;transform:translateY(-50%);background:#1c1c1c}
-        .turn-video{background:black;position:absolute;left:50%;top:50%;width:calc(var(--long) - 12px);height:calc(var(--short) - 12px);transform:translate(-50%,-50%) rotate(90deg);display:grid;place-items:center;opacity:0;transition:opacity .28s ease}
-        .trailer-dialog[data-phase="watch"] .turn-video{opacity:1}
-        .trailer-dialog:not([data-phase="watch"]) .turn-video{pointer-events:none}
-        .turn-video iframe{width:calc(100% - clamp(40px,5vw,60px));height:100%;display:block;border:0}
+        .cinema-dock{
+            position:absolute;inset:0;margin:auto;width:var(--long);height:var(--short);
+            perspective:calc(var(--long) * 2.45);--radius:calc(var(--long) * .071);
+            --rim:clamp(5px,calc(var(--long) * .012),11px);--depth:calc(var(--long) * .026);
+        }
+        .duo-pair,.duo-leaf,.duo-front,.duo-rear,.duo-inside{position:absolute;inset:0;pointer-events:none}
+        .duo-pair,.duo-leaf{transform-style:preserve-3d}
+        .duo-leaf{width:50%}
+        .duo-left{transform-origin:right center;--corners:var(--radius) 1px 1px var(--radius)}
+        .duo-right{left:50%;transform-origin:left center;--corners:1px var(--radius) var(--radius) 1px}
+        .duo-front,.duo-rear,.duo-inside{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+        .duo-front,.duo-rear{transform:rotateY(180deg) translateZ(var(--depth))}
+        .duo-front .handset{width:var(--portrait-w);height:var(--portrait-h);transform-origin:top left;transform:scale(var(--fx),var(--fy))}
+        .duo-rear{
+            border-radius:var(--radius) 1.4% 1.4% var(--radius);background:#e7e4de;
+            box-shadow:inset 0 0 0 1px #fffffe,inset 0 0 0 3px #c6c3bd,inset 0 -12px 24px #81797442;
+            transform-style:preserve-3d;
+        }
+        .duo-rear>.fa-apple{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--long)*.092);color:#b7b4ae;text-shadow:0 1px #fff9}
+        .duo-cameras{
+            position:absolute;left:6%;top:4%;width:66%;height:18.5%;border-radius:1000px;
+            display:flex;align-items:center;gap:6%;padding-inline:4%;background:#f6f3ed;
+            box-shadow:inset 0 1px 1px white,0 2px 1px #aaa59c,0 5px 8px #493d3059;
+            transform:translateZ(calc(var(--depth)*.45));transform-style:preserve-3d;
+        }
+        .duo-cameras::before,.duo-cameras b{
+            content:"";position:absolute;top:13%;height:74%;width:calc(var(--depth)*.49);
+            left:3%;transform-origin:left center;transform:rotateY(90deg);
+            border-radius:40%;background:#cecac3;box-shadow:inset 1px 0 #f4f2ea;
+        }
+        .duo-cameras b{top:21%;height:58%;left:8%;transform:translateZ(calc(var(--depth)*.36)) rotateY(90deg);background:#777470}
+        .duo-cameras i{
+            width:31%;aspect-ratio:1;border-radius:50%;position:relative;background:#242428;
+            box-shadow:0 0 0 1px #333,0 0 0 3px #e4e1db,0 0 0 4px #928d89,0 4px 5px #0006,inset 1px 1px 3px #8f9096;
+            transform:translateZ(calc(var(--depth)*.36));
+        }
+        .duo-cameras i::before{content:"";position:absolute;inset:23%;border-radius:50%;background:#101017;box-shadow:inset 1px 1px 3px #363a46,inset -2px -3px 5px #445164,0 0 0 2px #141417}
+        .duo-cameras i::after{content:"";position:absolute;top:32%;left:34%;width:11%;aspect-ratio:1;border-radius:50%;background:#90a4bd;box-shadow:1px 0 5px #739adb}
+        .duo-cameras::after{content:"";position:absolute;right:13%;top:25%;width:6%;aspect-ratio:1;background:#fffdf1;border-radius:50%;box-shadow:0 0 1px 1px #bcb9b3,0 calc(var(--long)*.033) 0 -1px #9c9997}
+        /* Trilhos externos e faces da dobradiça vistos de perfil. */
+        .duo-rail,.duo-spine{
+            position:absolute;left:0;top:9.3%;height:81.4%;width:var(--depth);
+            transform-origin:left center;transform:rotateY(90deg);background:#b8b6b1;
+            border:1px solid #5b5956;border-radius:3px;
+            box-shadow:inset 2px 0 1px #fff,inset -2px 0 #636260,inset -4px 0 2px #efeee9;
+        }
+        .duo-left .duo-spine,.duo-right .duo-rail{left:100%}
+        .duo-spine{top:0;height:100%;background:#cfccc6}
+        .duo-rail::after{content:"";position:absolute;top:17%;left:22%;width:56%;height:15%;border-radius:9px;background:#c9c7c2;box-shadow:0 0 0 1px #676662,inset 1px 0 #fff}
+        /* Cada curva continua a lateral até a borda superior ou inferior. */
+        .duo-curve,.duo-cap{
+            position:absolute;height:var(--depth);background:#bcbab5;
+            box-shadow:inset 0 1px #efeeeb,inset 0 -1px #77746f;
+            transform-origin:50% 0;left:var(--radius);top:var(--radius);
+        }
+        .duo-curve{
+            width:calc(var(--radius)*.28);margin-left:calc(var(--radius)*-.14);
+            transform:rotateZ(var(--angle)) translateY(calc(var(--radius)*-1)) rotateX(-90deg);
+        }
+        .duo-right .duo-curve{left:calc(100% - var(--radius))}
+        .duo-curve.lower{top:calc(100% - var(--radius))}
+        .duo-cap{top:0;right:0;transform:rotateX(-90deg)}
+        .duo-right .duo-cap{left:0;right:var(--radius)}
+        .duo-cap.lower{top:100%}
+        .duo-inside{
+            overflow:hidden;border-radius:var(--corners);background:#060608;transform:translateZ(-.4px);
+            box-shadow:0 0 0 1px #dddcd9,0 0 0 3px #797673,inset 0 0 0 2px #262627;
+        }
+        .duo-art{
+            position:absolute;left:var(--rim);width:calc(200% - 2 * var(--rim));top:50%;aspect-ratio:16/9;
+            transform:translateY(-50%);background:var(--art) center 38% / cover no-repeat;
+        }
+        .duo-right .duo-art{left:auto;right:var(--rim)}
+        .duo-inside::after{content:"";position:absolute;inset:0;box-shadow:inset -5px 0 8px #0006;background:#07090f33}
+        .duo-right .duo-inside::after{box-shadow:inset 5px 0 8px #0006;background:#ffffff09}
+        .duo-right .duo-inside::before{content:"";position:absolute;top:5%;right:8%;width:3.6%;aspect-ratio:1;border-radius:50%;background:#11131d;box-shadow:inset 1px 1px 2px #343845,0 0 0 2px #131314}
+        .trailer-dialog[data-phase="watch"] .duo-inside::after,.trailer-dialog[data-phase="watch"] .duo-art{opacity:0;transition:opacity .25s ease}
+        .trailer-dialog[data-phase="watch"] .duo-leaf>:not(.duo-inside){visibility:hidden}
+        .trailer-dialog[data-phase="watch"] .duo-left .duo-inside{clip-path:inset(-4px 0 -4px -4px)}
+        .trailer-dialog[data-phase="watch"] .duo-right .duo-inside{clip-path:inset(-4px -4px -4px 0)}
+        .trailer-dialog[data-phase="watch"] .duo-pair::after{content:"";position:absolute;inset:0 auto 0 calc(50% - 4px);width:8px;background:#060608;border-block:2px solid #262627}
+        .cinema-dock::after{content:"";position:absolute;left:41%;width:18%;height:clamp(3px,.5vw,5px);border-radius:20px;bottom:5%;background:#a3a3a6;pointer-events:none;opacity:0}
+        .turn-video{position:absolute;left:50%;top:50%;width:calc(100% - 2 * var(--rim));aspect-ratio:16/9;transform:translate(-50%,-50%);display:grid;grid-template:100% / 100%;place-items:center;opacity:0;pointer-events:none;visibility:hidden;background:black;z-index:2}
+        .trailer-dialog[data-phase="watch"] .turn-video,.trailer-dialog[data-phase="watch"] .cinema-dock::after{opacity:1;visibility:visible;transition:opacity .24s ease}
+        .trailer-dialog[data-phase="watch"] .turn-video{pointer-events:auto}
+        .turn-video iframe{display:block;min-width:0;min-height:0;width:100%;height:100%;border:0}
         .cinema-caption{display:flex;position:absolute;align-items:center;justify-content:space-between;gap:1rem;left:50%;transform:translateX(-50%);bottom:calc(50% + var(--short)/2 + 7px);width:calc(var(--long) - 10px);font-size:clamp(.85rem,2vw,1.07rem);font-weight:600;animation:overlayFadeIn .3s .28s both}
-        .cinema-caption>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .cinema-caption>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .24s ease}
+        .trailer-dialog[data-phase="enter"][data-wide="false"] .cinema-caption{bottom:calc(50% + max(var(--short),var(--raised)) / 2 + 7px)}
+        .trailer-dialog[data-phase="watch"] .cinema-caption{transition:bottom .3s ease}
+        .trailer-dialog[data-phase="watch"] .cinema-caption>span{opacity:1}
         .cinema-close{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#202020;border:1px solid #484848;color:#fff;flex:none;transition:background .25s ease}
         .cinema-close:hover{background:#c42026}
-        .trailer-dialog[data-phase="leave"] .cinema-caption{opacity:0;animation:none}
-        .trailer-dialog[data-phase="leave"] .phone-portrait{animation:overlayFadeIn .4s .08s both}
+        .trailer-dialog[data-phase="leave"] .cinema-caption{opacity:0;animation:none;pointer-events:none}
+        .trailer-dialog[data-wide="true"] .cinema-caption{left:calc(50% + var(--long) / 2 + 10px);top:calc(50% - var(--short) / 2);bottom:auto;transform:none;width:44px}
+        .trailer-dialog[data-wide="true"] .cinema-caption>span{display:none}
+        .trailer-dialog[data-wide="true"] .cinema-dock{--rim:6px}
+        @container (max-width:294px){
+            .handset .app-ui-icons{gap:7px;font-size:12px}
+            .handset .app-ui-icons:first-child>span{font-size:11px}
+            .handset .app-section-title{font-size:12px}
+            .handset .hero-tag{display:none}
+            .handset .app-hero-banner{height:58cqi}
+            .handset .movie-title-text{font-size:10px}
+            .handset .movie-card-app{gap:4px}
+        }
 
 
         .turn-video iframe{position:relative;z-index:1}
@@ -598,7 +702,7 @@
         .has-video .bg-hero,.has-video .spore{animation-play-state:paused}
         #topo :is(#instalacao,#diferenciais,#plataformas,#planos,#duvidas,.safety-notice,.growth-footer,.footer-nav-bar,.footer-bottom,#video-tutorial-section section){background:transparent;border-top:0}
         #topo :is(#instalacao,#aplicativo,#plataformas,#planos,#duvidas,.safety-notice,.growth-footer){opacity:calc(1 - var(--away,0));translate:0 calc(36px * var(--away,0))}
-        #inicio{min-height:100vh;min-height:100dvh;padding-block:max(112px,12vh) max(82px,8vh);transition:none;opacity:calc(1 - var(--away,0))}
+        #inicio{min-height:100vh;min-height:100svh;padding-block:max(112px,12vh) max(82px,8vh);transition:none;opacity:calc(1 - var(--away,0))}
         #inicio h1{line-height:1.03}
         #inicio>div:last-of-type p{background:rgba(28,25,26,.37);color:#ddd}
         #topo .growth-footer{translate:none!important}
@@ -641,7 +745,7 @@
         .step-num{font-variant-numeric:tabular-nums}
         .step-guide>div{flex:1;background:#ffffff30;height:2px;overflow:hidden}
         .step-guide i{display:block;height:100%;background:#ef4444;transform:scaleX(.25);transform-origin:0 50%}
-        .benefit-grid{gap:1.25rem;perspective:1150px}
+        .benefit-grid{position:relative;gap:1.25rem;perspective:1150px}
         .benefit-step{--step:1;opacity:var(--step);transform-origin:50% 100%;transform:translate3d(0,calc((1 - var(--step))*48px),calc((var(--step) - 1)*80px)) rotateX(calc((1 - var(--step))*12deg));min-width:0}
         .benefit-step .benefit-card{text-shadow:0 1px 4px #0007}
         .benefit-step .benefit-card p{line-height:1.6}
@@ -655,14 +759,9 @@
             #topo .app-title{font-size:34px}
             #topo .app-text{font-size:14px;margin-bottom:24px}
             .app-content .store-btn{padding:11px 16px}
-            .app-phone .phone-anchor{width:268px;height:min(545px,69svh)}
             .app-phone-title{margin-bottom:27px;font-size:12px}
-            .app-phone .handset .hero-title{font-size:19px}
-            .app-phone .handset .app-hero-banner{height:218px}
             #instalacao .inst-platforms{max-width:860px;gap:20px 10px}
             #instalacao .inst-platforms a{min-height:44px}
-            #planos .plan-list{max-width:1140px}
-            #planos .screen-picker span{height:37px}
             #planos .growth-plan :is(ul,p.text-sm),#inicio .text-sm,.benefit-card p,#instalacao p.text-sm{font-size:13px}
             .benefit-card h3{font-size:16px}
             #inicio>div:last-of-type p{font-size:13.5px;line-height:1.55}
@@ -682,12 +781,12 @@
             .benefit-card h3{min-height:2.64em}
         }
         @media(max-width:960px){
+        #topo .galaxy{height:100lvh}
             .benefit-track{max-width:690px}
             .benefit-grid{gap:12px}
             .benefit-card{padding:1rem}
             .benefit-card p{font-size:13px}
             #inicio>div:last-of-type p{font-size:14px}
-            #aplicativo .phone-anchor{height:min(565px,68svh)}
         }
         @media(max-width:620px){
             #inicio{padding-inline:18px}
@@ -706,11 +805,11 @@
             #instalacao,#plataformas,#duvidas,#planos{padding-block:100px 50px}
             .app-section .app-title{font-size:30px}
         }
-        @media(max-width:960px) and (max-height:690px),(max-height:520px),(max-width:359px){
+        @media(max-width:960px),(max-height:520px),(max-width:359px){
             #diferenciais{min-height:0}
             .benefit-stage{position:relative;min-height:100svh}
             .step-guide>div,.step-num{display:none}
-            .benefit-grid{grid-template-columns:1fr}
+        .benefit-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
             #inicio{padding-block:106px 65px}
             #inicio h1{margin-bottom:14px}
             .scroll-cue{bottom:8px}
@@ -726,32 +825,99 @@
         }
         @media(min-width:961px){
             #aplicativo{padding-block:100px 32px}
-            #aplicativo .phone-anchor{height:clamp(414px,calc(100svh - 245px),544px)}
-            #planos{padding-bottom:26px}
-            #planos>.reveal-element:first-child{margin-bottom:30px}
-            #planos .plan-list{padding-bottom:20px}
-            #planos [aria-live="polite"] p:nth-child(2){min-height:2.7em}
-            .card-bg>div.mb-4,.card-bg>a.mb-4{margin-bottom:14px}
-            .growth-plan li+li{margin-top:7px}
-            .app-phone .phone-mockup .app-hero-banner .play-btn-app{top:46%}
-            .app-phone .phone-mockup .hero-info{padding:14px 16px}
+            #aplicativo .phone-anchor{width:clamp(278px,calc((100svh - 216px) * 5 / 7),346px)}
             #inicio h1{font-weight:650}
         }
         @media(min-width:961px) and (max-height:690px){
-            #aplicativo .phone-anchor{width:246px}
-            #aplicativo .app-hero-banner{height:192px}
-            .app-phone .phone-mockup .app-hero-banner .play-btn-app{top:48%}
-            #aplicativo .app-ui-header{padding-top:33px;padding-inline:10px}
-            #aplicativo .handset .app-ui-icons{gap:6px}
-            #aplicativo .handset .app-ui-icons:first-child>span{font-size:11px}
-            #aplicativo .handset .hero-title{font-size:17px}
-            #aplicativo .handset .hero-tag{display:none}
-            #aplicativo .handset .movie-card-app{flex-basis:88px}
-            #aplicativo .handset .app-section-title{margin-top:10px}
             .benefit-stage{padding-block:92px 34px}
         }
-        @media(min-width:961px) and (max-width:1170px){
-            #planos .plan-list{max-width:820px}
+        /* No PC, os intervalos seguem a altura da janela. A margem lateral reserva o botão do WhatsApp. */
+        @media(min-width:961px){
+            #planos{
+                --plan-gap:clamp(6px,4svh - 19px,13px);
+                padding-block:clamp(78px,11.4svh,97px) var(--plan-gap);
+            }
+            #planos .plans-intro{margin-bottom:calc(1.7 * var(--plan-gap))}
+            #planos .plans-label{display:none}
+            #planos .plans-intro h2.plan-pulse{
+                font-size:clamp(30px,4.8svh,3rem);
+                line-height:1.06;
+                margin-bottom:var(--plan-gap)
+            }
+            #planos .plans-intro p{line-height:1.32;text-wrap:balance}
+            #planos .plan-list{
+                max-width:1104px;
+                grid-template-columns:repeat(4,minmax(0,1fr));
+                gap:clamp(10px,1.25vw,18px);
+                padding-bottom:var(--plan-gap);
+            }
+            #planos .card-bg{
+                padding:calc(var(--plan-gap) + 5px) clamp(10px,1.16vw,17px);
+                border-radius:1.35rem
+            }
+            #planos .card-bg>.mb-4{margin-bottom:var(--plan-gap)}
+            #planos .card-bg>.absolute{top:calc(var(--plan-gap) + 2px);right:14px}
+            #planos .growth-plan h3+p{margin-bottom:0}
+            #planos .screen-picker{margin-block:var(--plan-gap) calc(var(--plan-gap) + 1px)}
+            #planos .screen-picker>div{margin-top:calc(.6 * var(--plan-gap))}
+            #planos .screen-picker span{height:clamp(31px,4.8svh,37px)}
+            #planos [aria-live="polite"] p:nth-child(2){min-height:2.4em;line-height:1.2}
+            #planos [aria-live="polite"] p:last-child{margin-top:calc(.5 * var(--plan-gap))}
+            #planos .card-bg>a{padding-block:6px;min-height:clamp(36px,5.6svh,43px)}
+            #planos .card-bg .justify-between{margin-bottom:calc(.65 * var(--plan-gap))}
+            #planos .logo-box{aspect-ratio:auto;height:clamp(31px,5.2svh,40px)}
+            #planos .growth-plan li+li{margin-top:calc(.55 * var(--plan-gap))}
+            #planos>p{line-height:1.3}
+        }
+        @media(min-width:961px) and (max-height:680px){
+            #planos .plans-intro,#planos .plans-intro p{max-width:100%}
+            #planos .plans-intro{margin-bottom:12px}
+            #planos .growth-plan [aria-live] p:first-child{font-size:26px;line-height:1.05}
+            #planos .growth-plan li{line-height:1.32;align-items:center}
+            #planos .growth-plan li svg{width:15px;height:15px}
+        }
+        @media(min-width:961px) and (max-width:1280px){
+            #planos .plan-list{gap:10px;max-width: min(1104px,calc(100% - 84px))}
+            #planos.in-view ~ .whatsapp-float{right:6px;bottom:10px}
+            #planos.in-view ~ .whatsapp-float>div:last-child{padding:9px}
+            #planos.in-view ~ .whatsapp-float svg{width:24px;height:24px}
+            #planos .card-bg{padding-inline:10px}
+            #planos .growth-plan li{gap:4px;letter-spacing:-.015em}
+            #planos .growth-plan li svg{width:14px}
+            #planos .card-bg>.absolute{right:9px;padding-inline:6px;font-size:9px}
+            #planos .growth-plan .grid{column-gap:4px}
+            #planos .logo-box{height:min(3.6vw,5.2svh,36px)}
+        }
+        @media(min-width:961px) and (max-width:1100px){
+            #planos .plan-list{max-width:calc(100% - 42px);margin-inline:0}
+            #planos .card-bg{padding-inline:8px}
+            #planos .growth-plan [aria-live] p:last-child{font-size:12px;letter-spacing:-.015em}
+            #planos .growth-plan li{font-size:11px;letter-spacing:-.02em}
+        }
+        @media(min-width:961px) and (max-height:595px){
+            #planos{--plan-gap:5px;padding-top:76px}
+            #planos .plans-intro{margin-bottom:9px}
+            #planos .plans-intro h2.plan-pulse{font-size:27px}
+            #planos .card-bg{padding-block:8px}
+            #planos .card-bg>.absolute{top:6px}
+            #planos .growth-plan [aria-live]{
+                display:grid;
+                grid-template-columns:auto 1fr;
+                align-items:center;
+                column-gap:8px
+            }
+            #planos .growth-plan [aria-live] p:first-child{font-size:24px}
+            #planos .growth-plan [aria-live] p:nth-child(2){text-align:right;font-size:11.5px;margin-top:0;text-wrap:balance}
+            #planos .growth-plan [aria-live] p:last-child{grid-column:1/-1;margin-top:4px}
+            #planos .card-bg li svg{margin-top:0;height:14px}
+            #planos .card-bg li+li{margin-top:2px}
+            #planos .card-bg .logo-box{height:29px}
+            #planos .card-bg>a{min-height:32px}
+            #planos .screen-picker span{height:29px}
+        }
+        @media(min-width:961px) and (max-width:1160px) and (max-height:595px){
+            #planos .growth-plan [aria-live] p:first-child{font-size:22px}
+            #planos .growth-plan [aria-live] p:nth-child(2){font-size:11px;min-height:3.6em;align-content:center}
         }
         @media(max-width:620px){
             #instalacao .text-center.mb-16{margin-bottom:2rem}
@@ -770,7 +936,7 @@
             .main-nav .btn-solid{font-size:9px}
             .main-nav>div:last-child{gap:2px}
         }
-        @media(max-height:680px) and (max-width:620px){
+        @media(max-width:620px) and (max-height:680px) and (hover:hover){
             #inicio h1{font-size:33px}
             #inicio>div:first-of-type p{font-size:14px}
             #inicio>div:last-of-type p{font-size:13px;padding:13px}
@@ -780,20 +946,56 @@
         }
 
 
+        body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+        body :is(input,textarea,[contenteditable="true"],[contenteditable="true"] *){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+        body :is(img,a){-webkit-user-drag:none}
     </style>
 </head>
 <body>
     <div id="root"></div>
     <noscript>Ative o JavaScript para usar o site da GrowthUP+ Stream ou <a href="https://wa.me/5511992279364">fale pelo WhatsApp</a>.</noscript>
     <script>
-      // Os cinco totais de cada linha correspondem a 1, 2, 3, 4 e 5 telas, em centavos.
+        for (const eventName of ['contextmenu','selectstart','dragstart']) {
+            document.addEventListener(eventName, event => {
+                if (!event.target.closest?.('input,textarea,select,[contenteditable="true"]')) event.preventDefault();
+            });
+        }
+        // As listas de preços (centavos) e links seguem a mesma ordem, de 1 a 5 telas.
       window.GROWTH = {
         whatsapp: "5511992279364",
         planos: [
-          {name:"Basic", type:"Mensal", months:1, prices:[1490,2090,2690,3290,3890]},
-          {name:"Flex", type:"Trimestral", months:3, prices:[3990,5590,7190,8790,10490]},
-          {name:"Pro", type:"Semestral", months:6, prices:[7190,9990,12890,15790,18690]},
-          {name:"Premium", type:"Anual", months:12, prices:[12490,17590,22590,27690,32690]}
+          {name:"Basic", type:"Mensal", months:1, prices:[1490,2090,2690,3290,3890],
+              checkout: [
+                "https://invoice.infinitepay.io/plans/growthup/0EmuQkePhe",
+                "https://invoice.infinitepay.io/plans/growthup/fGao2PaZHy",
+                "https://invoice.infinitepay.io/plans/growthup/eypMsF1ptZ",
+                "https://invoice.infinitepay.io/plans/growthup/S32UfMYtxV",
+                "https://invoice.infinitepay.io/plans/growthup/XL6ljCBKlO"
+              ]},
+          {name:"Flex", type:"Trimestral", months:3, prices:[3990,5590,7190,8790,10490],
+              checkout: [
+                "https://invoice.infinitepay.io/plans/growthup/T2YqXJ6SVn",
+                "https://invoice.infinitepay.io/plans/growthup/4NMNLeT8ML",
+                "https://invoice.infinitepay.io/plans/growthup/kFF0nRr3QR",
+                "https://invoice.infinitepay.io/plans/growthup/nMVAAFDKa3",
+                "https://invoice.infinitepay.io/plans/growthup/JtX4AZzc8J"
+              ]},
+          {name:"Pro", type:"Semestral", months:6, prices:[7190,9990,12890,15790,18690],
+              checkout: [
+                "https://invoice.infinitepay.io/plans/growthup/kP5EfrfJpt",
+                "https://invoice.infinitepay.io/plans/growthup/5H2EuMYNjN",
+                "https://invoice.infinitepay.io/plans/growthup/zGXBC9oTdP",
+                "https://invoice.infinitepay.io/plans/growthup/FT8Iu7NpXp",
+                "https://invoice.infinitepay.io/plans/growthup/FrY05wfwJh"
+              ]},
+          {name:"Premium", type:"Anual", months:12, prices:[12490,17590,22590,27690,32690],
+              checkout: [
+                "https://invoice.infinitepay.io/plans/growthup/QkRv0ytddW",
+                "https://invoice.infinitepay.io/plans/growthup/Vgvk4S1FfA",
+                "https://invoice.infinitepay.io/plans/growthup/pGhKHCbVUI",
+                "https://invoice.infinitepay.io/plans/growthup/ZAyjedVwDn",
+                "https://invoice.infinitepay.io/plans/growthup/eB64I8AOyA"
+              ]}
         ]
       };
     </script>
@@ -1056,7 +1258,7 @@ const ExitIntentPopup = () => {
   useEffect(() => {
     let shown = false;
     const leave = (e) => {
-      if (shown || e.clientY > 0 || window.scrollY < 180 || document.hidden || document.body.style.overflow === "hidden" || document.querySelector('[role="dialog"]') || !window.matchMedia("(pointer:fine)").matches) return;
+      if (shown || e.clientY > 0 || window.scrollY < 180 || document.hidden || document.body.style.overflow === "hidden" || document.querySelector('[role="dialog"],dialog[open]') || !window.matchMedia("(pointer:fine)").matches) return;
       try {
         if (sessionStorage.getItem("growth-teste")) return;
         sessionStorage.setItem("growth-teste", "1");
@@ -1196,7 +1398,7 @@ const TrailerPlayer = ({ trailer }) => {
       src: "https://www.youtube.com/embed/" + trailer.id,
       referrerPolicy: "strict-origin-when-cross-origin",
       onLoad: () => setStatus("ready"),
-      style: { visibility: status === "ready" ? "visible" : "hidden" },
+      style: { visibility: status === "ready" ? "inherit" : "hidden" },
       allow: "encrypted-media; picture-in-picture; fullscreen",
       allowFullScreen: true
     }
@@ -1244,8 +1446,13 @@ const vitrine = [
     }
   ]
 ];
+const DuoEdges = ({ side }) => React.createElement(React.Fragment, null, React.createElement("div", { className: "duo-rail" }), React.createElement("div", { className: "duo-spine" }), React.createElement("div", { className: "duo-cap" }), React.createElement("div", { className: "duo-cap lower" }), Array.from({ length: 6 }, (_, i) => {
+  const angle = side * (7.5 + 15 * i);
+  return React.createElement(React.Fragment, { key: i }, React.createElement("div", { className: "duo-curve", style: { "--angle": angle + "deg" } }), React.createElement("div", { className: "duo-curve lower", style: { "--angle": 180 - angle + "deg" } }));
+}));
 const InteractivePhone = () => {
   const anchor = useRef(null), dialog = useRef(null), dock = useRef(null);
+  const pair = useRef(null), slot = useRef(null), leaf = useRef(null);
   const session = useRef(null);
   const mount = useMemo(() => {
     const el = document.createElement("div");
@@ -1270,93 +1477,117 @@ const InteractivePhone = () => {
     host.append(mount);
     return () => {
       clearTimeout(tooltipTimer.current);
-      session.current?.motion?.cancel();
+      session.current?.animations?.forEach((animation) => animation.cancel());
       session.current = null;
       mount.remove();
     };
   }, [mount]);
   const dimensions = () => {
     const d = dialog.current;
-    const margin = innerWidth < 650 ? 18 : 94;
-    const availableHeight = Math.max(138, d.clientHeight - 112);
-    const long = Math.min(1100, d.clientWidth - margin, availableHeight * 16 / 9 + 72);
-    const short = Math.min(availableHeight, Math.max(218, (long - 64) * 9 / 16 + 16));
-    d.style.setProperty("--long", long + "px");
-    d.style.setProperty("--short", short + "px");
-    d.style.setProperty("--portrait-w", anchor.current.clientWidth + "px");
-    d.style.setProperty("--portrait-h", anchor.current.clientHeight + "px");
-    d.style.setProperty("--fx", short / anchor.current.clientWidth);
-    d.style.setProperty("--fy", long / anchor.current.clientHeight);
+    const wide = d.clientHeight < 560 && d.clientWidth > d.clientHeight;
+    d.dataset.wide = String(wide);
+    const margin = wide ? 132 : d.clientWidth < 650 ? 30 : 94;
+    const ratio = 10 / 7;
+    const long = Math.max(1, Math.min(940, d.clientWidth - margin, (d.clientHeight - (wide ? 30 : 120)) * ratio));
+    const short = long / ratio;
+    const w = anchor.current.clientWidth, h = anchor.current.clientHeight;
+    const raised = Math.min(d.clientWidth * 0.71 * 7 / 5, d.clientHeight * 0.69, short * 1.65);
+    d.style.setProperty("--raised", Math.min(d.clientHeight - 120, raised * 1.18) + "px");
+    for (const [key, value] of Object.entries({ long, short, "portrait-w": w, "portrait-h": h }))
+      d.style.setProperty("--" + key, value + "px");
+    d.style.setProperty("--fx", long / (w * 2));
+    d.style.setProperty("--fy", short / h);
+    return { width: long, height: short, folded: raised / short };
   };
-  const trajectory = () => {
-    const start = anchor.current.getBoundingClientRect();
-    const end = dock.current.getBoundingClientRect();
-    const dx = start.left + start.width / 2 - end.left - end.width / 2;
-    const dy = start.top + start.height / 2 - end.top - end.height / 2;
-    const sx = start.width / mount.offsetWidth, sy = start.height / mount.offsetHeight;
-    const w = mount.offsetWidth, h = mount.offsetHeight;
-    const safeW = dialog.current.clientWidth - 10, safeH = dialog.current.clientHeight - 10;
-    return Array.from({ length: 31 }, (_, i) => {
-      const t = i / 30, rad = t * Math.PI / 2, a = Math.cos(rad), b = Math.sin(rad);
-      const x = dx * (1 - t) * (1 - t), y = dy * (1 - t) * (1 - t);
-      const sw = sx + (1 - sx) * t, sh = sy + (1 - sy) * t;
-      const edgeX = Math.max(0, start.width + 2 * Math.abs(dx) - safeW);
-      const edgeY = Math.max(0, start.height + 2 * Math.abs(dy) - safeH);
-      const fit = Math.min(
-        1,
-        (safeW - 2 * Math.abs(x) + edgeX * (1 - t)) / (w * sw * a + h * sh * b),
-        (safeH - 2 * Math.abs(y) + edgeY * (1 - t)) / (h * sh * a + w * sw * b)
-      );
-      return { transform: "translate3d(" + x + "px," + y + "px,0) rotate(" + -90 * t + "deg) scale(" + sw * fit + "," + sh * fit + ")" };
-    });
+  const animateFold = (s, closing) => {
+    const d = dialog.current;
+    const { width, height, folded } = dimensions();
+    const box = anchor.current.getBoundingClientRect();
+    const dx = box.left + box.width / 2 - d.clientWidth / 2, dy = box.top + box.height / 2 - d.clientHeight / 2;
+    const initial = box.height / height;
+    const smooth = (t, a, b) => {
+      const u = Math.min(1, Math.max(0, (t - a) / (b - a)));
+      return u * u * (3 - 2 * u);
+    };
+    const move = [], spin = [], fold = [];
+    for (let i = 0; i <= 100; i++) {
+      const t = i / 100;
+      const lift = smooth(t, 0, 0.29), open = smooth(t, 0.655, 1);
+      const yaw = 180 * smooth(t, 0.145, 0.45) + 90 * smooth(t, 0.493, 0.632);
+      const zoom = folded > 1 ? 1 - (1 - open) ** 3 : open;
+      const scale = (initial + (folded - initial) * lift + (1 - folded) * zoom) * (1 - 0.085 * Math.sin(open * Math.PI));
+      const retreat = (1 - open) * width * 0.026;
+      const pitch = -3 * Math.sin(yaw * Math.PI / 270);
+      move.push({ transform: "translate3d(" + dx * (1 - lift) + "px," + dy * (1 - lift) + "px,0) scale(" + scale + ")" });
+      spin.push({ transform: "translateZ(" + -retreat + "px) rotateX(" + pitch + "deg) rotateY(" + yaw + "deg) translateX(" + -25 * (1 - open) + "%) rotateY(" + 90 * open + "deg)" });
+      fold.push({ transform: "rotateY(" + 180 * (1 - open) + "deg)" });
+    }
+    const settings = { duration: closing ? 1240 : 2060, easing: "linear", fill: "both", direction: closing ? "reverse" : "normal" };
+    const tracks = [move, spin, fold];
+    if (s.animations) {
+      s.animations.forEach((a, i) => a.effect.setKeyframes(tracks[i]));
+      return;
+    }
+    s.animations = [dock, pair, leaf].map((el, i) => el.current.animate(tracks[i], settings));
+    const motion = s.animations[0];
+    motion.onfinish = () => {
+      if (session.current !== s) return;
+      if (s.closing) {
+        anchor.current.append(mount);
+        d.style.removeProperty("--art");
+        d.close();
+        anchor.current.classList.remove("in-use");
+        for (const [el, x, y] of s.positions) el.scrollTo({ left: x, top: y, behavior: "instant" });
+        s.trigger.focus({ preventScroll: true });
+        session.current = null;
+      } else d.dataset.phase = "watch";
+      s.animations.forEach((animation) => animation.cancel());
+      s.animations = null;
+    };
   };
   const openVideo = (e, id, title) => {
     if (session.current) return;
     const d = dialog.current, home = anchor.current;
     const positions = [phoneScrollRef, horizontalScrollRef1, horizontalScrollRef2].map(({ current: el }) => [el, el.scrollLeft, el.scrollTop]);
-    const s = { trigger: e.currentTarget, positions };
+    const s = { trigger: e.currentTarget, positions, width: innerWidth, y: scrollY };
     session.current = s;
     home.classList.add("in-use");
+    const poster = s.trigger.querySelector("img");
+    d.style.setProperty("--art", 'url("' + (poster.currentSrc || poster.src) + '")');
     d.dataset.phase = "enter";
     d.showModal();
     dimensions();
-    dock.current.append(mount);
+    slot.current.append(mount);
     for (const [el, x, y] of positions) el.scrollTo({ left: x, top: y, behavior: "instant" });
-    const duration = 720;
     setTrailer({ id, title });
-    s.motion = mount.animate(trajectory(), { duration, easing: "cubic-bezier(.32,.03,.16,1)" });
-    s.motion.onfinish = () => {
-      if (session.current === s && !s.closing) {
-        d.dataset.phase = "watch";
-        s.motion = null;
-      }
-    };
+    animateFold(s, false);
+  };
+  const alignHome = (s) => {
+    if (!s.resized) return;
+    const home = anchor.current.getBoundingClientRect();
+    const center = (innerHeight + Math.min(84, innerHeight * 0.16)) / 2;
+    const y = Math.abs(innerWidth - s.width) < 4 ? s.y : scrollY + home.top + home.height / 2 - center;
+    window.scrollTo({ top: y, behavior: "instant" });
   };
   const closeVideo = () => {
     const s = session.current;
     if (!s || s.closing) return;
     s.closing = true;
     const d = dialog.current;
+    alignHome(s);
     d.dataset.phase = "leave";
     setTrailer(null);
-    const from = getComputedStyle(mount).transform;
-    const frames = s.motion ? [{ transform: from }, trajectory()[0]] : trajectory().reverse();
-    s.motion?.cancel();
-    s.motion = mount.animate(frames, { duration: 620, easing: "cubic-bezier(.42,0,.18,1)", fill: "forwards" });
-    s.motion.onfinish = () => {
-      if (session.current !== s) return;
-      anchor.current.append(mount);
-      s.motion.cancel();
-      d.close();
-      anchor.current.classList.remove("in-use");
-      for (const [el, x, y] of s.positions) el.scrollTo({ left: x, top: y, behavior: "instant" });
-      s.trigger.focus({ preventScroll: true });
-      session.current = null;
-    };
+    if (s.animations) s.animations.forEach((animation) => animation.reverse());
+    else animateFold(s, true);
   };
   useEffect(() => {
     const update = () => {
-      if (dialog.current?.open) dimensions();
+      const s = session.current;
+      if (!dialog.current?.open || !s) return;
+      if (Math.abs(innerWidth - s.width) > 40) s.resized = true;
+      alignHome(s);
+      if (s.animations) animateFold(s, s.closing);
+      else dimensions();
     };
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
@@ -1375,12 +1606,12 @@ const InteractivePhone = () => {
         if (e.target === e.currentTarget) closeVideo();
       }
     },
-    React.createElement("div", { className: "cinema-dock", ref: dock }),
+    React.createElement("div", { className: "cinema-dock", ref: dock }, React.createElement("div", { className: "duo-pair", ref: pair, "aria-hidden": "true", inert: true }, React.createElement("div", { className: "duo-leaf duo-left", ref: leaf }, React.createElement("div", { className: "duo-front", ref: slot }), React.createElement("div", { className: "duo-inside" }, React.createElement("div", { className: "duo-art" })), React.createElement(DuoEdges, { side: -1 })), React.createElement("div", { className: "duo-leaf duo-right" }, React.createElement("div", { className: "duo-rear" }, React.createElement("i", { className: "fa-brands fa-apple" }), React.createElement("div", { className: "duo-cameras" }, React.createElement("b", null), React.createElement("i", null), React.createElement("i", null))), React.createElement("div", { className: "duo-inside" }, React.createElement("div", { className: "duo-art" })), React.createElement(DuoEdges, { side: 1 }))), trailer && React.createElement(TrailerPlayer, { key: trailer.id, trailer })),
     React.createElement("div", { className: "cinema-caption" }, React.createElement("span", null, trailer?.title), React.createElement("button", { type: "button", className: "cinema-close", "aria-label": "Fechar trailer", onClick: closeVideo }, React.createElement("svg", { width: "21", height: "21", viewBox: "0 0 24 24", stroke: "currentColor", strokeWidth: "2", "aria-hidden": "true" }, React.createElement("path", { d: "M5 5l14 14M5 19L19 5" }))))
   ), ReactDOM.createPortal(
     React.createElement("div", { className: "phone-mockup" }, React.createElement("div", { className: "phone-notch" }), React.createElement("div", { className: "phone-screen" }, React.createElement("div", { className: "phone-portrait", inert: !!trailer }, React.createElement("div", { className: "app-ui-header" }, React.createElement("div", { className: "app-ui-icons" }, React.createElement("i", { className: "fas fa-bars" }), React.createElement("span", null, "GrowthUP+ Stream ", React.createElement(VerifiedBadge, { size: 14, className: "ml-1" }))), React.createElement("div", { className: "app-ui-icons" }, React.createElement("div", { className: `search-icon-wrapper ${activeTooltip === "search" ? "active" : ""}`, onClick: () => toggleTooltip("search") }, React.createElement("i", { className: "fa-solid fa-search" }), React.createElement("div", { className: "search-tooltip" }, "Deslize para explorar os títulos.")), React.createElement("div", { className: `user-icon-wrapper ${activeTooltip === "user" ? "active" : ""}`, onClick: () => toggleTooltip("user") }, React.createElement("i", { className: "fa-solid fa-user-circle" }), React.createElement("div", { className: "user-tooltip" }, "Demonstração da GrowthUP+ Stream")))), React.createElement("div", { className: "app-ui-scroll-content", ref: phoneScrollRef }, React.createElement("div", { className: "app-hero-banner" }, React.createElement("div", { className: `hero-gif-container ${gifActive ? "active" : ""}` }, React.createElement("img", { src: "https://i.pinimg.com/originals/a1/5a/b9/a15ab9f44fb47ab505b5a92ab5f98ed8.gif", alt: "Futebol GIF", loading: "lazy", decoding: "async" })), React.createElement("div", { className: "app-hero-overlay" }), React.createElement("div", { role: "button", tabIndex: 0, "aria-label": gifActive ? "Pausar demonstração" : "Reproduzir demonstração", className: "play-btn-app", onKeyDown: (e) => {
       if (e.key === "Enter") e.currentTarget.click();
-    }, onClick: () => setGifActive(!gifActive) }, React.createElement("i", { className: gifActive ? "fa-solid fa-pause" : "fa-solid fa-play" })), React.createElement("div", { className: "hero-info" }, React.createElement("span", { className: "hero-tag" }, "Demonstração"), React.createElement("h3", { className: "hero-title" }, "Champions League"), React.createElement("div", { className: "hero-meta" }, React.createElement("span", null, React.createElement("i", { className: "fa-regular fa-clock" }), " Esportes"), React.createElement("span", null, "• Futebol")))), vitrine.map((titles, row) => React.createElement(React.Fragment, { key: row }, React.createElement("div", { className: "app-section-title" }, row === 0 ? "Cinema · Destaques" : "Séries em destaque"), React.createElement("div", { className: "movies-row horizontal-scroll", ref: row === 0 ? horizontalScrollRef1 : horizontalScrollRef2 }, titles.map(({ title, id, cover, position }) => React.createElement("button", { type: "button", key: id, className: "movie-card-app", title, "aria-label": "Ver trailer de " + title, onClick: (e) => openVideo(e, id, title) }, React.createElement("span", { className: "movie-poster-app" }, React.createElement("img", { onError: (e) => capaAlternativa(e, id), referrerPolicy: "no-referrer", src: cover, style: { objectPosition: position || "center" }, alt: "", loading: "lazy", decoding: "async" })), React.createElement("span", { className: "movie-title-text" }, title)))))))), trailer && React.createElement(TrailerPlayer, { key: trailer.id, trailer }))),
+    }, onClick: () => setGifActive(!gifActive) }, React.createElement("i", { className: gifActive ? "fa-solid fa-pause" : "fa-solid fa-play" })), React.createElement("div", { className: "hero-info" }, React.createElement("span", { className: "hero-tag" }, "Demonstração"), React.createElement("h3", { className: "hero-title" }, "Champions League"), React.createElement("div", { className: "hero-meta" }, React.createElement("span", null, React.createElement("i", { className: "fa-regular fa-clock" }), " Esportes"), React.createElement("span", null, "• Futebol")))), vitrine.map((titles, row) => React.createElement(React.Fragment, { key: row }, React.createElement("div", { className: "app-section-title" }, row === 0 ? "Cinema · Destaques" : "Séries em destaque"), React.createElement("div", { className: "movies-row horizontal-scroll", ref: row === 0 ? horizontalScrollRef1 : horizontalScrollRef2 }, titles.map(({ title, id, cover, position }) => React.createElement("button", { type: "button", key: id, className: "movie-card-app", title, "aria-label": "Ver trailer de " + title, onClick: (e) => openVideo(e, id, title) }, React.createElement("span", { className: "movie-poster-app" }, React.createElement("img", { onError: (e) => capaAlternativa(e, id), referrerPolicy: "no-referrer", src: cover, style: { objectPosition: position || "center" }, alt: "", loading: "lazy", decoding: "async" })), React.createElement("span", { className: "movie-title-text" }, title)))))))))),
     mount
   ));
 };
@@ -1395,7 +1626,7 @@ const InstallAppSection = ({ onOpenInstallHelp, openTutorial }) => {
   return React.createElement("div", { id: "instalacao", className: "jump-target w-full bg-black py-20 border-t border-white/5 relative z-20" }, React.createElement("div", { className: "container mx-auto px-6 w-full" }, React.createElement(RevealOnScroll, { className: "text-center mb-16" }, React.createElement("p", { className: "text-[10px] md:text-xs text-gray-500 uppercase tracking-[0.2em] mb-4 font-medium" }, "Faça o Download"), React.createElement("h2", { className: "text-3xl md:text-5xl lg:text-6xl font-medium text-white leading-tight max-w-4xl mx-auto" }, "Instale o ", React.createElement("span", { className: "text-red-500 font-bold" }, "aplicativo"), " na sua Smart TV, no celular ou em outro dispositivo.")), React.createElement("nav", { "aria-label": "Instalação por aparelho", className: "inst-platforms" }, dispositivos.map((d) => React.createElement("a", { href: guiaURL(d), key: d.id, "aria-label": "Instalação em " + d.nome }, d.icone && React.createElement("i", { "aria-hidden": "true", className: d.icone }), React.createElement("span", { className: d.estilo }, d.marca || d.nome)))), React.createElement("p", { className: "text-center text-sm text-gray-400 mt-10" }, "Escolha seu dispositivo para ver o passo a passo. ", React.createElement("button", { className: "underline text-white", onClick: () => onOpenInstallHelp("Outro dispositivo ou navegador") }, "Preciso de ajuda com outro aparelho")), React.createElement("button", { className: "tutorial-link", onClick: openTutorial }, React.createElement("i", { className: "fa-solid fa-list-ol", "aria-hidden": "true" }), " Ver tutoriais por aparelho")));
 };
 const AppShowcaseSection = ({ openCatalog }) => {
-  return React.createElement("section", { className: "app-section jump-target", id: "aplicativo" }, React.createElement("div", { className: "app-phone" }, React.createElement("h3", { className: "app-phone-title" }, React.createElement("i", { className: "fa-solid fa-play-circle" }), "Experimente."), React.createElement("div", { className: "app-phone-container" }, React.createElement(InteractivePhone, null)), React.createElement("button", { className: "expand-catalog", onClick: openCatalog }, React.createElement("svg", { width: "15", height: "15", fill: "none", stroke: "currentColor", strokeWidth: "1.6", viewBox: "0 0 20 20", "aria-hidden": "true" }, React.createElement("path", { d: "M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" })), " Ampliar catálogo")), React.createElement("div", { className: "app-content" }, React.createElement("div", { className: "app-logo" }), React.createElement("h2", { className: "app-title" }, "Para curtir ", React.createElement("span", null, "onde"), React.createElement("br", null), "e ", React.createElement("span", null, "quando"), " quiser"), React.createElement("p", { className: "app-text" }, "Veja a demonstração no celular. Deslize pelas fileiras de filmes e séries e toque em uma capa. Quando o celular virar, aperte o play para assistir ao trailer. Para usar no Android ou iOS, peça ajuda à nossa equipe."), React.createElement("div", { className: "store-buttons" }, React.createElement("a", { href: "#instalacao/apple", className: "store-btn cursor-pointer" }, React.createElement("i", { className: "fa-brands fa-apple" }), React.createElement("div", { className: "btn-text" }, React.createElement("small", null, "Como instalar"), React.createElement("strong", null, "App Store"))), React.createElement("a", { href: "#instalacao/android", className: "store-btn cursor-pointer" }, React.createElement("i", { className: "fa-brands fa-google-play" }), React.createElement("div", { className: "btn-text" }, React.createElement("small", null, "Como instalar"), React.createElement("strong", null, "Google Play")))), React.createElement("p", { className: "extra-text" }, "Filmes, séries, doramas, documentários, animes e esportes. A vitrine é ilustrativa. Consulte a disponibilidade do que você quer assistir antes de assinar.")));
+  return React.createElement("section", { className: "app-section jump-target", id: "aplicativo" }, React.createElement("div", { className: "app-phone" }, React.createElement("h3", { className: "app-phone-title" }, React.createElement("i", { className: "fa-solid fa-play-circle" }), "Experimente."), React.createElement("div", { className: "app-phone-container" }, React.createElement(InteractivePhone, null)), React.createElement("button", { className: "expand-catalog", onClick: openCatalog }, React.createElement("svg", { width: "15", height: "15", fill: "none", stroke: "currentColor", strokeWidth: "1.6", viewBox: "0 0 20 20", "aria-hidden": "true" }, React.createElement("path", { d: "M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" })), " Ampliar catálogo")), React.createElement("div", { className: "app-content" }, React.createElement("div", { className: "app-logo" }), React.createElement("h2", { className: "app-title" }, "Para curtir ", React.createElement("span", null, "onde"), React.createElement("br", null), "e ", React.createElement("span", null, "quando"), " quiser"), React.createElement("p", { className: "app-text" }, "Veja a demonstração no celular. Deslize pelas fileiras de filmes e séries e toque em uma capa. Quando o celular se abrir, aperte o play para assistir ao trailer. Para usar no Android ou iOS, peça ajuda à nossa equipe."), React.createElement("div", { className: "store-buttons" }, React.createElement("a", { href: "#instalacao/apple", className: "store-btn cursor-pointer" }, React.createElement("i", { className: "fa-brands fa-apple" }), React.createElement("div", { className: "btn-text" }, React.createElement("small", null, "Como instalar"), React.createElement("strong", null, "App Store"))), React.createElement("a", { href: "#instalacao/android", className: "store-btn cursor-pointer" }, React.createElement("i", { className: "fa-brands fa-google-play" }), React.createElement("div", { className: "btn-text" }, React.createElement("small", null, "Como instalar"), React.createElement("strong", null, "Google Play")))), React.createElement("p", { className: "extra-text" }, "Filmes, séries, doramas, documentários, animes e esportes. A vitrine é ilustrativa. Consulte a disponibilidade do que você quer assistir antes de assinar.")));
 };
 const EconomySection = () => {
   const brands = [
@@ -1464,7 +1695,7 @@ const PricingSection = ({ numeros, setNumeros, onNavigate }) => {
     const economia = planos[0].prices[n - 1] * p.months - total;
     const variante = p.name + " " + ["I", "II", "III", "IV", "V"][n - 1];
     const prazo = p.months === 1 ? "1 mês" : p.months + " meses";
-    const mensagem = "Olá! Vim do site da GrowthUP+ Stream. Tenho interesse no plano " + variante + " (" + p.type.toLowerCase() + "), com " + textoTelas(n) + " por " + dinheiro(total) + " no total para " + prazo + ". Podem confirmar as condições?";
+    const pagamento = p.checkout[n - 1];
     return {
       ...p,
       n,
@@ -1472,7 +1703,7 @@ const PricingSection = ({ numeros, setNumeros, onNavigate }) => {
       economia,
       variante,
       prazo,
-      mensagem,
+      pagamento,
       screens: textoTelas(n),
       highlight: i === 3,
       tag: ["Começar", "Flexibilidade", "Conveniência", "Economia"][i],
@@ -1486,7 +1717,7 @@ const PricingSection = ({ numeros, setNumeros, onNavigate }) => {
     const item = el.children[i];
     el.scrollTo({ left: item.offsetLeft - (el.clientWidth - item.offsetWidth) / 2, behavior: "smooth" });
   };
-  return React.createElement("section", { className: "relative z-30 py-16 px-0 md:px-4 bg-[#050505] text-white flex flex-col items-center border-t border-white/5", id: "planos", ref: sectionRef }, React.createElement(RevealOnScroll, { className: "text-center max-w-4xl mx-auto mb-8 md:mb-16 relative px-4" }, React.createElement("h2", { className: "text-zinc-500 text-xs md:text-sm font-semibold tracking-[0.2em] uppercase mb-3" }, "PLANOS"), React.createElement("h2", { className: "text-4xl md:text-5xl font-extrabold mb-6 tracking-tight text-red-500 plan-pulse" }, "Escolha o seu plano"), React.createElement("p", { className: "text-zinc-300 text-base max-w-2xl mx-auto" }, "Selecione de 1 a 5 telas em cada plano. Cada dispositivo conectado conta como uma tela. O preço em destaque é o total do período.")), React.createElement("div", { className: "mobile-plans md:hidden", "aria-label": "Ir para o plano" }, plans.map((p, i) => React.createElement("button", { key: p.name, onClick: () => irParaPlano(i), "aria-pressed": i === activeIndex }, p.name))), React.createElement(RevealOnScroll, { className: "w-full" }, React.createElement(
+  return React.createElement("section", { className: "relative z-30 py-16 px-0 md:px-4 bg-[#050505] text-white flex flex-col items-center border-t border-white/5", id: "planos", ref: sectionRef }, React.createElement(RevealOnScroll, { className: "plans-intro text-center max-w-4xl mx-auto mb-8 md:mb-16 relative px-4" }, React.createElement("h2", { className: "plans-label text-zinc-500 text-xs md:text-sm font-semibold tracking-[0.2em] uppercase mb-3" }, "PLANOS"), React.createElement("h2", { className: "text-4xl md:text-5xl font-extrabold mb-6 tracking-tight text-red-500 plan-pulse" }, "Escolha o seu plano"), React.createElement("p", { className: "text-zinc-300 text-base max-w-2xl mx-auto" }, "Selecione de 1 a 5 telas em cada plano. Cada dispositivo conectado conta como uma tela. O preço em destaque é o total do período.")), React.createElement("div", { className: "mobile-plans md:hidden", "aria-label": "Ir para o plano" }, plans.map((p, i) => React.createElement("button", { key: p.name, onClick: () => irParaPlano(i), "aria-pressed": i === activeIndex }, p.name))), React.createElement(RevealOnScroll, { className: "w-full" }, React.createElement(
     "div",
     {
       ref: carouselRef,
@@ -1501,15 +1732,14 @@ const PricingSection = ({ numeros, setNumeros, onNavigate }) => {
                                     ` }, plan.discount && React.createElement("div", { className: "absolute top-4 right-4 md:top-5 md:right-5 bg-red-600 text-white text-[9px] md:text-[10px] font-black px-3 py-1.5 rounded-full leading-tight text-center shadow-lg z-20" }, plan.discount), React.createElement("div", { className: "mb-4 md:mb-6" }, React.createElement("div", { className: "mb-1 h-5" }, plan.highlight ? React.createElement("span", { className: "text-red-400 plan-pulse text-[10px] md:text-xs font-black italic tracking-widest uppercase drop-shadow-[0_2px_4px_rgba(220,38,38,0.4)]" }, plan.tag) : React.createElement("span", { className: "text-zinc-500 text-[10px] md:text-xs font-bold uppercase tracking-widest" }, plan.tag)), React.createElement("h3", { className: "text-xl font-bold text-white mb-1 uppercase tracking-tight" }, "Plano ", plan.name), React.createElement("p", { className: "text-zinc-300 text-sm font-medium mb-4" }, plan.type, " • ", plan.screens), React.createElement("fieldset", { className: "screen-picker" }, React.createElement("legend", null, "Quantas telas?"), React.createElement("div", null, [1, 2, 3, 4, 5].map((n) => React.createElement("label", { key: n }, React.createElement("input", { type: "radio", name: "telas-" + plan.name, "aria-label": textoTelas(n), value: n, checked: n === plan.n, onChange: () => selecionar(idx, n) }), React.createElement("span", null, n))))), React.createElement("div", { "aria-live": "polite", "aria-atomic": "true" }, React.createElement("p", { className: "text-3xl md:text-4xl font-extrabold text-white tracking-tighter" }, dinheiro(plan.total)), React.createElement("p", { className: "text-zinc-300 text-sm mt-1" }, plan.months === 1 ? "por mês" : "por " + plan.prazo + " · média de " + dinheiro(Math.round(plan.total / plan.months)) + "/mês"), React.createElement("p", { className: "text-sm text-zinc-300 mt-2" }, plan.economia ? "Economize " + dinheiro(plan.economia) + " no período" : "Pagamento mensal"))), React.createElement(
       "a",
       {
-        href: contato(plan.mensagem),
-        "aria-label": "Assinar " + plan.variante + ", " + plan.screens + ", " + dinheiro(plan.total) + " pelo WhatsApp",
+        href: plan.pagamento,
+        "aria-label": "Assinar agora — " + plan.variante + ", " + plan.screens + ", " + dinheiro(plan.total) + " pela InfinitePay",
         target: "_blank",
         rel: "noopener noreferrer",
         className: `w-full font-extrabold text-sm md:text-sm py-2.5 md:py-3.5 rounded-lg mb-4 md:mb-6 uppercase tracking-wide text-center block transition-all ${plan.highlight ? "bg-red-600 text-white hover:opacity-90 shadow-lg shadow-red-900/50" : "bg-white text-black hover:bg-zinc-200"}`,
         onClick: () => trackInitiateCheckout(plan.variante, plan.total / 100)
       },
-      React.createElement("i", { className: "fab fa-whatsapp mr-2" }),
-      " Assinar agora"
+      "Assinar agora"
     ), React.createElement("div", { className: "mb-4 md:mb-8" }, React.createElement("div", { className: "flex justify-between items-center text-[8px] md:text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-2 md:mb-3" }, React.createElement("span", null, "Plataformas"), React.createElement("a", { href: "#plataformas", onClick: (e) => onNavigate(e, "plataformas"), className: "underline" }, "Ver referências")), React.createElement("div", { className: "grid grid-cols-5 gap-1.5 md:gap-2" }, React.createElement("div", { className: "logo-box group-hover:ring-2 group-hover:ring-red-500" }, React.createElement("span", { className: "font-geometric text-[10px] md:text-[13px] tracking-tighter font-black lowercase text-black" }, "max")), React.createElement("div", { className: "logo-box group-hover:ring-2 group-hover:ring-red-500 transition-all delay-75" }, React.createElement("img", { src: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg", alt: "Disney+", onError: (e) => {
       e.target.hidden = true;
       e.target.nextElementSibling.hidden = false;
@@ -1574,14 +1804,92 @@ const Footer = ({ openPrivacy, openTerms, openTutorial, onNavigate }) => {
   return React.createElement("footer", { className: "growth-footer" }, React.createElement("div", { id: "social-tooltip", ref: tooltipRef }), React.createElement("div", { className: "footer-container" }, React.createElement("div", { className: "footer-col flex flex-col items-center md:items-start text-center md:text-left" }, React.createElement("div", { className: "footer-logo justify-center md:justify-start w-full" }, React.createElement("span", { className: "footer-logo-box" }, "G"), React.createElement("span", { className: "logo-text" }, "GrowthUP", React.createElement("span", { className: "plus" }, "+"), React.createElement("span", { className: "brand-stream" }, " Stream"), " ", React.createElement(VerifiedBadge, { className: "ml-2 mt-1", size: 18 }))), React.createElement("ul", { className: "footer-contact flex flex-col items-center md:items-start w-full" }, React.createElement("li", null, React.createElement("svg", { className: "icon-footer", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("path", { d: "M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" })), React.createElement("a", { href: contato(), target: "_blank", rel: "noopener noreferrer" }, telefone)), React.createElement("li", null, React.createElement("svg", { className: "icon-footer", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("circle", { cx: "12", cy: "12", r: "10" }), React.createElement("polyline", { points: "12 6 12 12 16 14" })), "Segunda a sexta, das 8h às 22h"))), React.createElement("div", { className: "footer-col flex flex-col items-center md:items-start text-center md:text-left" }, React.createElement("h4", { className: "text-center md:text-left w-full" }, "Pagamento Seguro"), React.createElement("div", { className: "payment-grid justify-center md:justify-start w-full" }, ["Visa", "Mastercard", "Elo", "Hipercard", "American Express", "Pix", "Boleto", "Itaú", "Bradesco", "Banco do Brasil"].map((name, i) => React.createElement("div", { className: "payment-card", title: name, key: i }, React.createElement("img", { src: name === "Visa" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVdmb2REwkq88jlbdX8N_7I4UYbo-wGMLAgg&s" : name === "Mastercard" ? "https://newchoice.com.br/wp-content/uploads/2019/02/master-card.png" : name === "Elo" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwJg69eORTNYDiJiRvzDpXy84woEHhdrxAHg&s" : name === "Hipercard" ? "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Hipercard_logo.svg/1200px-Hipercard_logo.svg.png" : name === "American Express" ? "https://1000logos.net/wp-content/uploads/2016/10/American-Express-Color.png" : name === "Pix" ? "https://images.seeklogo.com/logo-png/39/2/pix-logo-png_seeklogo-392002.png" : name === "Boleto" ? "https://vectorseek.com/wp-content/uploads/2023/09/Boleto-Logo-Vector.svg-.png" : name === "Itaú" ? "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEC3xi3ITmg6ExgDPUiR_5dvX90EuMAnK8eg&s" : name === "Bradesco" ? "https://assets.b9.com.br/wp-content/uploads/2018/11/Bradesco-novo-logo1.jpg" : "https://static.wixstatic.com/media/b4cdae_f5df6aa4b17a432192637c7c4c353c3b~mv2.png/v1/fill/w_360,h_237,al_c,q_85,enc_avif,quality_auto/b4cdae_f5df6aa4b17a432192637c7c4c353c3b~mv2.png", onError: (e) => {
     e.target.hidden = true;
     e.target.nextElementSibling.hidden = false;
-  }, alt: name, loading: "lazy", decoding: "async" }), React.createElement("span", { hidden: true }, name)))), React.createElement("div", { className: "footer-warning flex-col md:flex-row items-center md:items-start text-center md:text-left" }, React.createElement("svg", { className: "icon-warning mb-2 md:mb-0", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("path", { d: "m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" }), React.createElement("line", { x1: "12", y1: "9", x2: "12", y2: "13" }), React.createElement("line", { x1: "12", y1: "17", x2: "12.01", y2: "17" })), React.createElement("span", null, "Confirme a forma de pagamento e o destinatário ", React.createElement("strong", null, "pelo WhatsApp da GrowthUP+ Stream"), " antes de pagar. Desconfie de ofertas externas."))), React.createElement("div", { className: "footer-col flex flex-col items-center md:items-start text-center md:text-left" }, React.createElement("h4", { className: "text-center md:text-left w-full" }, "Segurança"), React.createElement("div", { className: "flex flex-row items-center justify-center md:justify-start gap-5 md:gap-4 flex-wrap w-full mt-2 md:mt-0" }, React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/foE8qjy.png", alt: "Google Safe Browsing", className: "h-16 md:h-[60px] w-auto object-contain", loading: "lazy" }), React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/23m72aT.png", alt: "Site Blindado", className: "h-16 md:h-[60px] w-auto object-contain", loading: "lazy" }), React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/1NAgYWe.png", alt: "Certificado SSL", className: "h-16 md:h-[60px] w-auto object-contain", loading: "lazy" }), React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/4r8zcdg.png", alt: "Pagamento Seguro", className: "h-[80px] md:h-[85px] w-auto object-contain", loading: "lazy" }), React.createElement("div", { className: "transition-transform duration-200 hover:scale-105 inline-block" }, React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/e2pXahE.png", alt: "Selo Reclame Aqui", className: "h-20 md:h-[70px] w-auto object-contain rounded", loading: "lazy" }))))), React.createElement("div", { className: "footer-nav-bar" }, React.createElement("div", { className: "nav-bar-container" }, React.createElement("nav", { className: "footer-nav-links" }, React.createElement("a", { href: "#inicio", onClick: (e) => onNavigate(e, "inicio") }, "Início"), React.createElement("a", { href: "#plataformas", onClick: (e) => onNavigate(e, "plataformas") }, "Plataformas"), React.createElement("a", { href: "#aplicativo", onClick: (e) => onNavigate(e, "aplicativo") }, "Catálogo"), React.createElement("a", { href: "#planos", onClick: (e) => onNavigate(e, "planos") }, "Planos"), React.createElement("a", { href: "#video-tutorial-section", onClick: (e) => {
+  }, alt: name, loading: "lazy", decoding: "async" }), React.createElement("span", { hidden: true }, name))))), React.createElement("div", { className: "footer-col flex flex-col items-center md:items-start text-center md:text-left" }, React.createElement("h4", { className: "text-center md:text-left w-full" }, "Segurança"), React.createElement("div", { className: "flex flex-row items-center justify-center md:justify-start gap-5 md:gap-4 flex-wrap w-full mt-2 md:mt-0" }, React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/foE8qjy.png", alt: "Google Safe Browsing", className: "h-16 md:h-[60px] w-auto object-contain", loading: "lazy" }), React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/23m72aT.png", alt: "Site Blindado", className: "h-16 md:h-[60px] w-auto object-contain", loading: "lazy" }), React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/1NAgYWe.png", alt: "Certificado SSL", className: "h-16 md:h-[60px] w-auto object-contain", loading: "lazy" }), React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/4r8zcdg.png", alt: "Pagamento Seguro", className: "h-[80px] md:h-[85px] w-auto object-contain", loading: "lazy" }), React.createElement("div", { className: "transition-transform duration-200 hover:scale-105 inline-block" }, React.createElement("img", { referrerPolicy: "no-referrer", src: "https://i.imgur.com/e2pXahE.png", alt: "Selo Reclame Aqui", className: "h-20 md:h-[70px] w-auto object-contain rounded", loading: "lazy" }))))), React.createElement("div", { className: "footer-nav-bar" }, React.createElement("div", { className: "nav-bar-container" }, React.createElement("nav", { className: "footer-nav-links" }, React.createElement("a", { href: "#inicio", onClick: (e) => onNavigate(e, "inicio") }, "Início"), React.createElement("a", { href: "#plataformas", onClick: (e) => onNavigate(e, "plataformas") }, "Plataformas"), React.createElement("a", { href: "#aplicativo", onClick: (e) => onNavigate(e, "aplicativo") }, "Catálogo"), React.createElement("a", { href: "#planos", onClick: (e) => onNavigate(e, "planos") }, "Planos"), React.createElement("a", { href: "#video-tutorial-section", onClick: (e) => {
     e.preventDefault();
     openTutorial();
   } }, "Tutoriais"), React.createElement("a", { href: "#duvidas", onClick: (e) => onNavigate(e, "duvidas") }, "Dúvidas"), React.createElement("a", { href: "#parceria", onClick: (e) => onNavigate(e, "parceria"), className: "partner-entry" }, "Parceiro de tecnologia"), React.createElement("button", { onClick: openTerms }, "Termos e Condições de Uso"), React.createElement("button", { onClick: openPrivacy }, "Política de Privacidade")), React.createElement("div", { className: "social-icons" }, React.createElement("a", { href: contato(), "aria-label": "Falar pelo WhatsApp", target: "_blank", rel: "noopener noreferrer", className: "social-link whatsapp fill-icon", title: "WhatsApp", onClick: handleSocialLeave, onMouseEnter: (e) => handleSocialEnter(e, "WhatsApp", socialThemes["WhatsApp"]), onMouseMove: handleSocialMove, onMouseLeave: handleSocialLeave }, React.createElement("svg", { viewBox: "0 0 24 24", fill: "currentColor" }, React.createElement("path", { d: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" })))))), React.createElement("div", { className: "footer-bottom" }, React.createElement("div", { className: "bottom-container" }, React.createElement("div", { className: "flex flex-col md:flex-row items-center justify-between w-full gap-4" }, React.createElement("span", null, "© 2026 GrowthUP+ Stream. Todos os direitos reservados."), React.createElement("a", { className: "developer-link", href: "https://growthuphub.com/", target: "_blank", rel: "noopener noreferrer" }, "Developed by ", React.createElement("strong", null, "GrowthUP+ Hub"), " ", React.createElement("svg", { width: "14", height: "14", "aria-hidden": "true", viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: "1.5" }, React.createElement("path", { d: "M3 13 13 3M4 3h9v9" }))), React.createElement("a", { href: "#topo", onClick: (e) => onNavigate(e, "topo"), className: "flex items-center gap-2 text-gray-400 hover:text-white transition-colors" }, "Voltar ao topo ", React.createElement("svg", { width: "14", height: "14", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("path", { d: "M18 15l-6-6-6 6" })))))));
 };
 const Institucional = ({ aparelho }) => React.createElement("div", { className: "institution" }, React.createElement("header", null, React.createElement("a", { href: "#inicio", className: "footer-logo" }, React.createElement("span", { className: "footer-logo-box" }, "G"), React.createElement("span", { className: "logo-text" }, "GrowthUP", React.createElement("span", { className: "plus" }, "+"), React.createElement("span", { className: "brand-stream" }, " Stream"))), aparelho ? React.createElement("a", { href: "#video-tutorial-section", className: "back-home" }, "Voltar aos tutoriais") : React.createElement("a", { href: "#inicio", className: "back-home" }, "Voltar à GrowthUP+ Stream")), aparelho ? React.createElement(GuiaAparelho, { aparelho }) : React.createElement("main", null, React.createElement("p", { className: "uppercase text-red-400 tracking-widest text-sm font-semibold" }, "Parceiro de tecnologia"), React.createElement("h1", null, "Classe Play"), React.createElement("p", null, "O Classe Play fornece o aplicativo, a ativação por código e as ferramentas de gestão de dispositivos. O aplicativo é fornecido vazio."), React.createElement("p", null, "A GrowthUP+ Stream atua de forma independente e responde pelo atendimento aos próprios clientes. Não somos o suporte oficial do Classe Play."), React.createElement("a", { className: "btn-solid rounded-full px-6 py-3 inline-block font-semibold", href: "https://classeplay.com.br/", ...linkExterno }, "Visitar o site do Classe Play"), React.createElement("details", { className: "inst-partner" }, React.createElement("summary", null, "Tutoriais de instalação"), React.createElement(DeviceSelector, null))), React.createElement("footer", null, React.createElement("strong", null, "Parceiro independente Classe Play"), aparelho && React.createElement("a", { className: "back-home", href: "#parceria" }, "Sobre a parceria"), React.createElement("span", null, "GrowthUP+ Stream • Desde 2019")));
 const rotaInstitucional = () => location.hash === "#parceria" ? "parceria" : dispositivos.find((d) => guiaURL(d) === location.hash) || null;
+const usePageScroll = () => {
+  const travel = useRef({ raf: 0, wheel: null, leaving: null });
+  const interrupt = () => {
+    const current = travel.current;
+    cancelAnimationFrame(current.raf);
+    current.raf = 0;
+    current.wheel = null;
+    current.leaving?.cancel();
+    current.leaving = null;
+  };
+  useEffect(() => {
+    const current = travel.current;
+    const locked = () => document.body.style.overflow === "hidden" || document.querySelector("dialog[open]");
+    const onKeys = (e) => {
+      if (["Escape", "Tab", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) interrupt();
+    };
+    const move = (time) => {
+      const w = current.wheel;
+      if (!w || locked() || !w.area.isConnected) {
+        interrupt();
+        return;
+      }
+      const dt = Math.max(0, time - w.last);
+      w.last = Math.max(time, w.last);
+      w.pos += (w.to - w.pos) * (1 - Math.pow(2, -10 * dt / 1050));
+      const done = time - w.start >= 1050 || Math.abs(w.to - w.pos) < 0.45;
+      w.area.scrollTo({ top: done ? w.to : w.pos, behavior: "instant" });
+      if (done) {
+        current.raf = 0;
+        current.wheel = null;
+      } else current.raf = requestAnimationFrame(move);
+    };
+    const wheel = (e) => {
+      if (e.defaultPrevented || !e.cancelable || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || locked() || e.target.closest?.('input,textarea,select,[contenteditable],.main-links.is-open,[role="dialog"]')) {
+        interrupt();
+        return;
+      }
+      const inner = e.target.closest?.(".app-ui-scroll-content");
+      const area = inner && (e.deltaY < 0 ? inner.scrollTop > 0 : inner.scrollTop + inner.clientHeight < inner.scrollHeight - 1) ? inner : document.scrollingElement;
+      if (!area) return;
+      const max = Math.max(0, area.scrollHeight - area.clientHeight);
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? area.clientHeight : 1;
+      const delta = e.deltaY * unit * 0.9;
+      const prior = current.wheel;
+      const from = area.scrollTop;
+      const same = prior?.area === area && (prior.to - from) * delta > 0;
+      const to = Math.max(0, Math.min(max, (same ? prior.to : from) + delta));
+      if (to === from) {
+        interrupt();
+        return;
+      }
+      e.preventDefault();
+      const now = performance.now();
+      if (same) {
+        prior.to = to;
+        prior.start = now;
+        return;
+      }
+      interrupt();
+      current.wheel = { area, pos: from, to, start: now, last: now };
+      current.raf = requestAnimationFrame(move);
+    };
+    const inputs = ["touchstart", "pointerdown", "popstate", "hashchange", "blur"];
+    inputs.forEach((name) => window.addEventListener(name, interrupt, { passive: true }));
+    document.addEventListener("visibilitychange", interrupt);
+    window.addEventListener("keydown", onKeys);
+    window.addEventListener("wheel", wheel, { passive: false });
+    return () => {
+      interrupt();
+      inputs.forEach((name) => window.removeEventListener(name, interrupt));
+      document.removeEventListener("visibilitychange", interrupt);
+      window.removeEventListener("keydown", onKeys);
+      window.removeEventListener("wheel", wheel);
+    };
+  }, []);
+  return { travel, interrupt };
+};
 const Portal = () => {
+  const scroll = usePageScroll();
   const [rota, setRota] = useState(rotaInstitucional);
   const [numeros, setNumeros] = useState([1, 1, 1, 1]);
   const aparelho = rota && rota !== "parceria" ? rota : null;
@@ -1600,9 +1908,9 @@ const Portal = () => {
     });
     return () => cancelAnimationFrame(frame);
   }, [rota]);
-  return rota ? React.createElement(Institucional, { aparelho }) : React.createElement(App, { numeros, setNumeros });
+  return rota ? React.createElement(Institucional, { aparelho }) : React.createElement(App, { scroll, numeros, setNumeros });
 };
-const App = ({ numeros, setNumeros }) => {
+const App = ({ numeros, setNumeros, scroll }) => {
   const [dispositivo, setDispositivo] = useState("");
   const [menuAberto, setMenu] = useState(false);
   const [activationAnim, setActivationAnim] = useState("idle");
@@ -1649,18 +1957,8 @@ const App = ({ numeros, setNumeros }) => {
     setInstallHelpOpen(!isInstallHelpOpen);
     document.body.style.overflow = !isInstallHelpOpen ? "hidden" : "";
   };
-  const travel = useRef({ raf: 0, settle: 0, leaving: null });
-  const interrupt = () => {
-    const current = travel.current;
-    cancelAnimationFrame(current.raf);
-    clearTimeout(current.settle);
-    current.raf = 0;
-    if (current.leaving) {
-      current.leaving.cancel();
-      current.leaving = null;
-    }
-  };
-  const glide = (id, align = false) => {
+  const { travel, interrupt } = scroll;
+  const glide = (id) => {
     interrupt();
     const dest = document.getElementById(id);
     if (!dest) return;
@@ -1671,7 +1969,7 @@ const App = ({ numeros, setNumeros }) => {
       dest.offsetTop - (id === "video-tutorial-section" ? 84 : 0)
     ));
     const distance = Math.abs(target() - start);
-    const duration = align ? 330 : Math.min(1470, 610 + Math.sqrt(distance) * 8.6);
+    const duration = Math.min(1470, 610 + Math.sqrt(distance) * 8.6);
     let began;
     function move(time) {
       began ?? (began = time);
@@ -1704,39 +2002,6 @@ const App = ({ numeros, setNumeros }) => {
     setShowVideoSection(false);
     glide(targetId);
   };
-  useEffect(() => {
-    const onKeys = (e) => {
-      if (["Escape", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) interrupt();
-    };
-    const current = travel.current;
-    let last = scrollY;
-    const settle = () => {
-      const dy = scrollY - last;
-      last = scrollY;
-      clearTimeout(current.settle);
-      if (!dy || current.raf || current.leaving || document.body.style.overflow === "hidden") return;
-      current.settle = setTimeout(() => {
-        if (current.raf || current.leaving || document.querySelector("dialog[open]") || document.body.style.overflow === "hidden") return;
-        for (const id of ["inicio", "instalacao", "aplicativo", "diferenciais", "plataformas", "planos", "duvidas"]) {
-          const offset = document.getElementById(id).offsetTop - scrollY;
-          if (Math.abs(offset) > 2 && Math.abs(offset) < innerHeight * 0.18 && dy * offset > 0) {
-            glide(id, true);
-            break;
-          }
-        }
-      }, 160);
-    };
-    const inputs = ["wheel", "touchstart", "pointerdown", "popstate"];
-    inputs.forEach((name) => window.addEventListener(name, interrupt, { passive: true }));
-    window.addEventListener("keydown", onKeys);
-    window.addEventListener("scroll", settle, { passive: true });
-    return () => {
-      interrupt();
-      inputs.forEach((name) => window.removeEventListener(name, interrupt));
-      window.removeEventListener("keydown", onKeys);
-      window.removeEventListener("scroll", settle);
-    };
-  }, []);
   useEffect(() => {
     const esc = (e) => {
       if (e.key !== "Escape") return;
@@ -1811,38 +2076,42 @@ const App = ({ numeros, setNumeros }) => {
     let frame = 0;
     const draw = () => {
       frame = 0;
-      const h = window.innerHeight || 1;
+      const viewHeight = window.innerHeight || 1;
+      const h = video.parentElement.clientHeight || viewHeight;
       const y = Math.max(0, window.scrollY);
-      const total = Math.max(1, document.documentElement.scrollHeight - h);
+      const total = Math.max(1, document.documentElement.scrollHeight - viewHeight);
       const pct = Math.min(1, y / total);
-      const rect = section.getBoundingClientRect();
+      const rect = { top: section.offsetTop - y, height: section.offsetHeight };
       const t = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - h / 2) / h));
-      const leve = window.innerWidth < 768 ? 0.34 : 1;
+      const leve = window.innerWidth < 768 ? 0 : 1;
       progress.style.transform = "scaleX(" + pct + ")";
       wanted = pct;
       seek();
       const area = benefits2.getBoundingClientRect();
       const travelRoom = area.height - stage.offsetHeight;
-      const tall = stage.offsetHeight > h + 1;
+      const tall = window.innerWidth <= 960 || stage.offsetHeight > h + 1;
       stage.classList.toggle("unpinned", tall);
       const pinned = travelRoom > 1 && !tall;
       const advance = clamp(-area.top / Math.max(1, travelRoom));
+      const gridTop = pinned ? 0 : stage.querySelector(".benefit-grid").getBoundingClientRect().top;
       const next = steps.map((step, i) => {
         const initial = clamp((h * 0.66 - area.top) / (h * 0.55));
-        const f = pinned ? i === 0 ? initial : clamp((advance - (i - 1) * 0.3 - 0.065) / 0.21) : clamp((h * 0.89 - step.getBoundingClientRect().top) / (h * 0.25));
+        const f = pinned ? i === 0 ? initial : clamp((advance - (i - 1) * 0.3 - 0.065) / 0.21) : clamp((viewHeight * 0.94 - (gridTop + step.offsetTop)) / (h * 0.25));
         return f * f * (3 - 2 * f);
       });
       const reveal = scenes.map((el) => {
         const top = el.offsetTop - y, box = { top, bottom: top + el.offsetHeight };
-        return Math.min(clamp((h - box.top) / (0.38 * h)), clamp(box.bottom / (0.34 * h)));
+        return Math.min(clamp((viewHeight - box.top) / (0.32 * viewHeight)), clamp(box.bottom / (0.34 * h)));
       });
       scenes.forEach((el, i) => {
         const amount = reveal[i];
         const rounded = (1 - amount).toFixed(3);
+        if (el.id === "planos") el.classList.toggle("in-view", amount > 0);
         if (el.style.getPropertyValue("--away") !== rounded) el.style.setProperty("--away", rounded);
       });
       steps.forEach((step, i) => {
-        step.style.setProperty("--step", next[i].toFixed(4));
+        const amount = next[i].toFixed(4);
+        if (step.style.getPropertyValue("--step") !== amount) step.style.setProperty("--step", amount);
       });
       const count = Math.max(1, next.filter((f) => f > 0.46).length);
       const label = "0" + count + " / 04";
@@ -1855,7 +2124,7 @@ const App = ({ numeros, setNumeros }) => {
         sky.style.transform = "perspective(1600px) translate3d(" + -1.3 * Math.sin(y / h) + "%," + -4.8 * wave + "%," + 22 * (1 - Math.cos(y / h)) + "px) rotateX(" + -1.7 * wave + "deg)";
         dust.style.transform = "translate3d(" + 1.5 * wave + "%," + -12 * Math.sin(y / (h * 0.61)) + "%,0)";
       }
-      if (!phone.querySelector(".in-use")) phone.style.transform = "perspective(1200px) rotateY(" + -12 * t * leve + "deg) rotateX(" + 6 * t * leve + "deg) translateZ(" + -38 * t * t * leve + "px)";
+      if (!phone.querySelector(".in-use")) phone.style.transform = leve === 0 ? "none" : "perspective(1200px) rotateY(" + -12 * t * leve + "deg) rotateX(" + 6 * t * leve + "deg) translateZ(" + -38 * t * t * leve + "px)";
       if (pct > 0.5) setActivationAnim((v) => v === "idle" ? "blinking" : v);
       else if (pct < 0.15) setActivationAnim((v) => v === "idle" ? v : "idle");
     };

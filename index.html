@@ -153,7 +153,7 @@
         .app-phone-container { 
             position: relative; 
             transform: none; 
-            transition: transform 0.3s ease;
+            transition: none;
             
         }
         
@@ -511,7 +511,7 @@
         /* O espaço da tela externa permanece no fluxo durante a abertura do aparelho. */
         .phone-anchor{position:relative;width:min(318px,calc(100vw - 56px));aspect-ratio:5/7}
         .handset{container-type:inline-size}
-        .handset .app-ui-scroll-content{min-height:0;overscroll-behavior-y:auto}
+        .handset .app-ui-scroll-content{min-height:0;overscroll-behavior-y:contain}
         .movies-row,.plan-list{overscroll-behavior-x:contain}
         .handset,.phone-portrait{position:relative;width:100%;height:100%}
 
@@ -713,7 +713,8 @@
         .benefit-stage.unpinned{position:relative}
         #diferenciais:has(.unpinned){min-height:0}
         @media(max-height:520px) and (min-width:620px){.benefit-track{max-width:660px}}
-        .scroll-cue{position:absolute;bottom:max(18px,4vh);left:50%;margin-left:-22px;display:grid;place-items:center;width:44px;height:44px;color:#eee;animation:nextSection 2.8s ease-in-out infinite}
+        .scroll-cue{position:absolute;bottom:max(18px,4vh);left:50%;margin-left:-22px;display:grid;place-items:center;width:44px;height:44px;color:#eee;}
+        .scroll-cue>svg{animation:nextSection 2.8s ease-in-out infinite}
         @keyframes nextSection{0%,100%{transform:translateY(-4px);opacity:.58}50%{transform:translateY(5px);opacity:1}}
         .institution{animation:enterPage .66s cubic-bezier(.18,.68,.23,1) both}
         @keyframes enterPage{from{transform:translateY(22vh);opacity:0}to{transform:none;opacity:1}}
@@ -821,8 +822,6 @@
             .main-nav .btn-solid{padding-inline:9px;font-size:10px}
         }
         @media(min-width:961px){
-            #aplicativo{padding-block:100px 32px}
-            #aplicativo .phone-anchor{width:clamp(278px,calc((100svh - 216px) * 5 / 7),346px)}
             #inicio h1{font-weight:650}
         }
         @media(min-width:961px) and (max-height:690px){
@@ -954,13 +953,52 @@
         #rodape .footer-container{width:100%}
         #video-tutorial-section{position:relative;display:grid;align-items:center;z-index:10}
         #video-tutorial-section>section{padding-block:0}
-        #topo :is(#instalacao,#aplicativo,.benefit-stage,#plataformas,#aviso,#duvidas,#video-tutorial-section){padding-bottom:max(66px,7svh)}
+        #topo :is(#instalacao,.benefit-stage,#plataformas,#aviso,#duvidas,#video-tutorial-section){padding-bottom:max(66px,7svh)}
         #topo #planos{padding-bottom:52px}
         #topo .scroll-cue{bottom:clamp(7px,1.8svh,22px);z-index:2;scroll-margin-top:calc(100svh - 80px);touch-action:manipulation;transition:color .2s}
         #topo #inicio .scroll-cue{bottom:clamp(10px,3.5svh,38px)}
         #topo #planos .scroll-cue{bottom:3px}
         #topo .scroll-cue:is(:hover,:focus-visible){color:#ff5257}
         #topo .scroll-cue:focus-visible{outline:2px solid currentColor;border-radius:50%}
+        /* O Duo mantém a proporção 5:7. O espaço da seta não entra no cálculo do aparelho. */
+        #topo #aplicativo{padding-block:96px max(72px,7svh);gap:clamp(18px,3vw,34px)}
+        #aplicativo .app-logo:empty{display:none}
+        #aplicativo .app-phone-title{margin-bottom:23px;line-height:18px}
+        #aplicativo .expand-catalog{margin-top:16px;min-height:39px;line-height:18px}
+        #aplicativo .phone-anchor{width:clamp(226px,calc((100svh - 272px)*5/7),346px)}
+        #aplicativo .expand-catalog{scroll-margin-top:max(0px,100svh - 190px)}
+        #instalacao button{scroll-margin-top:max(0px,100svh - 260px)}
+        #topo #aplicativo>.scroll-cue{z-index:41;bottom:max(13px,1.8svh,env(safe-area-inset-bottom))}
+        @media(min-width:760px) and (max-width:960px){
+            #topo #aplicativo{grid-template-columns:1fr 1fr;max-width:850px;padding-inline:20px;text-align:left}
+            #aplicativo .app-content{align-items:flex-start}
+            #aplicativo .app-title{font-size:30px}
+            #aplicativo .app-text{font-size:14px;margin-bottom:16px}
+            #aplicativo .store-buttons{justify-content:flex-start;gap:9px}
+            #aplicativo .store-btn{width:auto;padding:10px 12px;gap:8px}
+            #aplicativo .phone-anchor{max-width:calc(50vw - 48px)}
+        }
+        @media(min-width:760px) and (max-height:600px){
+            #topo #aplicativo{padding-block:88px 64px}
+            #aplicativo .app-phone-title{margin-bottom:19px}
+            #aplicativo .expand-catalog{margin-top:10px}
+            #aplicativo .app-title{font-size:28px;margin-bottom:12px}
+            #aplicativo .app-text,#aplicativo .extra-text{font-size:13px;line-height:1.4;margin:0}
+            #aplicativo .store-buttons{margin-block:14px}
+            #aplicativo .phone-anchor{width:clamp(214px,calc((100svh - 245px)*5/7),253px)}
+        }
+        @media(max-width:759px){
+            #topo #aplicativo{display:flex;flex-direction:column;gap:0;padding:96px 20px max(14px,env(safe-area-inset-bottom))}
+            #aplicativo .app-phone{min-height:calc(100svh - 170px);width:100%}
+            #aplicativo .phone-anchor{width:min(318px,calc(100vw - 56px),max(216px,calc((100svh - 274px)*5/7)))}
+            #aplicativo .app-content{margin:72px auto 14px}
+            #aplicativo .store-buttons{gap:10px}
+            #aplicativo .store-btn{width:auto;padding:11px 12px;gap:8px}
+            #aplicativo .app-text,#aplicativo .app-title{margin-bottom:16px}
+            #aplicativo .extra-text{margin-top:16px}
+            #topo #aplicativo>.scroll-cue{order:3;position:sticky;left:auto;margin:0;flex:none;align-self:center}
+            #topo #aplicativo>.scroll-cue.reading:not(:focus-visible){visibility:hidden;pointer-events:none}
+        }
         /* A área fixa das frases fica abaixo do menu e não recebe cliques. */
         .chapter-transition{
             position:fixed;inset:0;z-index:42;display:grid;place-items:center;
@@ -978,6 +1016,34 @@
             will-change:transform,opacity;
         }
         .chapter-title span+span{color:#f54448}
+        .chapter-title{position:relative;isolation:isolate}
+        .chapter-title span{position:relative;z-index:1;backface-visibility:hidden}
+        .chapter-art{
+            position:absolute;left:50%;top:50%;width:min(116%,12.3em);height:auto;
+            overflow:visible;transform:translate(-50%,-50%);opacity:var(--ink,0);
+            pointer-events:none;contain:layout style;
+        }
+        .chapter-art .trace,.chapter-art .ink{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw))}
+        .chapter-art .ink{stroke-dashoffset:calc(1 - var(--detail))}
+        .chapter-art .fall{transform:translateY(calc(var(--phase)*84px))}
+        .chapter-art .reel{transform:translateX(calc(var(--phase)*var(--sign)*430px))}
+        .chapter-art .focus-frame,.chapter-art .crest,.chapter-art .fan,.chapter-art .screen-open,.chapter-art .small-screen{transform-origin:50% 50%}
+        .chapter-art .focus-frame{transform:scale(calc(1 + var(--phase)*-.42))}
+        .chapter-art .scanner{transform:translateY(calc(var(--phase)*417px))}
+        .chapter-art .orbit{transform:rotate(calc(var(--phase)*var(--sign)*39deg))}
+        .chapter-art .fan{transform:translateX(calc(var(--side)*172px*var(--spread))) translateY(calc(var(--side)*var(--phase)*44px)) rotate(calc(var(--side)*12deg*var(--spread)))}
+        .chapter-art .crest{transform:scale(calc(.95 + var(--phase)*.20))}
+        .chapter-art .reply{transform:translateY(calc(sin((var(--phase)*14 - var(--side)*1.2)*1rad)*12px))}
+        .chapter-art .screen-open{transform:scaleY(calc(.32 + var(--spread)*.68))}
+        .chapter-art .small-screen{transform:translateX(calc(58px + var(--phase)*-72px))}
+        .chapter-art .wave-bar{transform-box:fill-box;transform-origin:center;transform:scaleY(calc(.65 + sin((var(--phase)*18 + var(--n)*.73)*1rad)*.35))}
+        @media(max-width:759px){
+            .chapter-title[data-to="aplicativo"] .chapter-art{width:132%}
+            .chapter-title[data-to="video-tutorial-section"] span{font-size:.93em;left:-.26em}
+            .chapter-title[data-to="video-tutorial-section"] .chapter-art{width:104%}
+            .chapter-title[data-to="plataformas"] span:first-child{font-size:.92em}
+            .chapter-title[data-to="rodape"] .chapter-art{width:116%}
+        }
         .chapter-motion{
             opacity:var(--light);translate:0 var(--drift);
             scale:var(--size);transform-origin:center var(--pivot);
@@ -995,7 +1061,7 @@
             .chapter-transition{padding-top:75px}
         }
         @media(prefers-reduced-motion:reduce){
-            #topo .scroll-cue{animation-name:cueFade}
+            #topo .scroll-cue>svg{animation-name:cueFade}
             .chapter-title span{filter:none!important}
             .chapter-motion{scale:none}
         }
@@ -1879,6 +1945,74 @@ const smoothRange = (x, a, b) => {
   const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
   return u * u * (3 - 2 * u);
 };
+function paintTitle(title, t, reduced) {
+  const id = title.dataset.to;
+  const appear = smoothRange(t, 0.16, 0.365), disappear = smoothRange(t, 0.635, 0.84);
+  const phase = reduced ? 0 : (t - 0.5) * 2.95;
+  const prop = (name, n) => title.style.setProperty(name, n.toFixed(4));
+  prop("--phase", phase);
+  prop("--ink", appear * (1 - disappear) * 0.93);
+  prop("--draw", reduced ? 1 : smoothRange(t, 0.17, 0.48) * (1 - smoothRange(t, 0.61, 0.84)));
+  prop("--detail", reduced ? 1 : smoothRange(t, 0.29, 0.56));
+  prop("--spread", reduced ? 1 : smoothRange(t, 0.16, 0.465) * (1 - smoothRange(t, 0.56, 0.84)));
+  for (let i = 0; i < 2; i++) {
+    const line = title.children[i], side = i ? 1 : -1;
+    const enter = smoothRange(t, 0.204 + i * 0.036, 0.368 + i * 0.032);
+    const leave = smoothRange(t, 0.6 + i * 0.032, 0.76 + i * 0.036);
+    const off = 1 - enter - leave, fade = enter * (1 - leave), away = 1 - fade;
+    let x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, k = 1, clip = "";
+    if (!reduced) switch (id) {
+      case "instalacao":
+        y = -off * 1.3;
+        rx = off * 44;
+        z = -away * 75;
+        break;
+      case "aplicativo":
+        x = side * off * 3.1;
+        rz = -off * 5;
+        z = phase * 32;
+        break;
+      case "diferenciais":
+        z = off * 375;
+        k = 1 + off * 0.22;
+        y = side * away * 0.54;
+        break;
+      case "plataformas":
+        rx = -off * 78;
+        y = off * 1.04;
+        rz = off * 6;
+        break;
+      case "planos":
+        ry = off * side * 62;
+        x = -off * side * 1.4;
+        z = -away * 110;
+        break;
+      case "aviso":
+        y = side * away * 0.55;
+        clip = "inset(0 " + away * 49.9 + "%)";
+        k = 0.92 + fade * 0.08;
+        break;
+      case "duvidas":
+        x = side * off * 0.54;
+        y = off * 0.8;
+        k = 1 - away * 0.46;
+        rz = side * off * 11;
+        break;
+      case "video-tutorial-section":
+        ry = off * 33;
+        y = side * off * 0.9;
+        z = off * 205;
+        break;
+      default:
+        k = 0.78 + fade * 0.22;
+        z = phase * 108;
+        clip = "inset(0 0 " + away * 99 + "% 0)";
+    }
+    line.style.clipPath = clip;
+    line.style.opacity = fade.toFixed(4);
+    line.style.transform = "translate3d(" + x + "em," + y + "em," + z + "px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) rotateZ(" + rz + "deg) scale(" + k + ")";
+  }
+}
 function createChapterMotion() {
   const overlay = document.querySelector(".chapter-transition");
   const titles = new Map(Array.from(overlay.children, (el) => [el.dataset.to, el]));
@@ -1901,7 +2035,7 @@ function createChapterMotion() {
   const scene = (el, progress, distance, side) => {
     const node = el.id === "diferenciais" ? stage : el;
     if (!painted.includes(node)) painted.push(node);
-    const light = 1 - smoothRange(progress, 0.045, 0.295);
+    const light = 1 - smoothRange(progress, 0.02, 0.288);
     node.classList.add("chapter-motion");
     node.classList.toggle("covered", light < 0.42);
     node.style.setProperty("--light", light.toFixed(4));
@@ -1937,23 +2071,159 @@ function createChapterMotion() {
     }
     scene(from, t, length, 1);
     scene(to, 1 - t, length, -1);
-    const active = t > 0.208 && t < 0.792;
-    if (overlay.hidden === active) overlay.hidden = !active;
-    if (active) {
-      for (let i = 0; i < 2; i++) {
-        const line = title.children[i];
-        const entry = smoothRange(t, 0.208 + i * 0.04, 0.37 + i * 0.04);
-        const exit = smoothRange(t, 0.59 + i * 0.04, 0.752 + i * 0.04);
-        const alpha = entry * (1 - exit);
-        const direction = 1 - entry - exit;
-        line.style.opacity = alpha.toFixed(4);
-        line.style.transform = "translate3d(0," + (direction * (tilt.matches ? 0.12 : 0.54)).toFixed(3) + "em," + ((t - 0.5) * 105 - direction * 113) * (tilt.matches ? 0.17 : 1) + "px) rotateX(" + (direction * (tilt.matches ? 1.5 : 13)).toFixed(2) + "deg)";
-        line.style.filter = alpha > 0.997 || alpha < 3e-3 ? "none" : "blur(" + ((1 - alpha) * (viewport < 560 ? 3 : 5)).toFixed(2) + "px)";
-      }
-    }
+    const active = t > 0.16 && t < 0.84;
+    overlay.hidden = !active;
+    if (active) paintTitle(title, t, tilt.matches);
     const focus = tilt.matches ? 0 : Math.sin(Math.PI * t) ** 2;
     galaxy.style.setProperty("--approach", (1 + focus * 0.058).toFixed(4));
     return focus;
+  };
+}
+function pageStops() {
+  const viewport = innerHeight;
+  const max = Math.max(0, document.documentElement.scrollHeight - viewport);
+  const stops = [];
+  const sections = document.querySelectorAll("#topo > :is(#inicio,#instalacao,#aplicativo,#diferenciais,#plataformas,#planos,#aviso,#duvidas,#video-tutorial-section,#rodape)");
+  for (const el of sections) {
+    const y = Math.min(el.offsetTop, max);
+    const extra = Math.max(0, Math.min(max - y, el.offsetHeight - viewport));
+    const pinned = el.id === "diferenciais" && getComputedStyle(el.firstElementChild).position === "sticky";
+    const long = extra > Math.min(64, viewport * 0.1) || el.id === "rodape";
+    const count = pinned ? 3 : long ? Math.ceil(extra / (viewport * 0.72)) : 0;
+    stops.push({ el, y, fraction: 0 });
+    for (let j = 1; j <= count; j++) stops.push({ el, y: y + extra * j / count, fraction: j / count });
+  }
+  return stops;
+}
+function stepOnPage(dir, glide) {
+  const stops = pageStops(), here = scrollY, viewport = innerHeight;
+  const next = dir > 0 ? stops.find((s) => s.y > here + 6) : stops.reverse().find((s) => s.y < here - 6);
+  if (!next) return;
+  const bottom = next.el.offsetTop + Math.max(0, next.el.offsetHeight - viewport);
+  const inSection = here >= next.el.offsetTop - 6 && here <= bottom + 6;
+  glide(next.el.id, null, { fraction: next.fraction, dir, inSection });
+}
+function watchGestures(current, glide) {
+  const blocked = (el) => !document.getElementById("inicio") || document.body.style.overflow === "hidden" || document.querySelector("dialog[open],.main-links.is-open") || el?.closest?.('input,textarea,select,[contenteditable],[role="dialog"],.policy-overlay,.main-links.is-open') || (window.visualViewport?.scale || 1) > 1.02;
+  const canRead = (box, dir2) => box && (dir2 < 0 ? box.scrollTop > 1 : box.scrollHeight - box.clientHeight - box.scrollTop > 1);
+  const page = (dir2) => {
+    if (!current.raf && !current.leaving) stepOnPage(dir2, glide);
+  };
+  let last = -Infinity, pressure = 0, latched = false, dir = 0;
+  function wheel(e) {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !e.deltaY || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || blocked(e.target)) return;
+    const stamp = performance.now(), direction = Math.sign(e.deltaY);
+    const fresh = stamp - last > 175 || direction !== dir;
+    if (fresh) {
+      pressure = 0;
+      latched = false;
+    }
+    last = stamp;
+    dir = direction;
+    if (!e.cancelable) return;
+    if (current.raf || latched) {
+      e.preventDefault();
+      latched = true;
+      return;
+    }
+    const box = e.target.closest?.(".app-ui-scroll-content");
+    if (canRead(box, dir)) {
+      pressure = 0;
+      return;
+    }
+    if (box && !fresh && pressure === 0) {
+      e.preventDefault();
+      return;
+    }
+    e.preventDefault();
+    pressure += Math.abs(e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    if (pressure >= 18) {
+      latched = true;
+      page(dir);
+    }
+  }
+  let touch = null;
+  const resetTouch = () => {
+    touch = null;
+  };
+  function start(e) {
+    if (e.touches.length !== 1 || blocked(e.target)) {
+      resetTouch();
+      return;
+    }
+    const finger = e.touches[0];
+    touch = { x: finger.clientX, y: finger.clientY, box: e.target.closest?.(".app-ui-scroll-content"), axis: null, done: !!current.raf };
+  }
+  function drag(e) {
+    if (!touch || e.touches.length !== 1 || e.defaultPrevented) {
+      resetTouch();
+      return;
+    }
+    const finger = e.touches[0];
+    const dx = touch.x - finger.clientX, dy = touch.y - finger.clientY;
+    if (!touch.axis) {
+      if (Math.abs(dx) >= Math.abs(dy) || canRead(touch.box, Math.sign(dy))) {
+        resetTouch();
+        return;
+      }
+      touch.axis = "y";
+    }
+    if (!e.cancelable) return;
+    e.preventDefault();
+    if (!touch.done && Math.abs(dy) >= 24) {
+      touch.done = true;
+      page(Math.sign(dy));
+    }
+  }
+  const keys = (e) => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || blocked(e.target)) return;
+    if (!["PageDown", "PageUp", "ArrowDown", "ArrowUp"].includes(e.key)) return;
+    if (e.target.closest?.('[role="radio"],[role="tab"],[role="menu"],.app-ui-scroll-content')) return;
+    e.preventDefault();
+    if (!e.repeat) page(e.key.endsWith("Down") ? 1 : -1);
+  };
+  let settleTimer = 0, dragging = false;
+  const settle = () => {
+    if (touch || dragging || current.raf || current.leaving || blocked(document.body)) return;
+    const here = scrollY;
+    const nearest = pageStops().reduce((closest, stop) => !closest || Math.abs(stop.y - here) < Math.abs(closest.y - here) ? stop : closest, null);
+    if (nearest && Math.abs(nearest.y - here) > 3) {
+      glide(nearest.el.id, null, { fraction: nearest.fraction, dir: 0, inSection: true });
+    }
+  };
+  const schedule = () => {
+    clearTimeout(settleTimer);
+    if (!current.raf && !dragging) settleTimer = setTimeout(settle, 185);
+  };
+  const hold = (e) => {
+    if (e.pointerType === "mouse") dragging = true;
+  };
+  const release = () => {
+    if (dragging) {
+      dragging = false;
+      schedule();
+    }
+  };
+  current.paging = true;
+  const bindings = [
+    ["wheel", wheel, false],
+    ["touchstart", start, true],
+    ["touchmove", drag, false],
+    ["touchend", resetTouch, true],
+    ["touchcancel", resetTouch, true],
+    ["keydown", keys, false],
+    ["pointerdown", hold, true],
+    ["pointerup", release, true],
+    ["pointercancel", release, true],
+    ["blur", release, true],
+    ["scroll", schedule, true],
+    ["resize", schedule, true]
+  ];
+  for (const [name, fn, passive] of bindings) window.addEventListener(name, fn, { passive });
+  return () => {
+    current.paging = false;
+    clearTimeout(settleTimer);
+    for (const [name, fn] of bindings) window.removeEventListener(name, fn);
   };
 }
 const usePageScroll = () => {
@@ -1971,6 +2241,7 @@ const usePageScroll = () => {
     const current = travel.current;
     const locked = () => document.body.style.overflow === "hidden" || document.querySelector("dialog[open]");
     const onKeys = (e) => {
+      if (current.paging && ["PageUp", "PageDown", "ArrowUp", "ArrowDown"].includes(e.key)) return;
       if (["Escape", "Tab", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) interrupt();
     };
     const move = (time) => {
@@ -1990,6 +2261,7 @@ const usePageScroll = () => {
       } else current.raf = requestAnimationFrame(move);
     };
     const wheel = (e) => {
+      if (current.paging) return;
       if (e.defaultPrevented || !e.cancelable || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || locked() || e.target.closest?.('input,textarea,select,[contenteditable],.main-links.is-open,[role="dialog"]')) {
         interrupt();
         return;
@@ -2023,7 +2295,11 @@ const usePageScroll = () => {
       current.wheel = { area, pos: from, to, start: now, last: now };
       current.raf = requestAnimationFrame(move);
     };
-    const inputs = ["touchstart", "pointerdown", "popstate", "hashchange", "blur"];
+    const inputs = ["popstate", "hashchange", "blur"];
+    const pointer = (e) => {
+      if (!current.paging || current.leaving || e.pointerType === "mouse" && e.clientX >= document.documentElement.clientWidth) interrupt();
+    };
+    window.addEventListener("pointerdown", pointer, { passive: true });
     inputs.forEach((name) => window.addEventListener(name, interrupt, { passive: true }));
     document.addEventListener("visibilitychange", interrupt);
     window.addEventListener("keydown", onKeys);
@@ -2031,6 +2307,7 @@ const usePageScroll = () => {
     return () => {
       interrupt();
       inputs.forEach((name) => window.removeEventListener(name, interrupt));
+      window.removeEventListener("pointerdown", pointer);
       document.removeEventListener("visibilitychange", interrupt);
       window.removeEventListener("keydown", onKeys);
       window.removeEventListener("wheel", wheel);
@@ -2056,7 +2333,18 @@ const Portal = () => {
       if (rota || hash === "inicio" || !hash) window.scrollTo({ top: 0, behavior: "instant" });
       else if (document.getElementById(hash)) window.scrollTo({ top: document.getElementById(hash).offsetTop, behavior: "instant" });
     });
-    return () => cancelAnimationFrame(frame);
+    const alignHash = () => {
+      const id = location.hash.slice(1);
+      if (!rota && ["instalacao", "aplicativo", "diferenciais"].includes(id)) {
+        const node = document.getElementById(id);
+        if (node) window.scrollTo({ top: node.offsetTop, behavior: "instant" });
+      }
+    };
+    window.addEventListener("hashchange", alignHash);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", alignHash);
+    };
   }, [rota]);
   return rota ? React.createElement(Institucional, { aparelho }) : React.createElement(App, { scroll, numeros, setNumeros });
 };
@@ -2071,9 +2359,76 @@ const chapterCopy = {
   "video-tutorial-section": ["Ver tutoriais por aparelho", "Como instalar", "no seu aparelho"],
   rodape: ["Ir para o rodapé", "Estamos aqui", "para ajudar"]
 };
+const ChapterArt = ({ id }) => {
+  const red = "#ff454b", soft = "#fff";
+  let art;
+  switch (id) {
+    case "instalacao":
+      art = React.createElement("g", null, React.createElement("path", { className: "trace", pathLength: "1", d: "M200 383v24a22 22 0 0022 22h556a22 22 0 0022-22v-24", opacity: ".64", strokeWidth: "3" }), React.createElement("path", { className: "ink", pathLength: "1", d: "M220 429H779", strokeWidth: "7" }), React.createElement("g", { className: "fall" }, React.createElement("path", { d: "M500 11v89m-32-32 32 32 32-32", strokeWidth: "8" }), React.createElement("path", { d: "M470 33l30 30 30-30", opacity: ".28", strokeWidth: "5" })));
+      break;
+    case "aplicativo":
+      art = [-1, 1].map((sign) => React.createElement("g", { key: sign, transform: "rotate(-6 500 250) translate(0 " + (250 + sign * 244) + ")" }, React.createElement("g", { className: "reel", style: { "--sign": sign } }, React.createElement("path", { d: "M-620 -83H1620M-620 83H1620", strokeWidth: "2", opacity: ".46" }), React.createElement("path", { d: "M-620 -69H1620M-620 69H1620", stroke: soft, strokeWidth: "7", strokeLinecap: "butt", strokeDasharray: "13 14", opacity: ".37" }), Array.from({ length: 14 }, (_, i) => React.createElement(
+        "image",
+        {
+          key: i,
+          href: vitrine[0][(i + (sign === 1 ? 2 : 0)) % 4].cover,
+          x: -556 + i * 153,
+          y: "-54",
+          width: "146",
+          height: "108",
+          preserveAspectRatio: "xMidYMin slice",
+          opacity: ".56"
+        }
+      )))));
+      break;
+    case "diferenciais":
+      art = React.createElement("g", { className: "focus-frame" }, React.createElement("rect", { x: "94", y: "48", width: "812", height: "402", rx: "32", opacity: ".31", strokeWidth: "2" }), React.createElement("path", { strokeWidth: "8", d: "M90 120V74q0-30 30-30h70m620 0h70q30 0 30 30v46m0 259v45q0 28-30 28h-70m-620 0h-70q-30 0-30-28v-45" }), React.createElement("path", { d: "M358 482H642M454 451l-20 31m112-31 20 31", opacity: ".6", strokeWidth: "4" }), React.createElement("g", { className: "scanner" }, React.createElement("path", { d: "M97 250H903", opacity: ".2" }), React.createElement("path", { d: "M81 250h27m784 0h27", strokeWidth: "6" })));
+      break;
+    case "plataformas":
+      art = React.createElement("g", { transform: "translate(500 250) rotate(-16)" }, [0, 1, 2].map((i) => React.createElement("g", { key: i, className: "orbit", style: { "--sign": i === 1 ? -1 : 1 } }, React.createElement("ellipse", { rx: 420 + i * 64, ry: 218 + i * 39, opacity: 0.38 - i * 0.08, strokeWidth: i === 0 ? 2.2 : 1.6 }), React.createElement("ellipse", { rx: 420 + i * 64, ry: 218 + i * 39, pathLength: "100", strokeDasharray: "8 42", strokeDashoffset: i * 14, strokeWidth: "5", stroke: i === 1 ? soft : red, opacity: ".8" }))));
+      break;
+    case "planos":
+      art = [-1.5, -0.5, 0.5, 1.5].map((n, i) => React.createElement("g", { key: n, className: "fan", style: { "--side": n } }, React.createElement("rect", { x: "371", y: "38", width: "258", height: "413", rx: "25", fill: "#100e11", fillOpacity: ".65", strokeWidth: "2.5", opacity: ".65" }), React.createElement("g", { strokeWidth: "8" }, React.createElement("path", { d: "M398 79h46", opacity: ".9" }), React.createElement("path", { d: "M398 410h86", stroke: soft, opacity: ".22" })), React.createElement("circle", { cx: "599", cy: "79", r: "7", fill: i === 3 ? red : soft, opacity: ".6" })));
+      break;
+    case "aviso":
+      art = React.createElement("g", { className: "crest" }, React.createElement("path", { className: "trace", pathLength: "1", d: "M500 489C312 402 290 335 290 78L500 10L710 78C710 335 688 402 500 489Z", strokeWidth: "4", opacity: ".75" }), React.createElement("path", { d: "M500 462C354 391 319 323 319 100L500 39L681 100C681 323 646 391 500 462Z", strokeWidth: "1.7", opacity: ".47" }), React.createElement("path", { className: "ink", pathLength: "1", d: "M464 377l25 24 49-51", strokeWidth: "9", stroke: soft }));
+      break;
+    case "duvidas":
+      art = React.createElement("g", null, React.createElement("path", { className: "trace", pathLength: "1", strokeWidth: "4", opacity: ".8", d: "M267 391l-61 52 5-88a154 154 0 01-50-120c0-132 152-209 338-209s340 78 340 209-154 206-340 206c-66 0-126-7-178-26" }), [-1, 0, 1].map((n) => React.createElement("circle", { className: "reply", key: n, style: { "--side": n }, cx: 500 + n * 40, cy: "88", r: "10", fill: n ? red : soft })));
+      break;
+    case "video-tutorial-section":
+      art = React.createElement("g", null, React.createElement("g", { className: "screen-open" }, React.createElement("rect", { x: "110", y: "60", rx: "25", width: "763", height: "361", opacity: ".68", strokeWidth: "4" }), React.createElement("path", { d: "M56 432h842l-25 20H91Z", opacity: ".62", strokeWidth: "3" })), React.createElement("g", { className: "small-screen" }, React.createElement("rect", { x: "772", y: "169", width: "145", height: "287", rx: "21", strokeWidth: "5", fill: "#0b090d" }), React.createElement("path", { d: "M826 190h37M826 435h37", strokeWidth: "5", stroke: soft })));
+      break;
+    default:
+      art = [-1, 1].map((sign) => React.createElement("g", { key: sign, transform: "translate(500 250) scale(" + sign + " 1)" }, Array.from({ length: 17 }, (_, i) => React.createElement(
+        "path",
+        {
+          key: i,
+          className: "wave-bar",
+          style: { "--n": i },
+          d: "M" + (374 + i * 16) + " -" + (30 + 90 * Math.sin(i * 0.48) ** 2) + "v" + (60 + 180 * Math.sin(i * 0.48) ** 2),
+          strokeWidth: "6",
+          opacity: 0.92 - i * 0.043
+        }
+      ))));
+  }
+  return React.createElement(
+    "svg",
+    {
+      className: "chapter-art",
+      viewBox: "0 0 1000 500",
+      fill: "none",
+      stroke: red,
+      strokeLinecap: "round",
+      strokeLinejoin: "round",
+      focusable: "false"
+    },
+    art
+  );
+};
 const ChapterTitles = React.memo(
   () => React.createElement("div", { className: "chapter-transition", "aria-hidden": "true", hidden: true }, Object.entries(chapterCopy).map(
-    ([id, [, line, accent]]) => React.createElement("div", { className: "chapter-title", "data-to": id, key: id, hidden: true }, React.createElement("span", null, line), " ", React.createElement("span", null, accent))
+    ([id, [, line, accent]]) => React.createElement("div", { className: "chapter-title", "data-to": id, key: id, hidden: true }, React.createElement("span", null, line), " ", React.createElement("span", null, accent), React.createElement(ChapterArt, { id }))
   ))
 );
 const App = ({ numeros, setNumeros, scroll }) => {
@@ -2124,21 +2479,22 @@ const App = ({ numeros, setNumeros, scroll }) => {
     document.body.style.overflow = !isInstallHelpOpen ? "hidden" : "";
   };
   const { travel, interrupt } = scroll;
-  const glide = (id, fromCue = null) => {
+  const glide = (id, fromCue = null, stop = null) => {
     interrupt();
     const dest = document.getElementById(id);
     if (!dest) return;
     const current = travel.current;
     const start = scrollY;
     const limit = () => Math.max(0, document.documentElement.scrollHeight - innerHeight);
-    const target = () => Math.min(limit(), dest.offsetTop);
+    const target = () => Math.min(limit(), dest.offsetTop + (stop?.fraction || 0) * Math.max(0, dest.offsetHeight - innerHeight));
     const distance = Math.abs(target() - start);
     const nearby = chapterCopy[id] && dest.previousElementSibling;
-    const source = fromCue || (nearby && distance < innerHeight * 1.65 && start >= nearby.offsetTop - 2 && start < target() ? nearby : null);
+    const source = fromCue || (!stop?.inSection && nearby && distance < innerHeight * 1.85 && start >= nearby.offsetTop - 2 && start < target() ? nearby : null);
     const leg = source ? chapterBounds(source, dest, innerHeight, limit()) : null;
-    const showTitle = leg && start < leg.start + leg.length * 0.12;
-    const approach = showTitle ? Math.min(1160, Math.max(0, (leg.start - start) / innerHeight) * 720) : 0;
-    const duration = showTitle ? approach + 2110 : Math.min(1550, 610 + Math.sqrt(distance) * 8.6);
+    const back = stop?.dir < 0 && !stop.inSection;
+    const showTitle = back || leg && start < leg.start + leg.length * 0.12;
+    const approach = showTitle && !back ? Math.min(940, Math.max(0, (leg.start - start) / innerHeight) * 650) : 0;
+    const duration = stop?.inSection ? Math.min(680, 330 + distance * 0.6) : showTitle ? approach + 1640 : Math.min(1550, 610 + Math.sqrt(distance) * 8.6);
     current.skipTitles = !showTitle && distance > innerHeight * 1.65;
     let began;
     function move(time) {
@@ -2147,20 +2503,19 @@ const App = ({ numeros, setNumeros, scroll }) => {
       const p = !duration || distance < 2 ? 1 : Math.min(1, elapsed / duration);
       let top;
       if (showTitle && p < 1) {
-        const bounds = chapterBounds(source, dest, innerHeight, limit());
-        const entry = approach > 0 ? bounds.start : start;
-        if (elapsed < approach) top = start + (entry - start) * smoothRange(elapsed, 0, approach);
-        else {
-          const q = (elapsed - approach) / 2110;
-          const eased = 0.32 * smoothRange(q, 0, 0.35) + 0.36 * smoothRange(q, 0.08, 0.92) + 0.32 * smoothRange(q, 0.65, 1);
-          top = entry + (bounds.end - entry) * eased;
-        }
+        const lead = approach > 0 ? Math.max(0, chapterBounds(source, dest, innerHeight, limit()).start - start) : 0;
+        const run = target() - start - lead;
+        const enter = smoothRange(elapsed, 0, approach + 540);
+        const middle = smoothRange(elapsed, approach * 0.6, duration);
+        const leave = smoothRange(elapsed, approach + 1100, duration);
+        top = start + (lead + run * 0.32) * enter + run * (0.36 * middle + 0.32 * leave);
       } else top = start + (target() - start) * p * p * p * (10 + p * (-15 + p * 6));
       window.scrollTo({ top, behavior: "instant" });
       if (p < 1) current.raf = requestAnimationFrame(move);
       else {
         current.raf = 0;
         current.skipTitles = false;
+        if (stop && stop.dir !== 0 && location.hash && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
         if (fromCue) {
           dest.tabIndex = -1;
           dest.focus({ preventScroll: true, focusVisible: false });
@@ -2169,6 +2524,7 @@ const App = ({ numeros, setNumeros, scroll }) => {
     }
     current.raf = requestAnimationFrame(move);
   };
+  useEffect(() => watchGestures(travel.current, glide), [travel]);
   const handleSmoothScroll = (e, targetId) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     e.preventDefault();
@@ -2262,6 +2618,8 @@ const App = ({ numeros, setNumeros, scroll }) => {
     }).catch(fallback);
     const phone = document.querySelector(".app-section .app-phone-container");
     const section = document.getElementById("aplicativo");
+    const appCue = section.querySelector(".scroll-cue");
+    const appStack = matchMedia("(max-width:759px)");
     const sky = document.querySelector(".galaxy-depth");
     const dust = document.querySelector(".spores-container");
     const progress = document.querySelector(".scroll-fill");
@@ -2285,12 +2643,15 @@ const App = ({ numeros, setNumeros, scroll }) => {
       stage.classList.toggle("unpinned", tall);
       const pinned = travelRoom > 1 && !tall;
       const advance = clamp(-area.top / Math.max(1, travelRoom));
-      const gridTop = pinned ? 0 : stage.querySelector(".benefit-grid").getBoundingClientRect().top;
+      const grid = stage.querySelector(".benefit-grid");
+      const gridTop = pinned ? 0 : area.top + grid.offsetTop;
       const next = steps.map((step, i) => {
         const initial = clamp((h * 0.66 - area.top) / (h * 0.55));
         const f = pinned ? i === 0 ? initial : clamp((advance - (i - 1) * 0.3 - 0.065) / 0.21) : clamp((viewHeight * 0.94 - (gridTop + step.offsetTop)) / (h * 0.25));
         return f * f * (3 - 2 * f);
       });
+      const edge = Math.min(-rect.top, rect.top + rect.height - viewHeight);
+      appCue.classList.toggle("reading", appStack.matches && edge > 26);
       const focus = chapters(y, viewHeight, total, travel.current.skipTitles);
       steps.forEach((step, i) => {
         const amount = next[i].toFixed(4);

@@ -663,8 +663,16 @@
         .benefit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:clamp(16px,2vw,32px)}
         .benefit-grid>.reveal-element{height:100%;min-width:0}
         .benefit-card{height:100%;min-width:0;transition:transform .44s ease,background-color .4s,border-color .4s}
-        .benefit-card h3{line-height:1.32;min-height:2.64em;text-wrap:balance}
-        .benefit-card p{color:#a1a1aa}
+        .benefit-card h3{
+            margin:0 0 14px;
+            font-size:clamp(21px,2.2vw,25px);
+            line-height:1.12;
+            letter-spacing:-.04em;
+            font-weight:800;
+            color:#fff;
+            text-wrap:balance;
+        }
+        .benefit-card h3 span{display:block}
         .benefit-card:hover{transform:translateY(-5px)}
         #plataformas .brand-card-item{transition:transform .55s cubic-bezier(.22,.62,.31,1),color .46s ease,opacity .44s ease,filter .55s ease,box-shadow .5s ease;transform:scale(1);transform-origin:center;cursor:default}
         #plataformas .brand-card-item:is(:hover,:focus-visible){transform:translateY(-2px) scale(1.09);opacity:1;filter:grayscale(0) brightness(1)}
@@ -672,9 +680,9 @@
         #plataformas .brand-card-item.brand-espn:hover img{filter:brightness(1) invert(0)!important}
         #plataformas .brand-card-item img{filter:brightness(0) invert(1) drop-shadow(0 0 0 transparent)}
         .phone-portrait{display:flex;flex-direction:column}
-        @media(max-width:1140px){.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.benefit-card h3{min-height:0}}
+        @media(max-width:960px){.benefit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(max-width:767px){.test-hint{top:calc(100% + 14px);font-size:.56rem}.test-hint i{font-size:.82rem}}
-        @media(max-width:620px){.benefit-grid{grid-template-columns:minmax(0,1fr)}.benefit-card{padding:1.3rem}.benefit-card h3{margin-bottom:.5rem}}
+        @media(max-width:620px){.benefit-grid{grid-template-columns:minmax(0,1fr)}}
         .safety-notice{position:relative;z-index:20;background:#050505;padding:clamp(1.5rem,4vw,3.5rem) 24px}
         .notice-rule{max-width:1000px;margin:auto;border-block:1px solid #333;padding:clamp(1.9rem,3.8vw,3rem) 0;display:grid;grid-template-columns:minmax(220px,.82fr) minmax(0,1.55fr);gap:clamp(1.8rem,6vw,5rem)}
         .notice-label{display:flex;align-items:center;gap:.68rem;color:#f87171;font-size:.74rem;letter-spacing:.13em;font-weight:650;text-transform:uppercase}
@@ -763,7 +771,6 @@
             #instalacao .inst-platforms{max-width:860px;gap:20px 10px}
             #instalacao .inst-platforms a{min-height:44px}
             #planos .growth-plan :is(ul,p.text-sm),#inicio .text-sm,.benefit-card p,#instalacao p.text-sm{font-size:13px}
-            .benefit-card h3{font-size:16px}
             #inicio>div:last-of-type p{font-size:13.5px;line-height:1.55}
             .notice-rule{width:min(100%,850px);max-width:850px}
             .notice-body{font-size:14px}
@@ -776,15 +783,12 @@
             .institution .inst-guide li{font-size:15px}
             .policy-content :is(p,li){font-size:max(14px,1rem)}
         }
-        @media(min-width:961px) and (max-width:1140px){
-            .benefit-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-            .benefit-card h3{min-height:2.64em}
-        }
         @media(max-width:960px){
         #topo .galaxy{height:100lvh}
             .benefit-track{max-width:690px}
             .benefit-grid{gap:12px}
             .benefit-card{padding:1rem}
+            .benefit-card h3{font-size:clamp(22px,3.15vw,24px);margin-bottom:10px}
             .benefit-card p{font-size:13px}
             #inicio>div:last-of-type p{font-size:14px}
         }
@@ -796,10 +800,9 @@
             .main-nav .site-brand{letter-spacing:0}
             .benefit-stage{padding:90px 16px 28px}
             .step-guide{margin-bottom:15px}
-            .benefit-card{display:grid;grid-template-columns:24px 1fr;gap:4px 12px;padding:13px 15px;align-content:center}
-            .benefit-card>div{grid-row:span 2;margin:0}
-            .benefit-card svg{width:23px;height:23px}
-            .benefit-card h3{font-size:15px;margin:0}
+            .benefit-card{display:grid;gap:6px;padding:14px 16px;align-content:center}
+            .benefit-card h3{font-size:clamp(17px,5.3vw,22px);margin:0}
+            .benefit-card h3 span{display:inline}
             .benefit-step .benefit-card p{font-size:12.5px;line-height:1.38}
             #aplicativo{gap:38px}
             #instalacao,#plataformas,#duvidas,#planos{padding-block:100px 50px}
@@ -809,15 +812,22 @@
             .benefit-stage{padding-top:84px}
             .step-guide{margin-bottom:10px}
             .benefit-grid{gap:8px}
-            .benefit-step .benefit-card{gap:3px 8px;padding:clamp(6px,10svh - 53px,16px) 12px}
+            .benefit-step .benefit-card{gap:4px;padding:clamp(6px,10svh - 53px,16px) 12px}
         }
         @media(max-width:359px) and (max-height:640px){
             .benefit-stage{padding-inline:10px}
-            .benefit-step .benefit-card h3{font-size:14px}
+            .benefit-step .benefit-card h3{font-size:17px}
             .benefit-step .benefit-card p{font-size:12px;line-height:1.32}
         }
+        @media(max-width:620px) and (max-height:560px){
+            .benefit-stage{padding-top:94px}
+            .step-guide{margin-bottom:6px}
+            .benefit-grid{gap:6px}
+            .benefit-step .benefit-card{padding-block:4px;gap:3px}
+            .benefit-step .benefit-card h3{font-size:clamp(17px,5.3vw,18px)}
+            .benefit-step .benefit-card p{font-size:12px;line-height:1.28}
+        }
         @media(max-width:960px),(max-height:520px),(max-width:359px){
-        .benefit-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
             #inicio{padding-block:106px 65px}
             #inicio h1{margin-bottom:14px}
             .scroll-cue{bottom:8px}
@@ -1057,6 +1067,93 @@
             #planos{--plan-gap:clamp(5px,4svh - 22.5px,13px)}
             #planos .plans-intro,#planos .plans-intro p{max-width:100%}
         }
+        /* Apenas no carrossel de celular. O espaço dos cards fica reservado durante a leitura. */
+        @media(max-width:767px){
+            #topo #planos,#topo #duvidas{
+                min-height:100dvh;
+                padding-block:clamp(82px,10.5svh,98px) max(60px,env(safe-area-inset-bottom) + 48px);
+            }
+            #planos{--gap:clamp(5px,5svh - 28px,12px)}
+            #planos .plans-intro{
+                position:absolute;top:50%;top:min(50%,50dvh);translate:0 -50%;width:min(100%,430px);
+                padding-inline:clamp(22px,6.5vw,32px);margin:0;text-wrap:balance;
+                transition:opacity .25s ease,translate .32s ease;
+            }
+            #planos .plans-intro h2.plan-pulse{font-size:clamp(26px,7.7vw,36px);line-height:1.12;margin:0 0 17px}
+            #planos .plans-intro p{font-size:clamp(15px,4.1vw,17px);line-height:1.55}
+            #planos.plans-ready>.plans-intro{opacity:0;pointer-events:none;translate:0 calc(-50% - 12px)}
+            #planos:not(.plans-ready)>:not(.plans-intro){visibility:hidden;pointer-events:none;opacity:0;transition:none}
+            #planos.plans-ready>:not(.plans-intro){animation:showPlans .42s .18s ease-out both}
+            @keyframes showPlans{from{opacity:0;translate:0 16px}to{opacity:1;translate:0 0}}
+            #planos .mobile-plans{margin:0 auto var(--gap);gap:4px;padding:0}
+            #planos .mobile-plans button{min-height:clamp(36px,5svh,44px);font-size:14px;padding-inline:10px}
+            #planos .plan-list{padding:0 max(clamp(20px,9vw,38px),50% - 162px)!important;gap:14px}
+            #planos .card-bg{padding:calc(var(--gap) + 5px) clamp(12px,3.7vw,16px)}
+            #planos .card-bg>.mb-4,#planos .card-bg>a{margin-bottom:var(--gap)}
+            #planos .card-bg>.absolute{top:var(--gap);right:12px}
+            #planos .card-bg .h-5{height:16px;line-height:14px;margin:0 0 2px}
+            #planos .growth-plan h3{font-size:18px;line-height:1.2;margin-bottom:2px}
+            #planos .growth-plan h3+p{font-size:13px;line-height:1.3;margin-bottom:0}
+            #planos .screen-picker{margin-block:var(--gap)}
+            #planos .screen-picker legend{font-size:13px;line-height:1.3}
+            #planos .screen-picker>div{margin-top:5px}
+            #planos .screen-picker span{height:clamp(36px,5.35svh,44px);font-size:15px}
+            #planos .growth-plan [aria-live] p{font-size:13px;line-height:1.26;margin-top:3px}
+            #planos .growth-plan [aria-live] p:first-child{font-size:clamp(26px,3.8svh,31px);line-height:1.05;margin-top:0}
+            #planos .growth-plan [aria-live] p:nth-child(2){min-height:2.52em}
+            #planos .growth-plan .card-bg>a{padding-block:6px;min-height:clamp(40px,5.4svh,45px);font-size:13px}
+            #planos .card-bg .justify-between{margin-bottom:5px;font-size:10px}
+            #planos .logo-box{aspect-ratio:auto;height:clamp(32px,5svh,43px)}
+            #planos .growth-plan li{align-items:center;gap:8px;font-size:clamp(12px,3.35vw,13.5px);line-height:1.3}
+            #planos .growth-plan li svg{width:15px;height:15px;margin:0}
+            #planos .growth-plan li+li{margin-top:clamp(3px,2svh - 10px,7px)}
+            #planos>p{max-width:365px;margin:clamp(6px,1svh,10px) auto 0;padding:0 16px;font-size:12px;line-height:1.35;text-wrap:balance;color:#c5c5cd}
+
+            #duvidas>.container{padding-inline:clamp(12px,4vw,22px);max-width:560px}
+            #duvidas .text-center.mb-12{margin-bottom:clamp(10px,2.1svh,19px)}
+            #duvidas .text-center>span{font-size:11px;margin-bottom:5px;line-height:1.25}
+            #duvidas h2{font-size:clamp(19px,5.85vw,28px);line-height:1.12;text-wrap:balance}
+            #duvidas .rounded-2xl{padding:clamp(5px,1svh,10px) clamp(12px,3.7vw,18px)}
+            #duvidas .rounded-2xl button[aria-expanded]{
+                padding-block:6px;min-height:clamp(39px,6.45svh,54px);gap:8px;
+            }
+            #duvidas .rounded-2xl button[aria-expanded]>span{font-size:clamp(13px,3.7vw,16px);line-height:1.26}
+            #duvidas button[aria-expanded]>div{width:16px;height:16px;flex:none}
+            #duvidas .accordion-content>div{font-size:14px;line-height:1.46;padding-bottom:12px}
+        }
+        @media(max-width:767px) and (max-height:710px){
+            #planos .growth-plan [aria-live]{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center}
+            #planos .growth-plan [aria-live] p:nth-child(2){font-size:11.5px;margin:0;min-height:0;text-align:right;text-wrap:balance}
+            #planos .growth-plan [aria-live] p:last-child{grid-column:1/-1;font-size:12px}
+            #planos .card-bg .justify-between{font-size:9px;margin-bottom:4px}
+        }
+        @media(max-width:345px) and (max-height:665px){
+            #planos .card-bg{zoom:.94}
+        }
+        @media(max-width:767px) and (max-height:621px){
+            #planos .card-bg{zoom:.89}
+            #planos .mobile-plans button{min-height:34px}
+            #planos>p{font-size:11.5px;line-height:1.26}
+            #duvidas .text-center.mb-12{margin-bottom:8px}
+            #duvidas .rounded-2xl{padding-block:3px}
+        }
+        /* A barra de endereço pode reduzir a área útil até em telas em pé. */
+        @media(max-width:767px) and (max-height:565px){
+            #planos{--gap:3px}
+            #planos .card-bg{padding-block:5px}
+            #planos .card-bg .h-5{height:12px;line-height:12px;margin:0}
+            #planos .mobile-plans button{min-height:32px}
+            #planos .screen-picker>div{margin-top:2px}
+            #planos .growth-plan .card-bg>a{min-height:36px}
+            #planos .logo-box{height:27px}
+            #planos .growth-plan li{line-height:1.18}
+            #planos .growth-plan li+li{margin-top:2px}
+            #duvidas .rounded-2xl button[aria-expanded]{min-height:clamp(34px,11svh - 23px,39px);padding-block:4px}
+        }
+        @media(max-width:767px) and (prefers-reduced-motion:reduce){
+            #planos.plans-ready>:not(.plans-intro){animation:none}
+            #planos.plans-ready>.plans-intro{translate:0 -50%;transition:none}
+        }
 
         body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
         body :is(input,textarea,[contenteditable="true"],[contenteditable="true"] *){-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
@@ -1247,10 +1344,6 @@ const dinheiro = (valor) => "R$ " + (valor / 100).toFixed(2).replace(".", ",");
 const textoTelas = (n) => n === 1 ? "1 tela" : n + " telas";
 const Icons = {
   Play: (props) => React.createElement("svg", { ...props, width: "24", height: "24", viewBox: "0 0 24 24", fill: props.fill || "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("polygon", { points: "5 3 19 12 5 21 5 3" })),
-  Monitor: (props) => React.createElement("svg", { ...props, width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("rect", { x: "2", y: "3", width: "20", height: "14", rx: "2", ry: "2" }), React.createElement("line", { x1: "8", y1: "21", x2: "16", y2: "21" }), React.createElement("line", { x1: "12", y1: "17", x2: "12", y2: "21" })),
-  Zap: (props) => React.createElement("svg", { ...props, width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("polygon", { points: "13 2 3 14 12 14 11 22 21 10 12 10 13 2" })),
-  Tv: (props) => React.createElement("svg", { ...props, width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("rect", { x: "2", y: "7", width: "20", height: "15", rx: "2", ry: "2" }), React.createElement("polyline", { points: "17 2 12 7 7 2" })),
-  Layers: (props) => React.createElement("svg", { ...props, width: "24", height: "24", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round" }, React.createElement("polygon", { points: "12 2 2 7 12 12 22 7 12 2" }), React.createElement("polyline", { points: "2 17 12 22 22 17" }), React.createElement("polyline", { points: "2 12 12 17 22 12" })),
   WhatsApp: (props) => React.createElement("svg", { ...props, viewBox: "0 0 24 24", fill: props.fill || "currentColor", xmlns: "http://www.w3.org/2000/svg" }, React.createElement("path", { d: "M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z" }))
 };
 const VerifiedBadge = ({ size = 18, className = "" }) => React.createElement("svg", { viewBox: "0 0 24 24", width: size, height: size, className: `inline-block text-[#38bdf8] drop-shadow-[0_0_5px_rgba(56,189,248,0.5)] ${className}`, fill: "currentColor" }, React.createElement("path", { d: "M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1.9 14.7L6 12.6l1.5-1.5 2.6 2.6 6.4-6.4 1.5 1.5-7.9 7.9z" }));
@@ -2184,6 +2277,34 @@ function setupBenefits(section) {
     return motions.length > 0;
   }, destroy: stop };
 }
+function setupMobilePlans(section) {
+  const phone = matchMedia("(max-width:767px)");
+  let timer = 0, shown = false;
+  const cancel = () => {
+    clearTimeout(timer);
+    timer = 0;
+  };
+  function here() {
+    if (shown || !phone.matches) return false;
+    const offset = scrollY - section.offsetTop;
+    return offset >= -4 && offset <= Math.max(0, section.offsetHeight - innerHeight) + 4;
+  }
+  function show() {
+    cancel();
+    if (!here()) return false;
+    shown = true;
+    section.classList.add("plans-ready");
+    return true;
+  }
+  function sync() {
+    if (!here()) {
+      if (timer) cancel();
+      return;
+    }
+    if (!timer) timer = setTimeout(show, 4e3);
+  }
+  return { sync, show, destroy: cancel };
+}
 function pageStops() {
   const viewport = innerHeight;
   const max = Math.max(0, document.documentElement.scrollHeight - viewport);
@@ -2211,7 +2332,9 @@ function watchGestures(current, glide) {
   const blocked = (el) => !document.getElementById("inicio") || document.body.style.overflow === "hidden" || document.querySelector("dialog[open],.main-links.is-open") || el?.closest?.('input,textarea,select,[contenteditable],[role="dialog"],.policy-overlay,.main-links.is-open') || (window.visualViewport?.scale || 1) > 1.02;
   const canRead = (box, dir2) => box && (dir2 < 0 ? box.scrollTop > 1 : box.scrollHeight - box.clientHeight - box.scrollTop > 1);
   const page = (dir2) => {
-    if (!current.raf && !current.leaving && !current.benefits?.running) stepOnPage(dir2, glide);
+    if (current.raf || current.leaving || current.benefits?.running) return;
+    if (dir2 > 0 && current.planIntro?.show()) return;
+    stepOnPage(dir2, glide);
   };
   let last = -Infinity, pressure = 0, latched = false, dir = 0;
   function wheel(e) {
@@ -2331,7 +2454,7 @@ function watchGestures(current, glide) {
   };
 }
 const usePageScroll = () => {
-  const travel = useRef({ raf: 0, wheel: null, leaving: null, benefits: null });
+  const travel = useRef({ raf: 0, wheel: null, leaving: null, benefits: null, planIntro: null });
   const interrupt = () => {
     const current = travel.current;
     cancelAnimationFrame(current.raf);
@@ -2562,6 +2685,7 @@ const App = ({ numeros, setNumeros, scroll }) => {
         current.raf = 0;
         current.skipTitles = false;
         if (id === "diferenciais") current.benefits?.enter();
+        if (id === "planos") current.planIntro?.sync();
         if (stop && stop.dir !== 0 && location.hash && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
         if (fromCue) {
           dest.tabIndex = -1;
@@ -2632,6 +2756,8 @@ const App = ({ numeros, setNumeros, scroll }) => {
     const stage = benefits2.querySelector(".benefit-stage");
     const reveal = setupBenefits(benefits2);
     travel.current.benefits = reveal;
+    const planIntro = setupMobilePlans(document.getElementById("planos"));
+    travel.current.planIntro = planIntro;
     const video = document.querySelector(".story-video");
     const chapters = createChapterMotion();
     const abort = new AbortController();
@@ -2687,6 +2813,7 @@ const App = ({ numeros, setNumeros, scroll }) => {
       progress.style.transform = "scaleX(" + pct + ")";
       wanted = pct;
       seek();
+      if (!travel.current.raf) planIntro.sync();
       if (!travel.current.raf && y >= benefits2.offsetTop - 3 && y <= benefits2.offsetTop + Math.max(0, benefits2.offsetHeight - viewHeight) + 3) {
         reveal.enter();
       }
@@ -2716,6 +2843,8 @@ const App = ({ numeros, setNumeros, scroll }) => {
     return () => {
       reveal.destroy();
       travel.current.benefits = null;
+      planIntro.destroy();
+      travel.current.planIntro = null;
       abort.abort();
       if (localVideo) URL.revokeObjectURL(localVideo);
       video.removeEventListener("loadeddata", showVideo);
@@ -2755,15 +2884,15 @@ const App = ({ numeros, setNumeros, scroll }) => {
     };
   }, []);
   const benefits = [
-    { icon: React.createElement(Icons.Monitor, { className: "w-8 h-8" }), title: "Sua Smart TV Potencializada", desc: "Transforme sua Roku, Samsung ou LG em uma central de cinema completa." },
-    { icon: React.createElement(Icons.Zap, { className: "w-8 h-8" }), title: "Streaming de alta qualidade", desc: "A qualidade da reprodução depende da sua conexão e da compatibilidade do aparelho." },
-    { icon: React.createElement(Icons.Tv, { className: "w-8 h-8" }), title: "Imagem em até 4K", desc: "HD, Full HD e 4K, conforme a resolução do título e a tela utilizada." },
-    { icon: React.createElement(Icons.Layers, { className: "w-8 h-8" }), title: "Biblioteca de entretenimento", desc: "Explore as seções de filmes, séries, esportes e canais ao vivo. Consulte a disponibilidade de cada título." }
+    { title: "Sua Smart TV", ending: "potencializada", desc: "Transforme sua Roku, Samsung ou LG em uma central de cinema completa." },
+    { title: "Streaming de", ending: "alta qualidade", desc: "A qualidade da reprodução depende da sua conexão e da compatibilidade do aparelho." },
+    { title: "Imagem", ending: "até 4K", desc: "HD, Full HD e 4K, conforme a resolução do título e a tela utilizada." },
+    { title: "Biblioteca de", ending: "entretenimento", desc: "Explore as seções de filmes, séries, esportes e canais ao vivo. Consulte a disponibilidade de cada título." }
   ];
   return React.createElement("div", { className: "min-h-screen relative bg-black w-full", id: "topo" }, React.createElement("div", { className: "scroll-fill", "aria-hidden": "true" }), React.createElement(ExitIntentPopup, null), React.createElement(PrivacyOverlay, { isActive: isPrivacyOpen, onClose: togglePrivacy }), React.createElement(TermsOverlay, { isActive: isTermsOpen, onClose: toggleTerms }), isCatalogOpen && React.createElement(CatalogModal, { isOpen: isCatalogOpen, onClose: toggleCatalog }), React.createElement(InstallHelpModal, { isOpen: isInstallHelpOpen, onClose: toggleInstallHelp, device: dispositivo }), React.createElement("div", { className: "galaxy fixed inset-0 w-full h-full overflow-hidden pointer-events-none", "aria-hidden": "true" }, React.createElement("div", { className: "galaxy-depth" }, React.createElement("div", { className: "bg-hero" })), React.createElement("video", { className: "story-video", "aria-hidden": "true", preload: "auto", muted: true, playsInline: true, disablePictureInPicture: true, tabIndex: -1 }), React.createElement("div", { className: "bg-overlay" }), React.createElement(UpsideDownSpores, null)), React.createElement(ChapterTitles, null), React.createElement("div", { className: "fixed w-full flex justify-center px-3 md:px-4 z-[60] transition-all duration-500 ease-in-out top-4 md:top-6" }, React.createElement("nav", { "aria-label": "Menu principal", className: "main-nav bg-black/40 backdrop-blur-sm border border-white/10 rounded-full px-3 py-2 md:px-6 md:py-3 flex items-center justify-between w-full max-w-5xl shadow-2xl transition-all duration-300 hover:bg-black/60 pointer-events-auto relative" }, React.createElement("a", { href: "#inicio", "aria-label": "GrowthUP+ Stream início", onClick: (e) => handleSmoothScroll(e, "inicio"), className: "flex items-center gap-1.5 md:gap-2" }, React.createElement("div", { className: "w-6 h-6 md:w-8 md:h-8 rounded-md flex items-center justify-center text-white font-bold text-sm md:text-lg btn-solid" }, "G"), React.createElement("span", { className: "site-brand text-base md:text-xl font-semibold tracking-wide flex items-center" }, "GrowthUP", React.createElement("span", { className: "text-red-500" }, "+"), React.createElement("span", { className: "brand-stream" }, " Stream"), " ", React.createElement(VerifiedBadge, { className: "ml-1 md:ml-1.5", size: 16 }))), React.createElement("div", { id: "links-menu", className: "main-links " + (menuAberto ? "is-open" : "") }, ["Início", "Diferenciais", "Planos", "Dúvidas"].map((item) => {
     const id = item.split(" ")[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     return React.createElement("a", { key: item, href: `#${id}`, onClick: (e) => handleSmoothScroll(e, id), className: "hover:text-white transition-colors" }, item);
-  }), React.createElement("a", { href: "#aplicativo", onClick: (e) => handleSmoothScroll(e, "aplicativo"), className: "hover:text-white" }, "Catálogo"), React.createElement("a", { href: "#parceria", onClick: (e) => handleSmoothScroll(e, "parceria"), className: "hover:text-white" }, "Parceria")), React.createElement("div", { className: "flex items-center gap-2" }, React.createElement("div", { className: "test-link" }, React.createElement("a", { href: getHeaderWhatsAppLink(), target: "_blank", rel: "noopener noreferrer", className: "btn-solid text-white font-bold text-xs md:text-sm px-4 py-2 md:px-6 rounded-full uppercase tracking-wider whitespace-nowrap" }, "Testar agora"), activationAnim !== "gone" && React.createElement("span", { "aria-hidden": "true", className: "test-hint " + { idle: "anim-appear", blinking: "anim-blink", exploding: "anim-explode-main exploding" }[activationAnim] }, activationAnim === "exploding" && Array.from({ length: 12 }, (_, i) => React.createElement("span", { key: i, className: "particle", style: { "--tx": Math.round(Math.cos(i * Math.PI / 6) * 74) + "px", "--ty": Math.round(Math.sin(i * Math.PI / 6) * 54) + "px" } })), React.createElement("i", { className: "fa-brands fa-whatsapp" }), "Teste de 3 horas")), React.createElement("button", { className: "mobile-menu", "aria-expanded": menuAberto, "aria-controls": "links-menu", "aria-label": menuAberto ? "Fechar menu" : "Abrir menu", onClick: () => setMenu(!menuAberto) }, menuAberto ? "×" : "☰")))), React.createElement("section", { id: "inicio", className: "relative z-10 w-full flex flex-col justify-center items-center text-center px-6 md:px-12 lg:px-24 pb-12 max-w-7xl mx-auto transition-all duration-500 pt-32 md:pt-48" }, React.createElement(RevealOnScroll, { className: "max-w-3xl mb-8 mx-auto w-full" }, React.createElement("h1", { className: "text-5xl md:text-7xl font-semibold leading-tight mb-6 drop-shadow-2xl" }, "SUA TV.", React.createElement("br", null), "SEM LIMITES."), React.createElement("p", { className: "text-gray-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto" }, "Filmes, séries e canais ao vivo na sua Smart TV, no tablet ou no celular.", React.createElement("br", null), "Planos de 1 a 5 telas, a partir de ", React.createElement("span", { className: "whitespace-nowrap" }, dinheiro(planos[0].prices[0]), " por mês."))), React.createElement(RevealOnScroll, { delay: 200, className: "w-full" }, React.createElement("div", { className: "flex flex-col md:flex-row justify-center items-center gap-6 mt-6 md:mt-12 w-full" }, React.createElement("p", { className: "text-gray-400 text-sm md:text-base max-w-3xl leading-relaxed text-center mx-auto border border-white/10 bg-white/5 p-6 rounded-2xl shadow-xl backdrop-blur-sm" }, "Com a ", React.createElement("span", { className: "text-white font-bold" }, "GrowthUP+ Stream"), ", você escolhe o período e o número de telas. Conheça o ", React.createElement("a", { className: "text-red-400 font-bold underline", href: "#aplicativo", onClick: (e) => handleSmoothScroll(e, "aplicativo") }, "catálogo"), ", consulte a disponibilidade e peça o teste de ", React.createElement("strong", { className: "text-white" }, "3 horas"), " pelo WhatsApp."))), nextCue("instalacao")), React.createElement(InstallAppSection, { onOpenInstallHelp: ajuda, openTutorial: handleOpenTutorial }, nextCue("aplicativo")), React.createElement(AppShowcaseSection, { openCatalog: toggleCatalog }, nextCue("diferenciais")), React.createElement("section", { id: "diferenciais", className: "relative z-10 w-full", "aria-label": "Diferenciais" }, React.createElement("div", { className: "benefit-stage" }, React.createElement("div", { className: "benefit-track" }, React.createElement("div", { className: "step-guide", role: "progressbar", "aria-label": "Apresentação dos diferenciais", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, React.createElement("span", null, "Diferenciais"), React.createElement("div", null, React.createElement("i", null)), React.createElement("span", { className: "step-num" }, "0%")), React.createElement("div", { className: "benefit-grid" }, benefits.map((item, idx) => React.createElement("div", { key: idx, className: "benefit-step" }, React.createElement("div", { className: "benefit-card p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-red-900/30 hover:bg-white/[0.05] transition-all group" }, React.createElement("div", { className: "mb-4 text-red-600 group-hover:text-white transition-colors group-hover:scale-110 transform duration-300 origin-left" }, item.icon), React.createElement("h3", { className: "text-lg font-bold text-white mb-3" }, item.title), React.createElement("p", { className: "text-sm text-gray-500 leading-relaxed group-hover:text-gray-400" }, item.desc)))))), nextCue("plataformas"))), React.createElement(EconomySection, null, nextCue("planos")), React.createElement(PricingSection, { onNavigate: handleSmoothScroll, numeros, setNumeros }, nextCue("aviso")), React.createElement(ScamAlertSection, null, nextCue("duvidas")), React.createElement(FAQSection, { onOpenTutorial: handleOpenTutorial }, nextCue(showVideoSection ? "video-tutorial-section" : "rodape")), showVideoSection && React.createElement("div", { id: "video-tutorial-section", className: "w-full" }, React.createElement("section", { className: "relative z-10 py-16 md:hidden border-t border-white/5 bg-black w-full" }, React.createElement("div", { className: "container mx-auto px-6 w-full" }, React.createElement(RevealOnScroll, { className: "text-center mb-10 w-full" }, React.createElement("h2", { className: "text-3xl font-black text-white uppercase tracking-tighter mb-4 drop-shadow-xl" }, "Tutoriais de ", React.createElement("span", { className: "text-red-500" }, "instalação")), React.createElement("p", { className: "text-gray-400 tracking-widest text-sm uppercase max-w-2xl mx-auto" }, "Escolha seu aparelho.")), React.createElement(RevealOnScroll, { delay: 200, className: "w-full" }, React.createElement("div", { className: "device-panel relative mx-auto w-full max-w-[300px] rounded-[20px] shadow-xl border-2 border-gray-800/50" }, React.createElement(DeviceSelector, null))))), React.createElement("section", { className: "relative z-10 py-20 bg-black hidden md:block border-t border-white/5 w-full" }, React.createElement("div", { className: "container mx-auto max-w-5xl px-6 w-full" }, React.createElement(RevealOnScroll, { className: "text-center mb-12 w-full" }, React.createElement("h2", { className: "text-xl font-black text-red-500 tracking-[0.2em] uppercase drop-shadow-[0_0_10px_rgba(220,38,38,0.5)]" }, "TUTORIAIS DE INSTALAÇÃO"), React.createElement("p", { className: "text-xs text-gray-400 font-bold tracking-widest mt-1" }, "ESCOLHA SEU APARELHO.")), React.createElement(RevealOnScroll, { delay: 200, className: "relative perspective-1000 w-full" }, React.createElement("div", { className: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-900/10 blur-[100px] rounded-full" }), React.createElement("div", { className: "relative z-10 transform hover:scale-[1.01] transition-transform duration-700 mx-auto" }, React.createElement("div", { className: "device-panel border-[6px] border-[#222] rounded-xl shadow-2xl relative aspect-video" }, React.createElement(DeviceSelector, null)), React.createElement("div", { className: "h-4 w-1/3 bg-[#333] mx-auto rounded-b-xl mt-1 shadow-lg" }))))), nextCue("rodape")), React.createElement(Footer, { openPrivacy: togglePrivacy, openTerms: toggleTerms, openTutorial: handleOpenTutorial, onNavigate: handleSmoothScroll }), React.createElement("a", { href: getWhatsAppLink(), target: "_blank", rel: "noopener noreferrer", onClick: trackLead, className: "whatsapp-float fixed bottom-6 right-6 z-50 group", "aria-label": "WhatsApp da GrowthUP+ Stream" }, React.createElement("div", { className: "absolute inset-0 bg-green-500 blur-lg opacity-40 group-hover:opacity-60 transition-opacity " }), React.createElement("div", { className: "relative bg-black border border-green-500/50 text-green-400 p-4 rounded-full shadow-2xl hover:scale-110 hover:text-white hover:bg-green-600 transition-all duration-300" }, React.createElement(Icons.WhatsApp, { width: 32, height: 32, fill: "currentColor" }))));
+  }), React.createElement("a", { href: "#aplicativo", onClick: (e) => handleSmoothScroll(e, "aplicativo"), className: "hover:text-white" }, "Catálogo"), React.createElement("a", { href: "#parceria", onClick: (e) => handleSmoothScroll(e, "parceria"), className: "hover:text-white" }, "Parceria")), React.createElement("div", { className: "flex items-center gap-2" }, React.createElement("div", { className: "test-link" }, React.createElement("a", { href: getHeaderWhatsAppLink(), target: "_blank", rel: "noopener noreferrer", className: "btn-solid text-white font-bold text-xs md:text-sm px-4 py-2 md:px-6 rounded-full uppercase tracking-wider whitespace-nowrap" }, "Testar agora"), activationAnim !== "gone" && React.createElement("span", { "aria-hidden": "true", className: "test-hint " + { idle: "anim-appear", blinking: "anim-blink", exploding: "anim-explode-main exploding" }[activationAnim] }, activationAnim === "exploding" && Array.from({ length: 12 }, (_, i) => React.createElement("span", { key: i, className: "particle", style: { "--tx": Math.round(Math.cos(i * Math.PI / 6) * 74) + "px", "--ty": Math.round(Math.sin(i * Math.PI / 6) * 54) + "px" } })), React.createElement("i", { className: "fa-brands fa-whatsapp" }), "Teste de 3 horas")), React.createElement("button", { className: "mobile-menu", "aria-expanded": menuAberto, "aria-controls": "links-menu", "aria-label": menuAberto ? "Fechar menu" : "Abrir menu", onClick: () => setMenu(!menuAberto) }, menuAberto ? "×" : "☰")))), React.createElement("section", { id: "inicio", className: "relative z-10 w-full flex flex-col justify-center items-center text-center px-6 md:px-12 lg:px-24 pb-12 max-w-7xl mx-auto transition-all duration-500 pt-32 md:pt-48" }, React.createElement(RevealOnScroll, { className: "max-w-3xl mb-8 mx-auto w-full" }, React.createElement("h1", { className: "text-5xl md:text-7xl font-semibold leading-tight mb-6 drop-shadow-2xl" }, "SUA TV.", React.createElement("br", null), "SEM LIMITES."), React.createElement("p", { className: "text-gray-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto" }, "Filmes, séries e canais ao vivo na sua Smart TV, no tablet ou no celular.", React.createElement("br", null), "Planos de 1 a 5 telas, a partir de ", React.createElement("span", { className: "whitespace-nowrap" }, dinheiro(planos[0].prices[0]), " por mês."))), React.createElement(RevealOnScroll, { delay: 200, className: "w-full" }, React.createElement("div", { className: "flex flex-col md:flex-row justify-center items-center gap-6 mt-6 md:mt-12 w-full" }, React.createElement("p", { className: "text-gray-400 text-sm md:text-base max-w-3xl leading-relaxed text-center mx-auto border border-white/10 bg-white/5 p-6 rounded-2xl shadow-xl backdrop-blur-sm" }, "Com a ", React.createElement("span", { className: "text-white font-bold" }, "GrowthUP+ Stream"), ", você escolhe o período e o número de telas. Conheça o ", React.createElement("a", { className: "text-red-400 font-bold underline", href: "#aplicativo", onClick: (e) => handleSmoothScroll(e, "aplicativo") }, "catálogo"), ", consulte a disponibilidade e peça o teste de ", React.createElement("strong", { className: "text-white" }, "3 horas"), " pelo WhatsApp."))), nextCue("instalacao")), React.createElement(InstallAppSection, { onOpenInstallHelp: ajuda, openTutorial: handleOpenTutorial }, nextCue("aplicativo")), React.createElement(AppShowcaseSection, { openCatalog: toggleCatalog }, nextCue("diferenciais")), React.createElement("section", { id: "diferenciais", className: "relative z-10 w-full", "aria-label": "Diferenciais" }, React.createElement("div", { className: "benefit-stage" }, React.createElement("div", { className: "benefit-track" }, React.createElement("div", { className: "step-guide", role: "progressbar", "aria-label": "Apresentação dos diferenciais", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, React.createElement("span", null, "Diferenciais"), React.createElement("div", null, React.createElement("i", null)), React.createElement("span", { className: "step-num" }, "0%")), React.createElement("div", { className: "benefit-grid" }, benefits.map((item) => React.createElement("div", { key: item.title, className: "benefit-step" }, React.createElement("div", { className: "benefit-card p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-red-900/30 hover:bg-white/[0.05] transition-all group" }, React.createElement("h3", null, item.title, " ", React.createElement("span", null, item.ending)), React.createElement("p", { className: "text-sm text-gray-500 leading-relaxed group-hover:text-gray-400" }, item.desc)))))), nextCue("plataformas"))), React.createElement(EconomySection, null, nextCue("planos")), React.createElement(PricingSection, { onNavigate: handleSmoothScroll, numeros, setNumeros }, nextCue("aviso")), React.createElement(ScamAlertSection, null, nextCue("duvidas")), React.createElement(FAQSection, { onOpenTutorial: handleOpenTutorial }, nextCue(showVideoSection ? "video-tutorial-section" : "rodape")), showVideoSection && React.createElement("div", { id: "video-tutorial-section", className: "w-full" }, React.createElement("section", { className: "relative z-10 py-16 md:hidden border-t border-white/5 bg-black w-full" }, React.createElement("div", { className: "container mx-auto px-6 w-full" }, React.createElement(RevealOnScroll, { className: "text-center mb-10 w-full" }, React.createElement("h2", { className: "text-3xl font-black text-white uppercase tracking-tighter mb-4 drop-shadow-xl" }, "Tutoriais de ", React.createElement("span", { className: "text-red-500" }, "instalação")), React.createElement("p", { className: "text-gray-400 tracking-widest text-sm uppercase max-w-2xl mx-auto" }, "Escolha seu aparelho.")), React.createElement(RevealOnScroll, { delay: 200, className: "w-full" }, React.createElement("div", { className: "device-panel relative mx-auto w-full max-w-[300px] rounded-[20px] shadow-xl border-2 border-gray-800/50" }, React.createElement(DeviceSelector, null))))), React.createElement("section", { className: "relative z-10 py-20 bg-black hidden md:block border-t border-white/5 w-full" }, React.createElement("div", { className: "container mx-auto max-w-5xl px-6 w-full" }, React.createElement(RevealOnScroll, { className: "text-center mb-12 w-full" }, React.createElement("h2", { className: "text-xl font-black text-red-500 tracking-[0.2em] uppercase drop-shadow-[0_0_10px_rgba(220,38,38,0.5)]" }, "TUTORIAIS DE INSTALAÇÃO"), React.createElement("p", { className: "text-xs text-gray-400 font-bold tracking-widest mt-1" }, "ESCOLHA SEU APARELHO.")), React.createElement(RevealOnScroll, { delay: 200, className: "relative perspective-1000 w-full" }, React.createElement("div", { className: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-900/10 blur-[100px] rounded-full" }), React.createElement("div", { className: "relative z-10 transform hover:scale-[1.01] transition-transform duration-700 mx-auto" }, React.createElement("div", { className: "device-panel border-[6px] border-[#222] rounded-xl shadow-2xl relative aspect-video" }, React.createElement(DeviceSelector, null)), React.createElement("div", { className: "h-4 w-1/3 bg-[#333] mx-auto rounded-b-xl mt-1 shadow-lg" }))))), nextCue("rodape")), React.createElement(Footer, { openPrivacy: togglePrivacy, openTerms: toggleTerms, openTutorial: handleOpenTutorial, onNavigate: handleSmoothScroll }), React.createElement("a", { href: getWhatsAppLink(), target: "_blank", rel: "noopener noreferrer", onClick: trackLead, className: "whatsapp-float fixed bottom-6 right-6 z-50 group", "aria-label": "WhatsApp da GrowthUP+ Stream" }, React.createElement("div", { className: "absolute inset-0 bg-green-500 blur-lg opacity-40 group-hover:opacity-60 transition-opacity " }), React.createElement("div", { className: "relative bg-black border border-green-500/50 text-green-400 p-4 rounded-full shadow-2xl hover:scale-110 hover:text-white hover:bg-green-600 transition-all duration-300" }, React.createElement(Icons.WhatsApp, { width: 32, height: 32, fill: "currentColor" }))));
 };
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(React.createElement(Portal, null));

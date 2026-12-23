@@ -710,8 +710,8 @@
         #duvidas .reveal-element,#planos .reveal-element,.safety-notice .reveal-element{scroll-margin-top:94px}
         .footer-nav-links :is(a,button):hover{color:#fb6868}
         .movies-row .movie-card-app:focus-visible{outline-offset:1px!important}
-        .benefit-stage.unpinned{position:relative}
-        #diferenciais:has(.unpinned){min-height:0}
+        html.revealing-benefits{overflow-y:hidden}
+        #diferenciais:not(.benefits-ready) .scroll-cue{visibility:hidden;pointer-events:none}
         @media(max-height:520px) and (min-width:620px){.benefit-track{max-width:660px}}
         .scroll-cue{position:absolute;bottom:max(18px,4vh);left:50%;margin-left:-22px;display:grid;place-items:center;width:44px;height:44px;color:#eee;}
         .scroll-cue>svg{animation:nextSection 2.8s ease-in-out infinite}
@@ -736,15 +736,17 @@
         .institution,.institution :is(header,footer){background-color:transparent}
         .institution:before{content:"";position:fixed;inset:0;z-index:-1;background:center/cover url("https://images.unsplash.com/photo-1518066000714-58c45f1a2c0a?q=60&w=1920&auto=format&fit=crop");opacity:.18;animation:strangerPan 44s ease-in-out infinite}
         .institution{isolation:isolate}
-        #diferenciais{min-height:246svh;scroll-margin:0}
-        .benefit-stage{display:grid;align-items:center;min-height:100svh;position:sticky;top:0;padding:88px 24px 52px}
+        #diferenciais{scroll-margin:0}
+        .benefit-stage{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-height:100svh;position:relative;padding:88px 24px 52px}
         .benefit-track{width:min(100%,1100px);margin:auto}
         .step-guide{display:flex;align-items:center;gap:18px;font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:650;color:#dedde1;margin-bottom:24px}
-        .step-num{font-variant-numeric:tabular-nums}
+        .step-num{width:5ch;text-align:right;letter-spacing:.02em;font-variant-numeric:tabular-nums}
         .step-guide>div{flex:1;background:#ffffff30;height:2px;overflow:hidden}
-        .step-guide i{display:block;height:100%;background:#ef4444;transform:scaleX(.25);transform-origin:0 50%}
+        .step-guide i{display:block;height:100%;background:#ef4444;transform:scaleX(0);transform-origin:0 50%}
         .benefit-grid{position:relative;gap:1.25rem;perspective:1150px}
-        .benefit-step{--step:1;opacity:var(--step);transform-origin:50% 100%;transform:translate3d(0,calc((1 - var(--step))*48px),calc((var(--step) - 1)*80px)) rotateX(calc((1 - var(--step))*12deg));min-width:0}
+        .benefit-step{opacity:0;transform-origin:50% 100%;min-width:0}
+        .benefits-ready .benefit-step{opacity:1}
+        .benefits-ready .step-guide i{transform:scaleX(1)}
         .benefit-step .benefit-card{text-shadow:0 1px 4px #0007}
         .benefit-step .benefit-card p{line-height:1.6}
         @media(min-width:961px){
@@ -803,10 +805,18 @@
             #instalacao,#plataformas,#duvidas,#planos{padding-block:100px 50px}
             .app-section .app-title{font-size:30px}
         }
+        @media(max-width:620px) and (max-height:740px){
+            .benefit-stage{padding-top:84px}
+            .step-guide{margin-bottom:10px}
+            .benefit-grid{gap:8px}
+            .benefit-step .benefit-card{gap:3px 8px;padding:clamp(6px,10svh - 53px,16px) 12px}
+        }
+        @media(max-width:359px) and (max-height:640px){
+            .benefit-stage{padding-inline:10px}
+            .benefit-step .benefit-card h3{font-size:14px}
+            .benefit-step .benefit-card p{font-size:12px;line-height:1.32}
+        }
         @media(max-width:960px),(max-height:520px),(max-width:359px){
-            #diferenciais{min-height:0}
-            .benefit-stage{position:relative;min-height:100svh}
-            .step-guide>div,.step-num{display:none}
         .benefit-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
             #inicio{padding-block:106px 65px}
             #inicio h1{margin-bottom:14px}
@@ -1011,38 +1021,15 @@
             font-weight:700;line-height:1.055;letter-spacing:-.052em;
             text-shadow:0 3px 22px #0009;transform-style:preserve-3d;
         }
-        .chapter-title span{
+        .chapter-title>span{
             display:block;transform-origin:50% 65%;text-wrap:balance;
             will-change:transform,opacity;
         }
-        .chapter-title span+span{color:#f54448}
-        .chapter-title{position:relative;isolation:isolate}
-        .chapter-title span{position:relative;z-index:1;backface-visibility:hidden}
-        .chapter-art{
-            position:absolute;left:50%;top:50%;width:min(116%,12.3em);height:auto;
-            overflow:visible;transform:translate(-50%,-50%);opacity:var(--ink,0);
-            pointer-events:none;contain:layout style;
-        }
-        .chapter-art .trace,.chapter-art .ink{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--draw))}
-        .chapter-art .ink{stroke-dashoffset:calc(1 - var(--detail))}
-        .chapter-art .fall{transform:translateY(calc(var(--phase)*84px))}
-        .chapter-art .reel{transform:translateX(calc(var(--phase)*var(--sign)*430px))}
-        .chapter-art .focus-frame,.chapter-art .crest,.chapter-art .fan,.chapter-art .screen-open,.chapter-art .small-screen{transform-origin:50% 50%}
-        .chapter-art .focus-frame{transform:scale(calc(1 + var(--phase)*-.42))}
-        .chapter-art .scanner{transform:translateY(calc(var(--phase)*417px))}
-        .chapter-art .orbit{transform:rotate(calc(var(--phase)*var(--sign)*39deg))}
-        .chapter-art .fan{transform:translateX(calc(var(--side)*172px*var(--spread))) translateY(calc(var(--side)*var(--phase)*44px)) rotate(calc(var(--side)*12deg*var(--spread)))}
-        .chapter-art .crest{transform:scale(calc(.95 + var(--phase)*.20))}
-        .chapter-art .reply{transform:translateY(calc(sin((var(--phase)*14 - var(--side)*1.2)*1rad)*12px))}
-        .chapter-art .screen-open{transform:scaleY(calc(.32 + var(--spread)*.68))}
-        .chapter-art .small-screen{transform:translateX(calc(58px + var(--phase)*-72px))}
-        .chapter-art .wave-bar{transform-box:fill-box;transform-origin:center;transform:scaleY(calc(.65 + sin((var(--phase)*18 + var(--n)*.73)*1rad)*.35))}
-        @media(max-width:759px){
-            .chapter-title[data-to="aplicativo"] .chapter-art{width:132%}
-            .chapter-title[data-to="video-tutorial-section"] span{font-size:.93em;left:-.26em}
-            .chapter-title[data-to="video-tutorial-section"] .chapter-art{width:104%}
-            .chapter-title[data-to="plataformas"] span:first-child{font-size:.92em}
-            .chapter-title[data-to="rodape"] .chapter-art{width:116%}
+        .chapter-title>span+span{color:#f54448}
+        .chapter-word{display:contents}
+        @media (min-width:961px), (hover:hover) and (pointer:fine){
+            .chapter-title>span{transform-style:preserve-3d}
+            .chapter-word{display:inline-block;transform-origin:50% 70%;backface-visibility:hidden}
         }
         .chapter-motion{
             opacity:var(--light);translate:0 var(--drift);
@@ -1283,9 +1270,8 @@ const trackInitiateCheckout = (planName, value) => {
     });
   }
 };
-const CustomCheck = ({ color = "green" }) => {
-  const strokeColor = color === "green" ? "#22c55e" : "#ef4444";
-  return React.createElement("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", className: "mt-0.5 flex-shrink-0" }, React.createElement("path", { d: "M5 13L9 17L19 7", stroke: strokeColor, strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" }));
+const CustomCheck = () => {
+  return React.createElement("svg", { "aria-hidden": "true", width: "16", height: "16", viewBox: "0 0 24 24", fill: "none", xmlns: "http://www.w3.org/2000/svg", className: "mt-0.5 flex-shrink-0" }, React.createElement("path", { d: "M5 13L9 17L19 7", stroke: "#22c55e", strokeWidth: "3", strokeLinecap: "round", strokeLinejoin: "round" }));
 };
 const RevealOnScroll = ({ children, delay = 0, className = "" }) => {
   const [isVisible, setIsVisible] = useState(false);
@@ -1417,7 +1403,7 @@ const InstallHelpModal = ({ isOpen, onClose, device }) => {
   if (!isOpen) return null;
   const messageText = "Olá! Vim do site da GrowthUP+ Stream e quero ajuda para instalar no meu aparelho" + (device ? " (" + device + ")" : "") + ". Podem confirmar a compatibilidade?";
   const whatsappLink = contato(messageText);
-  return React.createElement("div", { role: "dialog", "aria-modal": "true", "aria-label": "Instalação assistida", className: "fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 anim-modal-soft w-full" }, React.createElement("div", { className: "bg-[#111] border border-white/10 rounded-2xl p-8 max-w-md w-full text-center relative shadow-2xl shadow-green-900/10 transform transition-all scale-100" }, React.createElement("button", { "aria-label": "Fechar instalação", onClick: onClose, className: "absolute top-4 right-4 text-zinc-500 hover:text-white transition-colors" }, React.createElement("i", { className: "fas fa-times text-xl" })), React.createElement("div", { className: "w-20 h-20 bg-green-700 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-500/20 plan-pulse" }, React.createElement("i", { className: "fab fa-whatsapp text-4xl text-white" })), React.createElement("h3", { className: "text-2xl font-bold text-white mb-3" }, "Instalação Assistida"), React.createElement("p", { className: "text-zinc-400 text-sm mb-8 leading-relaxed" }, device && React.createElement("strong", { className: "block mb-2 text-white" }, device), "Informe a marca e o modelo do aparelho pelo WhatsApp. Para Smart TVs, informe também o ano. A equipe da GrowthUP+ Stream confirma a compatibilidade e orienta a instalação."), React.createElement("a", { href: whatsappLink, target: "_blank", rel: "noopener noreferrer", className: "block w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg mb-4 flex items-center justify-center gap-3 group" }, React.createElement("i", { className: "fab fa-whatsapp text-2xl" }), React.createElement("span", null, "Falar com o suporte")), React.createElement("div", { className: "flex items-center justify-center gap-2 text-[10px] text-zinc-600 uppercase tracking-widest font-semibold" }, React.createElement("i", { className: "fas fa-shield-alt" }), " Atendimento GrowthUP+ Stream")));
+  return React.createElement("div", { role: "dialog", "aria-modal": "true", "aria-label": "Ajuda com outro aparelho", className: "fixed inset-0 z-[100] bg-black/90 backdrop-blur-md flex items-center justify-center p-4 anim-modal-soft w-full" }, React.createElement("div", { className: "bg-[#111] border border-white/10 rounded-2xl p-8 max-w-md w-full text-center relative shadow-2xl shadow-green-900/10 transform transition-all scale-100" }, React.createElement("button", { "aria-label": "Fechar instalação", onClick: onClose, className: "absolute top-4 right-4 text-zinc-500 hover:text-white transition-colors" }, React.createElement("i", { className: "fas fa-times text-xl" })), React.createElement("div", { className: "w-20 h-20 bg-green-700 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-500/20 plan-pulse" }, React.createElement("i", { className: "fab fa-whatsapp text-4xl text-white" })), React.createElement("h3", { className: "text-2xl font-bold text-white mb-3" }, "Ajuda com outro aparelho"), React.createElement("p", { className: "text-zinc-400 text-sm mb-8 leading-relaxed" }, device && React.createElement("strong", { className: "block mb-2 text-white" }, device), "Informe a marca e o modelo do aparelho pelo WhatsApp. Para Smart TVs, informe também o ano. A equipe da GrowthUP+ Stream confirma a compatibilidade e orienta a instalação."), React.createElement("a", { href: whatsappLink, target: "_blank", rel: "noopener noreferrer", className: "block w-full bg-[#25D366] hover:bg-[#128C7E] text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg mb-4 flex items-center justify-center gap-3 group" }, React.createElement("i", { className: "fab fa-whatsapp text-2xl" }), React.createElement("span", null, "Falar com o suporte")), React.createElement("div", { className: "flex items-center justify-center gap-2 text-[10px] text-zinc-600 uppercase tracking-widest font-semibold" }, React.createElement("i", { className: "fas fa-shield-alt" }), " Atendimento GrowthUP+ Stream")));
 };
 const lojaApple = "https://apps.apple.com/br/app/classe-play/id6819495000";
 const lojaAndroid = "https://play.google.com/store/apps/details?id=com.classeplay.app";
@@ -1868,7 +1854,7 @@ const PricingSection = ({ numeros, setNumeros, onNavigate, children }) => {
     ), React.createElement("div", { className: "mb-4 md:mb-8" }, React.createElement("div", { className: "flex justify-between items-center text-[8px] md:text-[10px] font-semibold text-zinc-400 uppercase tracking-wider mb-2 md:mb-3" }, React.createElement("span", null, "Plataformas"), React.createElement("a", { href: "#plataformas", onClick: (e) => onNavigate(e, "plataformas"), className: "underline" }, "Ver referências")), React.createElement("div", { className: "grid grid-cols-5 gap-1.5 md:gap-2" }, React.createElement("div", { className: "logo-box group-hover:ring-2 group-hover:ring-red-500" }, React.createElement("span", { className: "font-geometric text-[10px] md:text-[13px] tracking-tighter font-black lowercase text-black" }, "max")), React.createElement("div", { className: "logo-box group-hover:ring-2 group-hover:ring-red-500 transition-all delay-75" }, React.createElement("img", { src: "https://upload.wikimedia.org/wikipedia/commons/3/3e/Disney%2B_logo.svg", alt: "Disney+", onError: (e) => {
       e.target.hidden = true;
       e.target.nextElementSibling.hidden = false;
-    }, className: "w-8 md:w-10 h-auto filter brightness-0", loading: "lazy", decoding: "async" }), React.createElement("span", { className: "text-black text-xs", hidden: true }, "Disney+")), React.createElement("div", { className: "logo-box flex-col pt-1 group-hover:ring-2 group-hover:ring-red-500 transition-all delay-100" }, React.createElement("span", { className: "font-bold text-[6px] md:text-[8px] tracking-tight text-black leading-none" }, "prime video"), React.createElement("svg", { className: "w-5 md:w-8 h-1 md:h-2 mt-0.5 text-black", viewBox: "0 0 100 20", fill: "none", stroke: "currentColor", strokeWidth: "8" }, React.createElement("path", { d: "M10,5 Q50,25 90,5", strokeLinecap: "round" }), React.createElement("path", { d: "M90,5 L80,10", strokeWidth: "0", fill: "currentColor" }))), React.createElement("div", { className: "logo-box group-hover:ring-2 group-hover:ring-red-500 transition-all delay-150" }, React.createElement("span", { className: "font-condensed text-black text-[8px] md:text-[11px] tracking-tighter font-bold transform scale-y-110" }, "NETFLIX")), React.createElement("div", { className: "logo-box group-hover:ring-2 group-hover:ring-red-500 transition-all delay-200" }, React.createElement("span", { className: "font-condensed text-black text-[5px] md:text-[7px] tracking-widest font-bold uppercase" }, "Telecine")))), React.createElement("ul", { className: "space-y-2 md:space-y-3.5 text-[10px] md:text-xs text-zinc-300 mt-auto font-medium" }, React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, { color: "green" }), React.createElement("span", { className: "font-bold text-white" }, "Acesso em ", plan.screens)), React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, { color: "red" }), React.createElement("span", null, "Instalação assistida pelo WhatsApp")), React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, { color: "red" }), React.createElement("span", null, "HD, Full HD e 4K quando disponíveis")), React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, { color: "red" }), React.createElement("span", null, "Multiplataforma")), React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, { color: "green" }), React.createElement("span", { className: "font-bold text-white" }, "Acesso por ", plan.months, " ", plan.months === 1 ? "mês" : "meses"))))))
+    }, className: "w-8 md:w-10 h-auto filter brightness-0", loading: "lazy", decoding: "async" }), React.createElement("span", { className: "text-black text-xs", hidden: true }, "Disney+")), React.createElement("div", { className: "logo-box flex-col pt-1 group-hover:ring-2 group-hover:ring-red-500 transition-all delay-100" }, React.createElement("span", { className: "font-bold text-[6px] md:text-[8px] tracking-tight text-black leading-none" }, "prime video"), React.createElement("svg", { className: "w-5 md:w-8 h-1 md:h-2 mt-0.5 text-black", viewBox: "0 0 100 20", fill: "none", stroke: "currentColor", strokeWidth: "8" }, React.createElement("path", { d: "M10,5 Q50,25 90,5", strokeLinecap: "round" }), React.createElement("path", { d: "M90,5 L80,10", strokeWidth: "0", fill: "currentColor" }))), React.createElement("div", { className: "logo-box group-hover:ring-2 group-hover:ring-red-500 transition-all delay-150" }, React.createElement("span", { className: "font-condensed text-black text-[8px] md:text-[11px] tracking-tighter font-bold transform scale-y-110" }, "NETFLIX")), React.createElement("div", { className: "logo-box group-hover:ring-2 group-hover:ring-red-500 transition-all delay-200" }, React.createElement("span", { className: "font-condensed text-black text-[5px] md:text-[7px] tracking-widest font-bold uppercase" }, "Telecine")))), React.createElement("ul", { className: "space-y-2 md:space-y-3.5 text-[10px] md:text-xs text-zinc-300 mt-auto font-medium" }, React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, null), React.createElement("span", { className: "font-bold text-white" }, "Acesso em ", plan.screens)), React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, null), React.createElement("span", null, "Ativação via código")), React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, null), React.createElement("span", null, "HD, Full HD e 4K quando disponíveis")), React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, null), React.createElement("span", null, "Multiplataforma")), React.createElement("li", { className: "flex items-start gap-2.5 md:gap-3" }, React.createElement(CustomCheck, null), React.createElement("span", { className: "font-bold text-white" }, "Acesso por ", plan.months, " ", plan.months === 1 ? "mês" : "meses"))))))
   )), React.createElement("p", { className: "text-center text-sm text-zinc-400 px-6" }, "A economia compara o mesmo número de telas com o Basic mensal durante todo o período."), children);
 };
 const ScamAlertSection = ({ children }) => {
@@ -1885,7 +1871,7 @@ const FAQSection = ({ onOpenTutorial, children }) => {
     { q: "Em quais dispositivos funciona?", a: "Atendemos Smart TVs Samsung, LG e Android TV, Roku, TV Box, Fire TV Stick, celulares Android e iOS, tablets e computadores. Confirme a marca, o modelo e o ano do seu aparelho antes de contratar." },
     { q: "Possui fidelidade ou multa?", a: "Cada plano tem um prazo definido. Antes do pagamento, confirme as condições de renovação, cancelamento e reembolso com a equipe da GrowthUP+ Stream." },
     { q: "Consigo testar antes de assinar?", a: React.createElement("span", null, "O teste padrão dura 3 horas consecutivas a partir da liberação, sem extensão ou repetição. ", React.createElement("a", { target: "_blank", rel: "noopener noreferrer", className: "underline text-red-400", href: contato("Olá! Gostaria de confirmar a disponibilidade do teste de 3 horas para o meu aparelho.") }, "Consultar pelo WhatsApp")) },
-    { q: "Como utilizar o aplicativo?", a: React.createElement("span", null, "Instale o aplicativo no seu dispositivo e selecione ", React.createElement("strong", null, "Ativação com código"), ". Para ver o passo a passo do seu aparelho, abra o ", React.createElement("button", { type: "button", onClick: (e) => {
+    { q: "Como utilizar o aplicativo?", a: React.createElement("span", null, "Instale o aplicativo no seu dispositivo e selecione ", React.createElement("strong", null, "Ativação com código"), ". Envie uma foto do código pelo WhatsApp da GrowthUP+ Stream. A gente faz a ativação sem que você precise digitar login ou senha no aplicativo. Para ver o passo a passo, abra o ", React.createElement("button", { type: "button", onClick: (e) => {
       e.stopPropagation();
       onOpenTutorial();
     }, className: "text-red-400 font-bold hover:text-red-300 hover:underline cursor-pointer ml-1 transition-colors uppercase tracking-wider text-xs border border-red-500/30 px-3 py-2 rounded bg-red-500/10" }, "Tutorial")) },
@@ -1945,72 +1931,127 @@ const smoothRange = (x, a, b) => {
   const u = Math.max(0, Math.min(1, (x - a) / (b - a)));
   return u * u * (3 - 2 * u);
 };
-function paintTitle(title, t, reduced) {
-  const id = title.dataset.to;
-  const appear = smoothRange(t, 0.16, 0.365), disappear = smoothRange(t, 0.635, 0.84);
-  const phase = reduced ? 0 : (t - 0.5) * 2.95;
-  const prop = (name, n) => title.style.setProperty(name, n.toFixed(4));
-  prop("--phase", phase);
-  prop("--ink", appear * (1 - disappear) * 0.93);
-  prop("--draw", reduced ? 1 : smoothRange(t, 0.17, 0.48) * (1 - smoothRange(t, 0.61, 0.84)));
-  prop("--detail", reduced ? 1 : smoothRange(t, 0.29, 0.56));
-  prop("--spread", reduced ? 1 : smoothRange(t, 0.16, 0.465) * (1 - smoothRange(t, 0.56, 0.84)));
-  for (let i = 0; i < 2; i++) {
-    const line = title.children[i], side = i ? 1 : -1;
-    const enter = smoothRange(t, 0.204 + i * 0.036, 0.368 + i * 0.032);
-    const leave = smoothRange(t, 0.6 + i * 0.032, 0.76 + i * 0.036);
-    const off = 1 - enter - leave, fade = enter * (1 - leave), away = 1 - fade;
-    let x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, k = 1, clip = "";
-    if (!reduced) switch (id) {
-      case "instalacao":
-        y = -off * 1.3;
-        rx = off * 44;
-        z = -away * 75;
-        break;
-      case "aplicativo":
-        x = side * off * 3.1;
-        rz = -off * 5;
-        z = phase * 32;
-        break;
-      case "diferenciais":
-        z = off * 375;
-        k = 1 + off * 0.22;
-        y = side * away * 0.54;
-        break;
-      case "plataformas":
-        rx = -off * 78;
-        y = off * 1.04;
-        rz = off * 6;
-        break;
-      case "planos":
-        ry = off * side * 62;
-        x = -off * side * 1.4;
-        z = -away * 110;
-        break;
-      case "aviso":
-        y = side * away * 0.55;
-        clip = "inset(0 " + away * 49.9 + "%)";
-        k = 0.92 + fade * 0.08;
-        break;
-      case "duvidas":
-        x = side * off * 0.54;
-        y = off * 0.8;
-        k = 1 - away * 0.46;
-        rz = side * off * 11;
-        break;
-      case "video-tutorial-section":
-        ry = off * 33;
-        y = side * off * 0.9;
-        z = off * 205;
-        break;
-      default:
-        k = 0.78 + fade * 0.22;
-        z = phase * 108;
-        clip = "inset(0 0 " + away * 99 + "% 0)";
+const desktopChapters = matchMedia("(min-width:961px), (hover:hover) and (pointer:fine)");
+function paintWords(title, t, quiet) {
+  const id = title.dataset.to, exit = t > 0.5, phase = exit ? 1 - t : t;
+  const strength = quiet ? 0.19 : 1;
+  for (let row = 0; row < 2; row++) {
+    const line = title.children[row], words = line.children;
+    const side = row === 0 ? -1 : 1;
+    for (let i = 0; i < words.length; i++) {
+      const word = words[i];
+      const order = words.length === 1 ? 0 : i / (words.length - 1);
+      const delay = exit ? (1 - row) * 0.55 + (1 - order) * 0.45 : row * 0.55 + order * 0.45;
+      const u = smoothRange(phase, 0.19 + 0.13 * delay, 0.406 + 0.041 * delay);
+      if (u === 1) {
+        if (word.hasAttribute("style")) word.removeAttribute("style");
+        continue;
+      }
+      const r = 1 - u, dist = r * strength, flow = exit ? -1 : 1;
+      let x = 0, y = 0, z = 0, rx = 0, ry = 0, skew = 0, k = 1, clip = "", blur = 0;
+      const edge = (110 * r - 10).toFixed(2) + "%";
+      switch (id) {
+        case "instalacao":
+          y = -0.94 * dist * flow;
+          rx = -42 * dist * flow;
+          clip = exit ? "inset(" + edge + " -.22em -.17em)" : "inset(-.17em -.22em " + edge + ")";
+          break;
+        case "aplicativo":
+          x = side * flow * dist * 1.66;
+          skew = -7 * dist * side;
+          clip = side * flow < 0 ? "inset(-.18em " + edge + " -.18em -.22em)" : "inset(-.18em -.22em -.18em " + edge + ")";
+          break;
+        case "diferenciais":
+          z = flow * dist * 190;
+          k = 1 + dist * 0.09 * flow;
+          blur = quiet ? 0 : r * 5;
+          y = side * dist * 0.42;
+          break;
+        case "plataformas":
+          rx = flow * dist * -74;
+          y = dist * 0.74 * flow;
+          if (quiet) clip = "inset(" + edge + " -.2em -.16em)";
+          break;
+        case "planos":
+          y = side * dist * 0.88 * flow;
+          clip = side * flow > 0 ? "inset(" + edge + " -.2em -.17em)" : "inset(-.17em -.2em " + edge + ")";
+          break;
+        case "aviso":
+          clip = "inset(-.2em " + (61 * r - 10).toFixed(2) + "%)";
+          k = 1 - dist * 0.14;
+          break;
+        case "duvidas":
+          y = dist * 0.61 * flow;
+          x = (order - 0.5) * dist * 0.92;
+          k = 1 - dist * 0.18;
+          ry = side * dist * 30;
+          break;
+        case "video-tutorial-section":
+          x = -0.86 * dist * flow;
+          ry = dist * 38 * flow;
+          clip = "inset(-.18em " + edge + " -.18em -.16em)";
+          break;
+        case "rodape":
+          y = dist * 0.97 * flow;
+          z = -dist * 108;
+          blur = quiet ? 0 : 4 * r;
+          clip = "inset(" + (55 * r - 5).toFixed(2) + "% -.2em)";
+          break;
+      }
+      word.style.opacity = Math.min(1, u * 1.35).toFixed(4);
+      word.style.transform = "translate3d(" + x.toFixed(3) + "em," + y.toFixed(3) + "em," + z.toFixed(1) + "px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) skewX(" + skew.toFixed(2) + "deg) scale(" + k.toFixed(4) + ")";
+      word.style.clipPath = clip;
+      word.style.filter = blur > 0.15 ? "blur(" + blur.toFixed(1) + "px)" : "";
     }
+  }
+}
+function paintLines(title, t, reduced) {
+  for (let i = 0; i < 2; i++) {
+    const line = title.children[i];
+    const start = smoothRange(t, 0.204 + i * 0.036, 0.368 + i * 0.032);
+    const end = smoothRange(t, 0.6 + i * 0.032, 0.76 + i * 0.036);
+    const rest = 1 - start, side = i ? 1 : -1;
+    let transform = "", clip = "", blur = 0;
+    if (!reduced && rest > 0) {
+      switch (title.dataset.to) {
+        case "instalacao":
+          transform = "translateY(" + -0.76 * rest + "em)";
+          break;
+        case "aplicativo":
+          transform = "translateX(" + side * 1.65 * rest + "em)";
+          break;
+        case "diferenciais":
+          transform = "scale(" + (1 + 0.26 * rest) + ")";
+          blur = 4 * rest;
+          break;
+        case "plataformas":
+          transform = "translateY(" + 0.44 * rest + "em) rotateX(" + -59 * rest + "deg)";
+          break;
+        case "planos":
+          transform = "translateY(" + side * 0.92 * rest + "em)";
+          break;
+        case "aviso":
+          clip = "inset(-.18em " + rest * 50 + "%)";
+          break;
+        case "duvidas":
+          transform = "scale(" + (1 - 0.17 * rest) + ")";
+          break;
+        case "video-tutorial-section":
+          clip = "inset(-.18em " + rest * 100 + "% -.18em 0)";
+          break;
+        case "rodape":
+          transform = "translateY(" + 0.54 * rest + "em)";
+          blur = 6 * rest;
+          break;
+      }
+    } else if (!reduced && end > 0) {
+      transform = "translateY(" + -0.54 * end + "em) rotateX(" + -13 * end + "deg)";
+      blur = 3 * end;
+    }
+    line.style.opacity = (start * (1 - end)).toFixed(4);
+    line.style.transform = transform;
     line.style.clipPath = clip;
-    line.style.opacity = fade.toFixed(4);
-    line.style.transform = "translate3d(" + x + "em," + y + "em," + z + "px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) rotateZ(" + rz + "deg) scale(" + k + ")";
+    line.style.filter = blur > 0.02 ? "blur(" + blur.toFixed(2) + "px)" : "";
   }
 }
 function createChapterMotion() {
@@ -2018,6 +2059,7 @@ function createChapterMotion() {
   const titles = new Map(Array.from(overlay.children, (el) => [el.dataset.to, el]));
   const galaxy = document.querySelector(".galaxy");
   const tilt = matchMedia("(prefers-reduced-motion: reduce)");
+  let wordMode = null;
   const stage = document.querySelector(".benefit-stage");
   const plans = document.getElementById("planos");
   let current, painted = [];
@@ -2071,13 +2113,76 @@ function createChapterMotion() {
     }
     scene(from, t, length, 1);
     scene(to, 1 - t, length, -1);
-    const active = t > 0.16 && t < 0.84;
-    overlay.hidden = !active;
-    if (active) paintTitle(title, t, tilt.matches);
+    const words = desktopChapters.matches;
+    const active = words ? t > 0.19 && t < 0.81 : t > 0.204 && t < 0.796;
+    if (overlay.hidden === active) overlay.hidden = !active;
+    if (active) {
+      if (words !== wordMode) {
+        for (const el of overlay.querySelectorAll("span[style]")) el.removeAttribute("style");
+        wordMode = words;
+      }
+      if (words) paintWords(title, t, tilt.matches);
+      else paintLines(title, t, tilt.matches);
+    }
     const focus = tilt.matches ? 0 : Math.sin(Math.PI * t) ** 2;
     galaxy.style.setProperty("--approach", (1 + focus * 0.058).toFixed(4));
     return focus;
   };
+}
+function setupBenefits(section) {
+  const steps = Array.from(section.querySelectorAll(".benefit-step"));
+  const guide = section.querySelector(".step-guide");
+  const number = guide.querySelector(".step-num");
+  const bar = guide.querySelector("i");
+  const perCard = 600, duration = steps.length * perCard;
+  let frame = 0, started = false, motions = [];
+  function paintNumber(percent) {
+    if (number.textContent === percent + "%") return;
+    number.textContent = percent + "%";
+    guide.setAttribute("aria-valuenow", String(percent));
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    for (const motion of motions) {
+      motion.onfinish = null;
+      motion.cancel();
+    }
+    motions = [];
+    document.documentElement.classList.remove("revealing-benefits");
+  }
+  function complete() {
+    paintNumber(100);
+    section.classList.add("benefits-ready");
+    stop();
+  }
+  function enter() {
+    if (started) return;
+    started = true;
+    if (!bar.animate || !steps.length) {
+      complete();
+      return;
+    }
+    const from = matchMedia("(prefers-reduced-motion: reduce)").matches ? "translateY(8px)" : "translate3d(0,48px,-80px) rotateX(12deg)";
+    const fill = bar.animate(
+      [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      { duration, easing: "linear", fill: "both" }
+    );
+    motions = [fill, ...steps.map((step, i) => step.animate([
+      { opacity: 0, transform: from },
+      { opacity: 1, transform: "none" }
+    ], { duration: perCard, delay: i * perCard, easing: "cubic-bezier(.33,0,.67,1)", fill: "both" }))];
+    document.documentElement.classList.add("revealing-benefits");
+    function count() {
+      const elapsed = fill.currentTime || 0;
+      paintNumber(Math.min(99, Math.floor(elapsed * 100 / duration)));
+      frame = requestAnimationFrame(count);
+    }
+    fill.onfinish = complete;
+    frame = requestAnimationFrame(count);
+  }
+  return { enter, get running() {
+    return motions.length > 0;
+  }, destroy: stop };
 }
 function pageStops() {
   const viewport = innerHeight;
@@ -2087,9 +2192,8 @@ function pageStops() {
   for (const el of sections) {
     const y = Math.min(el.offsetTop, max);
     const extra = Math.max(0, Math.min(max - y, el.offsetHeight - viewport));
-    const pinned = el.id === "diferenciais" && getComputedStyle(el.firstElementChild).position === "sticky";
     const long = extra > Math.min(64, viewport * 0.1) || el.id === "rodape";
-    const count = pinned ? 3 : long ? Math.ceil(extra / (viewport * 0.72)) : 0;
+    const count = long ? Math.ceil(extra / (viewport * 0.72)) : 0;
     stops.push({ el, y, fraction: 0 });
     for (let j = 1; j <= count; j++) stops.push({ el, y: y + extra * j / count, fraction: j / count });
   }
@@ -2107,7 +2211,7 @@ function watchGestures(current, glide) {
   const blocked = (el) => !document.getElementById("inicio") || document.body.style.overflow === "hidden" || document.querySelector("dialog[open],.main-links.is-open") || el?.closest?.('input,textarea,select,[contenteditable],[role="dialog"],.policy-overlay,.main-links.is-open') || (window.visualViewport?.scale || 1) > 1.02;
   const canRead = (box, dir2) => box && (dir2 < 0 ? box.scrollTop > 1 : box.scrollHeight - box.clientHeight - box.scrollTop > 1);
   const page = (dir2) => {
-    if (!current.raf && !current.leaving) stepOnPage(dir2, glide);
+    if (!current.raf && !current.leaving && !current.benefits?.running) stepOnPage(dir2, glide);
   };
   let last = -Infinity, pressure = 0, latched = false, dir = 0;
   function wheel(e) {
@@ -2121,7 +2225,7 @@ function watchGestures(current, glide) {
     last = stamp;
     dir = direction;
     if (!e.cancelable) return;
-    if (current.raf || latched) {
+    if (current.raf || current.benefits?.running || latched) {
       e.preventDefault();
       latched = true;
       return;
@@ -2152,7 +2256,7 @@ function watchGestures(current, glide) {
       return;
     }
     const finger = e.touches[0];
-    touch = { x: finger.clientX, y: finger.clientY, box: e.target.closest?.(".app-ui-scroll-content"), axis: null, done: !!current.raf };
+    touch = { x: finger.clientX, y: finger.clientY, box: e.target.closest?.(".app-ui-scroll-content"), axis: null, done: !!current.raf || !!current.benefits?.running };
   }
   function drag(e) {
     if (!touch || e.touches.length !== 1 || e.defaultPrevented) {
@@ -2184,7 +2288,7 @@ function watchGestures(current, glide) {
   };
   let settleTimer = 0, dragging = false;
   const settle = () => {
-    if (touch || dragging || current.raf || current.leaving || blocked(document.body)) return;
+    if (touch || dragging || current.raf || current.benefits?.running || current.leaving || blocked(document.body)) return;
     const here = scrollY;
     const nearest = pageStops().reduce((closest, stop) => !closest || Math.abs(stop.y - here) < Math.abs(closest.y - here) ? stop : closest, null);
     if (nearest && Math.abs(nearest.y - here) > 3) {
@@ -2227,7 +2331,7 @@ function watchGestures(current, glide) {
   };
 }
 const usePageScroll = () => {
-  const travel = useRef({ raf: 0, wheel: null, leaving: null });
+  const travel = useRef({ raf: 0, wheel: null, leaving: null, benefits: null });
   const interrupt = () => {
     const current = travel.current;
     cancelAnimationFrame(current.raf);
@@ -2241,6 +2345,10 @@ const usePageScroll = () => {
     const current = travel.current;
     const locked = () => document.body.style.overflow === "hidden" || document.querySelector("dialog[open]");
     const onKeys = (e) => {
+      if (current.benefits?.running && ["End", " "].includes(e.key) && !e.target.closest?.("button,a,input,textarea,select,[contenteditable]")) {
+        e.preventDefault();
+        return;
+      }
       if (current.paging && ["PageUp", "PageDown", "ArrowUp", "ArrowDown"].includes(e.key)) return;
       if (["Escape", "Tab", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) interrupt();
     };
@@ -2359,76 +2467,12 @@ const chapterCopy = {
   "video-tutorial-section": ["Ver tutoriais por aparelho", "Como instalar", "no seu aparelho"],
   rodape: ["Ir para o rodapé", "Estamos aqui", "para ajudar"]
 };
-const ChapterArt = ({ id }) => {
-  const red = "#ff454b", soft = "#fff";
-  let art;
-  switch (id) {
-    case "instalacao":
-      art = React.createElement("g", null, React.createElement("path", { className: "trace", pathLength: "1", d: "M200 383v24a22 22 0 0022 22h556a22 22 0 0022-22v-24", opacity: ".64", strokeWidth: "3" }), React.createElement("path", { className: "ink", pathLength: "1", d: "M220 429H779", strokeWidth: "7" }), React.createElement("g", { className: "fall" }, React.createElement("path", { d: "M500 11v89m-32-32 32 32 32-32", strokeWidth: "8" }), React.createElement("path", { d: "M470 33l30 30 30-30", opacity: ".28", strokeWidth: "5" })));
-      break;
-    case "aplicativo":
-      art = [-1, 1].map((sign) => React.createElement("g", { key: sign, transform: "rotate(-6 500 250) translate(0 " + (250 + sign * 244) + ")" }, React.createElement("g", { className: "reel", style: { "--sign": sign } }, React.createElement("path", { d: "M-620 -83H1620M-620 83H1620", strokeWidth: "2", opacity: ".46" }), React.createElement("path", { d: "M-620 -69H1620M-620 69H1620", stroke: soft, strokeWidth: "7", strokeLinecap: "butt", strokeDasharray: "13 14", opacity: ".37" }), Array.from({ length: 14 }, (_, i) => React.createElement(
-        "image",
-        {
-          key: i,
-          href: vitrine[0][(i + (sign === 1 ? 2 : 0)) % 4].cover,
-          x: -556 + i * 153,
-          y: "-54",
-          width: "146",
-          height: "108",
-          preserveAspectRatio: "xMidYMin slice",
-          opacity: ".56"
-        }
-      )))));
-      break;
-    case "diferenciais":
-      art = React.createElement("g", { className: "focus-frame" }, React.createElement("rect", { x: "94", y: "48", width: "812", height: "402", rx: "32", opacity: ".31", strokeWidth: "2" }), React.createElement("path", { strokeWidth: "8", d: "M90 120V74q0-30 30-30h70m620 0h70q30 0 30 30v46m0 259v45q0 28-30 28h-70m-620 0h-70q-30 0-30-28v-45" }), React.createElement("path", { d: "M358 482H642M454 451l-20 31m112-31 20 31", opacity: ".6", strokeWidth: "4" }), React.createElement("g", { className: "scanner" }, React.createElement("path", { d: "M97 250H903", opacity: ".2" }), React.createElement("path", { d: "M81 250h27m784 0h27", strokeWidth: "6" })));
-      break;
-    case "plataformas":
-      art = React.createElement("g", { transform: "translate(500 250) rotate(-16)" }, [0, 1, 2].map((i) => React.createElement("g", { key: i, className: "orbit", style: { "--sign": i === 1 ? -1 : 1 } }, React.createElement("ellipse", { rx: 420 + i * 64, ry: 218 + i * 39, opacity: 0.38 - i * 0.08, strokeWidth: i === 0 ? 2.2 : 1.6 }), React.createElement("ellipse", { rx: 420 + i * 64, ry: 218 + i * 39, pathLength: "100", strokeDasharray: "8 42", strokeDashoffset: i * 14, strokeWidth: "5", stroke: i === 1 ? soft : red, opacity: ".8" }))));
-      break;
-    case "planos":
-      art = [-1.5, -0.5, 0.5, 1.5].map((n, i) => React.createElement("g", { key: n, className: "fan", style: { "--side": n } }, React.createElement("rect", { x: "371", y: "38", width: "258", height: "413", rx: "25", fill: "#100e11", fillOpacity: ".65", strokeWidth: "2.5", opacity: ".65" }), React.createElement("g", { strokeWidth: "8" }, React.createElement("path", { d: "M398 79h46", opacity: ".9" }), React.createElement("path", { d: "M398 410h86", stroke: soft, opacity: ".22" })), React.createElement("circle", { cx: "599", cy: "79", r: "7", fill: i === 3 ? red : soft, opacity: ".6" })));
-      break;
-    case "aviso":
-      art = React.createElement("g", { className: "crest" }, React.createElement("path", { className: "trace", pathLength: "1", d: "M500 489C312 402 290 335 290 78L500 10L710 78C710 335 688 402 500 489Z", strokeWidth: "4", opacity: ".75" }), React.createElement("path", { d: "M500 462C354 391 319 323 319 100L500 39L681 100C681 323 646 391 500 462Z", strokeWidth: "1.7", opacity: ".47" }), React.createElement("path", { className: "ink", pathLength: "1", d: "M464 377l25 24 49-51", strokeWidth: "9", stroke: soft }));
-      break;
-    case "duvidas":
-      art = React.createElement("g", null, React.createElement("path", { className: "trace", pathLength: "1", strokeWidth: "4", opacity: ".8", d: "M267 391l-61 52 5-88a154 154 0 01-50-120c0-132 152-209 338-209s340 78 340 209-154 206-340 206c-66 0-126-7-178-26" }), [-1, 0, 1].map((n) => React.createElement("circle", { className: "reply", key: n, style: { "--side": n }, cx: 500 + n * 40, cy: "88", r: "10", fill: n ? red : soft })));
-      break;
-    case "video-tutorial-section":
-      art = React.createElement("g", null, React.createElement("g", { className: "screen-open" }, React.createElement("rect", { x: "110", y: "60", rx: "25", width: "763", height: "361", opacity: ".68", strokeWidth: "4" }), React.createElement("path", { d: "M56 432h842l-25 20H91Z", opacity: ".62", strokeWidth: "3" })), React.createElement("g", { className: "small-screen" }, React.createElement("rect", { x: "772", y: "169", width: "145", height: "287", rx: "21", strokeWidth: "5", fill: "#0b090d" }), React.createElement("path", { d: "M826 190h37M826 435h37", strokeWidth: "5", stroke: soft })));
-      break;
-    default:
-      art = [-1, 1].map((sign) => React.createElement("g", { key: sign, transform: "translate(500 250) scale(" + sign + " 1)" }, Array.from({ length: 17 }, (_, i) => React.createElement(
-        "path",
-        {
-          key: i,
-          className: "wave-bar",
-          style: { "--n": i },
-          d: "M" + (374 + i * 16) + " -" + (30 + 90 * Math.sin(i * 0.48) ** 2) + "v" + (60 + 180 * Math.sin(i * 0.48) ** 2),
-          strokeWidth: "6",
-          opacity: 0.92 - i * 0.043
-        }
-      ))));
-  }
-  return React.createElement(
-    "svg",
-    {
-      className: "chapter-art",
-      viewBox: "0 0 1000 500",
-      fill: "none",
-      stroke: red,
-      strokeLinecap: "round",
-      strokeLinejoin: "round",
-      focusable: "false"
-    },
-    art
-  );
-};
+const ChapterLine = ({ text }) => React.createElement("span", null, text.split(" ").map(
+  (word, i) => React.createElement(React.Fragment, { key: i }, i > 0 ? " " : "", React.createElement("span", { className: "chapter-word" }, word))
+));
 const ChapterTitles = React.memo(
   () => React.createElement("div", { className: "chapter-transition", "aria-hidden": "true", hidden: true }, Object.entries(chapterCopy).map(
-    ([id, [, line, accent]]) => React.createElement("div", { className: "chapter-title", "data-to": id, key: id, hidden: true }, React.createElement("span", null, line), " ", React.createElement("span", null, accent), React.createElement(ChapterArt, { id }))
+    ([id, [, line, accent]]) => React.createElement("div", { className: "chapter-title", "data-to": id, key: id, hidden: true }, React.createElement(ChapterLine, { text: line }), " ", React.createElement(ChapterLine, { text: accent }))
   ))
 );
 const App = ({ numeros, setNumeros, scroll }) => {
@@ -2494,7 +2538,9 @@ const App = ({ numeros, setNumeros, scroll }) => {
     const back = stop?.dir < 0 && !stop.inSection;
     const showTitle = back || leg && start < leg.start + leg.length * 0.12;
     const approach = showTitle && !back ? Math.min(940, Math.max(0, (leg.start - start) / innerHeight) * 650) : 0;
-    const duration = stop?.inSection ? Math.min(680, 330 + distance * 0.6) : showTitle ? approach + 1640 : Math.min(1550, 610 + Math.sqrt(distance) * 8.6);
+    const wide = desktopChapters.matches;
+    const edgeTime = wide ? 720 : 540;
+    const duration = stop?.inSection ? Math.min(680, 330 + distance * 0.6) : showTitle ? approach + (wide ? 1880 : 1640) : Math.min(1550, 610 + Math.sqrt(distance) * 8.6);
     current.skipTitles = !showTitle && distance > innerHeight * 1.65;
     let began;
     function move(time) {
@@ -2505,9 +2551,9 @@ const App = ({ numeros, setNumeros, scroll }) => {
       if (showTitle && p < 1) {
         const lead = approach > 0 ? Math.max(0, chapterBounds(source, dest, innerHeight, limit()).start - start) : 0;
         const run = target() - start - lead;
-        const enter = smoothRange(elapsed, 0, approach + 540);
+        const enter = smoothRange(elapsed, 0, approach + edgeTime);
         const middle = smoothRange(elapsed, approach * 0.6, duration);
-        const leave = smoothRange(elapsed, approach + 1100, duration);
+        const leave = smoothRange(elapsed, duration - edgeTime, duration);
         top = start + (lead + run * 0.32) * enter + run * (0.36 * middle + 0.32 * leave);
       } else top = start + (target() - start) * p * p * p * (10 + p * (-15 + p * 6));
       window.scrollTo({ top, behavior: "instant" });
@@ -2515,6 +2561,7 @@ const App = ({ numeros, setNumeros, scroll }) => {
       else {
         current.raf = 0;
         current.skipTitles = false;
+        if (id === "diferenciais") current.benefits?.enter();
         if (stop && stop.dir !== 0 && location.hash && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
         if (fromCue) {
           dest.tabIndex = -1;
@@ -2528,6 +2575,10 @@ const App = ({ numeros, setNumeros, scroll }) => {
   const handleSmoothScroll = (e, targetId) => {
     if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
     e.preventDefault();
+    if (travel.current.benefits?.running) {
+      const target = document.getElementById(targetId);
+      if (target && target.offsetTop >= document.getElementById("diferenciais").offsetTop) return;
+    }
     setMenu(false);
     interrupt();
     if (targetId === "parceria") {
@@ -2579,9 +2630,8 @@ const App = ({ numeros, setNumeros, scroll }) => {
     const clamp = (x) => Math.max(0, Math.min(1, x));
     const benefits2 = document.getElementById("diferenciais");
     const stage = benefits2.querySelector(".benefit-stage");
-    const steps = Array.from(benefits2.querySelectorAll(".benefit-step"));
-    const indicator = benefits2.querySelector(".step-num");
-    const track = benefits2.querySelector(".step-guide i");
+    const reveal = setupBenefits(benefits2);
+    travel.current.benefits = reveal;
     const video = document.querySelector(".story-video");
     const chapters = createChapterMotion();
     const abort = new AbortController();
@@ -2637,30 +2687,12 @@ const App = ({ numeros, setNumeros, scroll }) => {
       progress.style.transform = "scaleX(" + pct + ")";
       wanted = pct;
       seek();
-      const area = benefits2.getBoundingClientRect();
-      const travelRoom = area.height - stage.offsetHeight;
-      const tall = window.innerWidth <= 960 || stage.offsetHeight > h + 1;
-      stage.classList.toggle("unpinned", tall);
-      const pinned = travelRoom > 1 && !tall;
-      const advance = clamp(-area.top / Math.max(1, travelRoom));
-      const grid = stage.querySelector(".benefit-grid");
-      const gridTop = pinned ? 0 : area.top + grid.offsetTop;
-      const next = steps.map((step, i) => {
-        const initial = clamp((h * 0.66 - area.top) / (h * 0.55));
-        const f = pinned ? i === 0 ? initial : clamp((advance - (i - 1) * 0.3 - 0.065) / 0.21) : clamp((viewHeight * 0.94 - (gridTop + step.offsetTop)) / (h * 0.25));
-        return f * f * (3 - 2 * f);
-      });
+      if (!travel.current.raf && y >= benefits2.offsetTop - 3 && y <= benefits2.offsetTop + Math.max(0, benefits2.offsetHeight - viewHeight) + 3) {
+        reveal.enter();
+      }
       const edge = Math.min(-rect.top, rect.top + rect.height - viewHeight);
       appCue.classList.toggle("reading", appStack.matches && edge > 26);
       const focus = chapters(y, viewHeight, total, travel.current.skipTitles);
-      steps.forEach((step, i) => {
-        const amount = next[i].toFixed(4);
-        if (step.style.getPropertyValue("--step") !== amount) step.style.setProperty("--step", amount);
-      });
-      const count = Math.max(1, next.filter((f) => f > 0.46).length);
-      const label = "0" + count + " / 04";
-      if (indicator.textContent !== label) indicator.textContent = label;
-      track.style.transform = "scaleX(" + Math.max(0.25, next.reduce((a, b) => a + b, 0) / 4) + ")";
       if (video.parentElement.classList.contains("has-video")) {
         sky.style.transform = dust.style.transform = "none";
       } else {
@@ -2682,6 +2714,8 @@ const App = ({ numeros, setNumeros, scroll }) => {
     ro.observe(stage);
     draw();
     return () => {
+      reveal.destroy();
+      travel.current.benefits = null;
       abort.abort();
       if (localVideo) URL.revokeObjectURL(localVideo);
       video.removeEventListener("loadeddata", showVideo);
@@ -2729,7 +2763,7 @@ const App = ({ numeros, setNumeros, scroll }) => {
   return React.createElement("div", { className: "min-h-screen relative bg-black w-full", id: "topo" }, React.createElement("div", { className: "scroll-fill", "aria-hidden": "true" }), React.createElement(ExitIntentPopup, null), React.createElement(PrivacyOverlay, { isActive: isPrivacyOpen, onClose: togglePrivacy }), React.createElement(TermsOverlay, { isActive: isTermsOpen, onClose: toggleTerms }), isCatalogOpen && React.createElement(CatalogModal, { isOpen: isCatalogOpen, onClose: toggleCatalog }), React.createElement(InstallHelpModal, { isOpen: isInstallHelpOpen, onClose: toggleInstallHelp, device: dispositivo }), React.createElement("div", { className: "galaxy fixed inset-0 w-full h-full overflow-hidden pointer-events-none", "aria-hidden": "true" }, React.createElement("div", { className: "galaxy-depth" }, React.createElement("div", { className: "bg-hero" })), React.createElement("video", { className: "story-video", "aria-hidden": "true", preload: "auto", muted: true, playsInline: true, disablePictureInPicture: true, tabIndex: -1 }), React.createElement("div", { className: "bg-overlay" }), React.createElement(UpsideDownSpores, null)), React.createElement(ChapterTitles, null), React.createElement("div", { className: "fixed w-full flex justify-center px-3 md:px-4 z-[60] transition-all duration-500 ease-in-out top-4 md:top-6" }, React.createElement("nav", { "aria-label": "Menu principal", className: "main-nav bg-black/40 backdrop-blur-sm border border-white/10 rounded-full px-3 py-2 md:px-6 md:py-3 flex items-center justify-between w-full max-w-5xl shadow-2xl transition-all duration-300 hover:bg-black/60 pointer-events-auto relative" }, React.createElement("a", { href: "#inicio", "aria-label": "GrowthUP+ Stream início", onClick: (e) => handleSmoothScroll(e, "inicio"), className: "flex items-center gap-1.5 md:gap-2" }, React.createElement("div", { className: "w-6 h-6 md:w-8 md:h-8 rounded-md flex items-center justify-center text-white font-bold text-sm md:text-lg btn-solid" }, "G"), React.createElement("span", { className: "site-brand text-base md:text-xl font-semibold tracking-wide flex items-center" }, "GrowthUP", React.createElement("span", { className: "text-red-500" }, "+"), React.createElement("span", { className: "brand-stream" }, " Stream"), " ", React.createElement(VerifiedBadge, { className: "ml-1 md:ml-1.5", size: 16 }))), React.createElement("div", { id: "links-menu", className: "main-links " + (menuAberto ? "is-open" : "") }, ["Início", "Diferenciais", "Planos", "Dúvidas"].map((item) => {
     const id = item.split(" ")[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     return React.createElement("a", { key: item, href: `#${id}`, onClick: (e) => handleSmoothScroll(e, id), className: "hover:text-white transition-colors" }, item);
-  }), React.createElement("a", { href: "#aplicativo", onClick: (e) => handleSmoothScroll(e, "aplicativo"), className: "hover:text-white" }, "Catálogo"), React.createElement("a", { href: "#parceria", onClick: (e) => handleSmoothScroll(e, "parceria"), className: "hover:text-white" }, "Parceria")), React.createElement("div", { className: "flex items-center gap-2" }, React.createElement("div", { className: "test-link" }, React.createElement("a", { href: getHeaderWhatsAppLink(), target: "_blank", rel: "noopener noreferrer", className: "btn-solid text-white font-bold text-xs md:text-sm px-4 py-2 md:px-6 rounded-full uppercase tracking-wider whitespace-nowrap" }, "Testar agora"), activationAnim !== "gone" && React.createElement("span", { "aria-hidden": "true", className: "test-hint " + { idle: "anim-appear", blinking: "anim-blink", exploding: "anim-explode-main exploding" }[activationAnim] }, activationAnim === "exploding" && Array.from({ length: 12 }, (_, i) => React.createElement("span", { key: i, className: "particle", style: { "--tx": Math.round(Math.cos(i * Math.PI / 6) * 74) + "px", "--ty": Math.round(Math.sin(i * Math.PI / 6) * 54) + "px" } })), React.createElement("i", { className: "fa-brands fa-whatsapp" }), "Teste de 3 horas")), React.createElement("button", { className: "mobile-menu", "aria-expanded": menuAberto, "aria-controls": "links-menu", "aria-label": menuAberto ? "Fechar menu" : "Abrir menu", onClick: () => setMenu(!menuAberto) }, menuAberto ? "×" : "☰")))), React.createElement("section", { id: "inicio", className: "relative z-10 w-full flex flex-col justify-center items-center text-center px-6 md:px-12 lg:px-24 pb-12 max-w-7xl mx-auto transition-all duration-500 pt-32 md:pt-48" }, React.createElement(RevealOnScroll, { className: "max-w-3xl mb-8 mx-auto w-full" }, React.createElement("h1", { className: "text-5xl md:text-7xl font-semibold leading-tight mb-6 drop-shadow-2xl" }, "SUA TV.", React.createElement("br", null), "SEM LIMITES."), React.createElement("p", { className: "text-gray-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto" }, "Filmes, séries e canais ao vivo na sua Smart TV, no tablet ou no celular.", React.createElement("br", null), "Planos de 1 a 5 telas, a partir de ", React.createElement("span", { className: "whitespace-nowrap" }, dinheiro(planos[0].prices[0]), " por mês."))), React.createElement(RevealOnScroll, { delay: 200, className: "w-full" }, React.createElement("div", { className: "flex flex-col md:flex-row justify-center items-center gap-6 mt-6 md:mt-12 w-full" }, React.createElement("p", { className: "text-gray-400 text-sm md:text-base max-w-3xl leading-relaxed text-center mx-auto border border-white/10 bg-white/5 p-6 rounded-2xl shadow-xl backdrop-blur-sm" }, "Com a ", React.createElement("span", { className: "text-white font-bold" }, "GrowthUP+ Stream"), ", você escolhe o período e o número de telas. Conheça o ", React.createElement("a", { className: "text-red-400 font-bold underline", href: "#aplicativo", onClick: (e) => handleSmoothScroll(e, "aplicativo") }, "catálogo"), ", consulte a disponibilidade e peça o teste de ", React.createElement("strong", { className: "text-white" }, "3 horas"), " pelo WhatsApp."))), nextCue("instalacao")), React.createElement(InstallAppSection, { onOpenInstallHelp: ajuda, openTutorial: handleOpenTutorial }, nextCue("aplicativo")), React.createElement(AppShowcaseSection, { openCatalog: toggleCatalog }, nextCue("diferenciais")), React.createElement("section", { id: "diferenciais", className: "relative z-10 w-full", "aria-label": "Diferenciais" }, React.createElement("div", { className: "benefit-stage" }, React.createElement("div", { className: "benefit-track" }, React.createElement("div", { className: "step-guide", "aria-hidden": "true" }, React.createElement("span", null, "Diferenciais"), React.createElement("div", null, React.createElement("i", null)), React.createElement("span", { className: "step-num" }, "01 / 04")), React.createElement("div", { className: "benefit-grid" }, benefits.map((item, idx) => React.createElement("div", { key: idx, className: "benefit-step" }, React.createElement("div", { className: "benefit-card p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-red-900/30 hover:bg-white/[0.05] transition-all group" }, React.createElement("div", { className: "mb-4 text-red-600 group-hover:text-white transition-colors group-hover:scale-110 transform duration-300 origin-left" }, item.icon), React.createElement("h3", { className: "text-lg font-bold text-white mb-3" }, item.title), React.createElement("p", { className: "text-sm text-gray-500 leading-relaxed group-hover:text-gray-400" }, item.desc)))))), nextCue("plataformas"))), React.createElement(EconomySection, null, nextCue("planos")), React.createElement(PricingSection, { onNavigate: handleSmoothScroll, numeros, setNumeros }, nextCue("aviso")), React.createElement(ScamAlertSection, null, nextCue("duvidas")), React.createElement(FAQSection, { onOpenTutorial: handleOpenTutorial }, nextCue(showVideoSection ? "video-tutorial-section" : "rodape")), showVideoSection && React.createElement("div", { id: "video-tutorial-section", className: "w-full" }, React.createElement("section", { className: "relative z-10 py-16 md:hidden border-t border-white/5 bg-black w-full" }, React.createElement("div", { className: "container mx-auto px-6 w-full" }, React.createElement(RevealOnScroll, { className: "text-center mb-10 w-full" }, React.createElement("h2", { className: "text-3xl font-black text-white uppercase tracking-tighter mb-4 drop-shadow-xl" }, "Tutoriais de ", React.createElement("span", { className: "text-red-500" }, "instalação")), React.createElement("p", { className: "text-gray-400 tracking-widest text-sm uppercase max-w-2xl mx-auto" }, "Escolha seu aparelho.")), React.createElement(RevealOnScroll, { delay: 200, className: "w-full" }, React.createElement("div", { className: "device-panel relative mx-auto w-full max-w-[300px] rounded-[20px] shadow-xl border-2 border-gray-800/50" }, React.createElement(DeviceSelector, null))))), React.createElement("section", { className: "relative z-10 py-20 bg-black hidden md:block border-t border-white/5 w-full" }, React.createElement("div", { className: "container mx-auto max-w-5xl px-6 w-full" }, React.createElement(RevealOnScroll, { className: "text-center mb-12 w-full" }, React.createElement("h2", { className: "text-xl font-black text-red-500 tracking-[0.2em] uppercase drop-shadow-[0_0_10px_rgba(220,38,38,0.5)]" }, "TUTORIAIS DE INSTALAÇÃO"), React.createElement("p", { className: "text-xs text-gray-400 font-bold tracking-widest mt-1" }, "ESCOLHA SEU APARELHO.")), React.createElement(RevealOnScroll, { delay: 200, className: "relative perspective-1000 w-full" }, React.createElement("div", { className: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-900/10 blur-[100px] rounded-full" }), React.createElement("div", { className: "relative z-10 transform hover:scale-[1.01] transition-transform duration-700 mx-auto" }, React.createElement("div", { className: "device-panel border-[6px] border-[#222] rounded-xl shadow-2xl relative aspect-video" }, React.createElement(DeviceSelector, null)), React.createElement("div", { className: "h-4 w-1/3 bg-[#333] mx-auto rounded-b-xl mt-1 shadow-lg" }))))), nextCue("rodape")), React.createElement(Footer, { openPrivacy: togglePrivacy, openTerms: toggleTerms, openTutorial: handleOpenTutorial, onNavigate: handleSmoothScroll }), React.createElement("a", { href: getWhatsAppLink(), target: "_blank", rel: "noopener noreferrer", onClick: trackLead, className: "whatsapp-float fixed bottom-6 right-6 z-50 group", "aria-label": "WhatsApp da GrowthUP+ Stream" }, React.createElement("div", { className: "absolute inset-0 bg-green-500 blur-lg opacity-40 group-hover:opacity-60 transition-opacity " }), React.createElement("div", { className: "relative bg-black border border-green-500/50 text-green-400 p-4 rounded-full shadow-2xl hover:scale-110 hover:text-white hover:bg-green-600 transition-all duration-300" }, React.createElement(Icons.WhatsApp, { width: 32, height: 32, fill: "currentColor" }))));
+  }), React.createElement("a", { href: "#aplicativo", onClick: (e) => handleSmoothScroll(e, "aplicativo"), className: "hover:text-white" }, "Catálogo"), React.createElement("a", { href: "#parceria", onClick: (e) => handleSmoothScroll(e, "parceria"), className: "hover:text-white" }, "Parceria")), React.createElement("div", { className: "flex items-center gap-2" }, React.createElement("div", { className: "test-link" }, React.createElement("a", { href: getHeaderWhatsAppLink(), target: "_blank", rel: "noopener noreferrer", className: "btn-solid text-white font-bold text-xs md:text-sm px-4 py-2 md:px-6 rounded-full uppercase tracking-wider whitespace-nowrap" }, "Testar agora"), activationAnim !== "gone" && React.createElement("span", { "aria-hidden": "true", className: "test-hint " + { idle: "anim-appear", blinking: "anim-blink", exploding: "anim-explode-main exploding" }[activationAnim] }, activationAnim === "exploding" && Array.from({ length: 12 }, (_, i) => React.createElement("span", { key: i, className: "particle", style: { "--tx": Math.round(Math.cos(i * Math.PI / 6) * 74) + "px", "--ty": Math.round(Math.sin(i * Math.PI / 6) * 54) + "px" } })), React.createElement("i", { className: "fa-brands fa-whatsapp" }), "Teste de 3 horas")), React.createElement("button", { className: "mobile-menu", "aria-expanded": menuAberto, "aria-controls": "links-menu", "aria-label": menuAberto ? "Fechar menu" : "Abrir menu", onClick: () => setMenu(!menuAberto) }, menuAberto ? "×" : "☰")))), React.createElement("section", { id: "inicio", className: "relative z-10 w-full flex flex-col justify-center items-center text-center px-6 md:px-12 lg:px-24 pb-12 max-w-7xl mx-auto transition-all duration-500 pt-32 md:pt-48" }, React.createElement(RevealOnScroll, { className: "max-w-3xl mb-8 mx-auto w-full" }, React.createElement("h1", { className: "text-5xl md:text-7xl font-semibold leading-tight mb-6 drop-shadow-2xl" }, "SUA TV.", React.createElement("br", null), "SEM LIMITES."), React.createElement("p", { className: "text-gray-300 text-lg md:text-xl font-light leading-relaxed max-w-2xl mx-auto" }, "Filmes, séries e canais ao vivo na sua Smart TV, no tablet ou no celular.", React.createElement("br", null), "Planos de 1 a 5 telas, a partir de ", React.createElement("span", { className: "whitespace-nowrap" }, dinheiro(planos[0].prices[0]), " por mês."))), React.createElement(RevealOnScroll, { delay: 200, className: "w-full" }, React.createElement("div", { className: "flex flex-col md:flex-row justify-center items-center gap-6 mt-6 md:mt-12 w-full" }, React.createElement("p", { className: "text-gray-400 text-sm md:text-base max-w-3xl leading-relaxed text-center mx-auto border border-white/10 bg-white/5 p-6 rounded-2xl shadow-xl backdrop-blur-sm" }, "Com a ", React.createElement("span", { className: "text-white font-bold" }, "GrowthUP+ Stream"), ", você escolhe o período e o número de telas. Conheça o ", React.createElement("a", { className: "text-red-400 font-bold underline", href: "#aplicativo", onClick: (e) => handleSmoothScroll(e, "aplicativo") }, "catálogo"), ", consulte a disponibilidade e peça o teste de ", React.createElement("strong", { className: "text-white" }, "3 horas"), " pelo WhatsApp."))), nextCue("instalacao")), React.createElement(InstallAppSection, { onOpenInstallHelp: ajuda, openTutorial: handleOpenTutorial }, nextCue("aplicativo")), React.createElement(AppShowcaseSection, { openCatalog: toggleCatalog }, nextCue("diferenciais")), React.createElement("section", { id: "diferenciais", className: "relative z-10 w-full", "aria-label": "Diferenciais" }, React.createElement("div", { className: "benefit-stage" }, React.createElement("div", { className: "benefit-track" }, React.createElement("div", { className: "step-guide", role: "progressbar", "aria-label": "Apresentação dos diferenciais", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, React.createElement("span", null, "Diferenciais"), React.createElement("div", null, React.createElement("i", null)), React.createElement("span", { className: "step-num" }, "0%")), React.createElement("div", { className: "benefit-grid" }, benefits.map((item, idx) => React.createElement("div", { key: idx, className: "benefit-step" }, React.createElement("div", { className: "benefit-card p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-red-900/30 hover:bg-white/[0.05] transition-all group" }, React.createElement("div", { className: "mb-4 text-red-600 group-hover:text-white transition-colors group-hover:scale-110 transform duration-300 origin-left" }, item.icon), React.createElement("h3", { className: "text-lg font-bold text-white mb-3" }, item.title), React.createElement("p", { className: "text-sm text-gray-500 leading-relaxed group-hover:text-gray-400" }, item.desc)))))), nextCue("plataformas"))), React.createElement(EconomySection, null, nextCue("planos")), React.createElement(PricingSection, { onNavigate: handleSmoothScroll, numeros, setNumeros }, nextCue("aviso")), React.createElement(ScamAlertSection, null, nextCue("duvidas")), React.createElement(FAQSection, { onOpenTutorial: handleOpenTutorial }, nextCue(showVideoSection ? "video-tutorial-section" : "rodape")), showVideoSection && React.createElement("div", { id: "video-tutorial-section", className: "w-full" }, React.createElement("section", { className: "relative z-10 py-16 md:hidden border-t border-white/5 bg-black w-full" }, React.createElement("div", { className: "container mx-auto px-6 w-full" }, React.createElement(RevealOnScroll, { className: "text-center mb-10 w-full" }, React.createElement("h2", { className: "text-3xl font-black text-white uppercase tracking-tighter mb-4 drop-shadow-xl" }, "Tutoriais de ", React.createElement("span", { className: "text-red-500" }, "instalação")), React.createElement("p", { className: "text-gray-400 tracking-widest text-sm uppercase max-w-2xl mx-auto" }, "Escolha seu aparelho.")), React.createElement(RevealOnScroll, { delay: 200, className: "w-full" }, React.createElement("div", { className: "device-panel relative mx-auto w-full max-w-[300px] rounded-[20px] shadow-xl border-2 border-gray-800/50" }, React.createElement(DeviceSelector, null))))), React.createElement("section", { className: "relative z-10 py-20 bg-black hidden md:block border-t border-white/5 w-full" }, React.createElement("div", { className: "container mx-auto max-w-5xl px-6 w-full" }, React.createElement(RevealOnScroll, { className: "text-center mb-12 w-full" }, React.createElement("h2", { className: "text-xl font-black text-red-500 tracking-[0.2em] uppercase drop-shadow-[0_0_10px_rgba(220,38,38,0.5)]" }, "TUTORIAIS DE INSTALAÇÃO"), React.createElement("p", { className: "text-xs text-gray-400 font-bold tracking-widest mt-1" }, "ESCOLHA SEU APARELHO.")), React.createElement(RevealOnScroll, { delay: 200, className: "relative perspective-1000 w-full" }, React.createElement("div", { className: "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-red-900/10 blur-[100px] rounded-full" }), React.createElement("div", { className: "relative z-10 transform hover:scale-[1.01] transition-transform duration-700 mx-auto" }, React.createElement("div", { className: "device-panel border-[6px] border-[#222] rounded-xl shadow-2xl relative aspect-video" }, React.createElement(DeviceSelector, null)), React.createElement("div", { className: "h-4 w-1/3 bg-[#333] mx-auto rounded-b-xl mt-1 shadow-lg" }))))), nextCue("rodape")), React.createElement(Footer, { openPrivacy: togglePrivacy, openTerms: toggleTerms, openTutorial: handleOpenTutorial, onNavigate: handleSmoothScroll }), React.createElement("a", { href: getWhatsAppLink(), target: "_blank", rel: "noopener noreferrer", onClick: trackLead, className: "whatsapp-float fixed bottom-6 right-6 z-50 group", "aria-label": "WhatsApp da GrowthUP+ Stream" }, React.createElement("div", { className: "absolute inset-0 bg-green-500 blur-lg opacity-40 group-hover:opacity-60 transition-opacity " }), React.createElement("div", { className: "relative bg-black border border-green-500/50 text-green-400 p-4 rounded-full shadow-2xl hover:scale-110 hover:text-white hover:bg-green-600 transition-all duration-300" }, React.createElement(Icons.WhatsApp, { width: 32, height: 32, fill: "currentColor" }))));
 };
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(React.createElement(Portal, null));
